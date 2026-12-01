@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-11-30T11:59:45Z",
-  "generatedAt": "2026-11-30T11:59:45Z",
+  "updatedAt": "2026-12-01T02:49:33Z",
+  "generatedAt": "2026-12-01T02:49:33Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2579,7 +2579,7 @@
       "versions": [
         {
           "version": "0.2.4",
-          "publishedAt": "2026-11-30T11:59:45Z",
+          "publishedAt": "2026-11-30T12:02:33Z",
           "changelog": "0.2.4\n\n新特性与修复\n\n- 拒投递诊断分三档：被 `PERMISSION_DENIED: session communication requires Agent mode` 拒绝时，只在拒绝路径读取发送方与接收方的 mode，写 `details.cause` = `MODE_NOT_AGENT_SENDER` / `MODE_NOT_AGENT` / `MODE_NOT_AGENT_UNKNOWN`，提示文案直接点名要改哪一侧；判据是拒绝本身，不看 `boundMode.applied`。\n- 非法 action 的报错列出全部合法 action；`SESSION_TASK_ACTIONS` 与 manifest 枚举由单测锁住一致性，漂移即失败。\n- `spawnIn` 未给 `projectPath` 时，回执说明实际发生了什么（仍是在调用方项目里 spawn，没有新建），不再只丢一个 `degraded` 代码。\n- `result` 的 `task` 预览折行截断到 240 字符（`TASK_PREVIEW_CHARS`）并带省略号，不再从 64 KiB 的报告里硬切；`setModel` 回执删掉一句不可能成立的说明。\n\n界面\n\n- 结果卡：失败回合的报告已含 `state: failed` 时不再重复渲染「失败 · failed」，契约词仍然留在卡片对象上；blocked 一行文案的间距收紧。\n- Workers 视图：降级通道的文案从 `composer.suggest=UNSUPPORTED` 这类原码翻成通道名加原因（en / zh-CN 两套共 28 个 i18n key），未映射的值原样保留。\n\n文档\n\n- README 重写：15 个 action 的用途与参数（此前还写着 12 个）、与版本号无关的安装说明、5.1–5.9 目录与可用锚点、mode 三分类拒绝表，以及一张错误码处理表。\n\n源码与许可\n\n- fork 自 vastsa/pi-session-orchestrator，原版权归 vastsa，沿用 upstream MIT 许可，LICENSE 未改动。",
           "minPiDesktop": "\u003e=0.14.7",
           "shasum": "13d2d9619384d038c3a871daf92442c1bb482e27809a9a2b0bcd9d0fb8a83133",
@@ -7986,6 +7986,51 @@
             "sourceCommit": "34f0be0ffe15fcfd725bcb8994bead735c71aa83",
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-11-27T09:51:17Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ioppe.reply-annotations",
+      "name": "Reply Annotations",
+      "description": "Quote any passage of a message and answer it as a 引用 chip in the composer.",
+      "author": "ioppe",
+      "i18n": {
+        "zh-CN": {
+          "name": "引用回复",
+          "description": "选中对话里的任意一段，写下回复，作为「引用」chip 放进输入框。"
+        }
+      },
+      "categories": [
+        "productivity",
+        "writing"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "ioppe",
+      "downloads": 0,
+      "homepage": "https://github.com/ioppe/pi-plugin-reply-annotations",
+      "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中并把「引用」chip 写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-12-01T02:49:33Z",
+          "changelog": "首个版本。\n\n- 选中一条消息里的任意一段，浮出「回复」按钮；未选中不出现。\n- 弹层里引用可选中、可改写，回复框随内容长高，一步「插入到输入框」完成。\n- 每条回复落成输入框里的 `引用 N` chip，携带引用原文与你的回复；写入时按草稿顺序重排编号，删除后不会出现两个相同编号。\n- 点 chip 查看内容，可「编辑」原地改写。\n- 仅一个权限 `renderer.extension`，不读文件、不联网、不调用工具，也不会自动发送。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "e16b743901d2c9ab8bbfdd92d159d7e5f510ee9e5fb6e5b204dff2a5eb1e7f6a",
+          "url": "packages/ioppe.reply-annotations-0.1.0.piplug",
+          "sizeBytes": 40727,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/ioppe/pi-plugin-reply-annotations",
+            "sourceRef": "v0.1.0",
+            "sourceCommit": "e2de15338fc1fb6f7456959188e24af562abd85e",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-01T02:49:33Z"
           }
         }
       ]
