@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-01T02:49:33Z",
-  "generatedAt": "2026-12-01T02:49:33Z",
+  "updatedAt": "2026-12-01T07:21:07Z",
+  "generatedAt": "2026-12-01T07:21:07Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8013,8 +8013,29 @@
       "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中并把「引用」chip 写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
       "versions": [
         {
+          "version": "0.1.1",
+          "publishedAt": "2026-12-01T07:21:07Z",
+          "changelog": "Message format: the quote block opens with ▍ and indents its continuation lines by two spaces; a blank line then the answer, which carries no symbol and no label.\nSeparation from your own typing: every chip ends with a blank line, so what you type in the composer starts its own paragraph instead of running into the answer.\nInsertion position: a new quote lands next to the quotes already in the draft (side by side) instead of starting a new line.\nBackward-compatible reading: every earlier shape (▍, \u003e , the 我的回复： label, the zero-width marker, no symbol at all) still splits back into quote + answer, so existing chips stay editable.",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "9e081efa72526b679d99a55499b42750583e9863ed8d568a59f9277322089ec9",
+          "url": "packages/ioppe.reply-annotations-0.1.1.piplug",
+          "sizeBytes": 46302,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/ioppe/pi-plugin-reply-annotations",
+            "sourceRef": "v0.1.1",
+            "sourceCommit": "0acb22232b900f9cef5a4118ded0836507c29f2c",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-01T07:21:07Z"
+          }
+        },
+        {
           "version": "0.1.0",
-          "publishedAt": "2026-12-01T02:49:33Z",
+          "publishedAt": "2026-12-01T02:52:09Z",
           "changelog": "首个版本。\n\n- 选中一条消息里的任意一段，浮出「回复」按钮；未选中不出现。\n- 弹层里引用可选中、可改写，回复框随内容长高，一步「插入到输入框」完成。\n- 每条回复落成输入框里的 `引用 N` chip，携带引用原文与你的回复；写入时按草稿顺序重排编号，删除后不会出现两个相同编号。\n- 点 chip 查看内容，可「编辑」原地改写。\n- 仅一个权限 `renderer.extension`，不读文件、不联网、不调用工具，也不会自动发送。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "e16b743901d2c9ab8bbfdd92d159d7e5f510ee9e5fb6e5b204dff2a5eb1e7f6a",
