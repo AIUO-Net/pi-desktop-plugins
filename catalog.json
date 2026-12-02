@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-01T07:21:07Z",
-  "generatedAt": "2026-12-01T07:21:07Z",
+  "updatedAt": "2026-12-02T06:42:10Z",
+  "generatedAt": "2026-12-02T06:42:10Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8013,8 +8013,29 @@
       "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中并把「引用」chip 写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
       "versions": [
         {
+          "version": "0.1.2",
+          "publishedAt": "2026-12-02T06:42:10Z",
+          "changelog": "1.多个引用标签现在可在输入框中并排显示，点击任一标签即可查看或编辑对应的引文和回复。\n2.修复了紧接引用标签输入中文或英文时，正文行首多出空格的问题。手动输入的空行和段内缩进会保留。\n3.发送时，引文使用标准 Markdown 引用格式（\u003e），回复另起一段，不再添加「我的回复：」前缀。模型直接收到完整引文、回复和正文，无需读取附件。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "50302005b685962b0af465a2b846b64ed28585d341c39746c303cd52e8a3b66b",
+          "url": "packages/ioppe.reply-annotations-0.1.2.piplug",
+          "sizeBytes": 50821,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/ioppe/pi-plugin-reply-annotations",
+            "sourceRef": "v0.1.2",
+            "sourceCommit": "20d62f69afccb5d00f59438714d91740e464bd80",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-02T06:42:10Z"
+          }
+        },
+        {
           "version": "0.1.1",
-          "publishedAt": "2026-12-01T07:21:07Z",
+          "publishedAt": "2026-12-01T07:23:45Z",
           "changelog": "Message format: the quote block opens with ▍ and indents its continuation lines by two spaces; a blank line then the answer, which carries no symbol and no label.\nSeparation from your own typing: every chip ends with a blank line, so what you type in the composer starts its own paragraph instead of running into the answer.\nInsertion position: a new quote lands next to the quotes already in the draft (side by side) instead of starting a new line.\nBackward-compatible reading: every earlier shape (▍, \u003e , the 我的回复： label, the zero-width marker, no symbol at all) still splits back into quote + answer, so existing chips stay editable.",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "9e081efa72526b679d99a55499b42750583e9863ed8d568a59f9277322089ec9",
