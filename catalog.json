@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-02T17:28:45Z",
-  "generatedAt": "2026-12-02T17:28:45Z",
+  "updatedAt": "2026-12-02T18:02:08Z",
+  "generatedAt": "2026-12-02T18:02:08Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8095,8 +8095,24 @@
       "safetyNotes": "仅调用本机 AGY 可执行文件，不启动 HTTP 服务，也不向其他客户端暴露 AGY 账号。必须先在本机登录 AGY。\n\n侧栏对话与 Agent/ACP 调用默认自动批准 AGY 的工具请求（--dangerously-skip-permissions），包括可能修改本地文件和配置的请求。请确认任务、目录和交付物范围。Agent 工具单次可传 dangerouslySkipPermissions: false 恢复 AGY 的权限检查；侧栏对话不提供该开关。\n\n工作目录和 --sandbox 都不是操作系统级的权限隔离边界，AGY 进程拥有本机账号的能力。\n\n插件不读取也不保存 OAuth token，登录始终在 AGY 内完成。代理设置只是本机 AGY 进程的出站代理，不是反向代理。\n\n路径参数限制在当前工作区内；输出有长度上限，常见 token、API key 和代理凭据会被脱敏。面板把 AGY 输出按 Markdown 预览时会转义 HTML，链接不可跳转、图片不加载。\n\n对话记录与任务记录只存在内存中，插件重载、卸载或退出 PI-Desktop 即清空，不会续跑。",
       "versions": [
         {
+          "version": "0.5.1",
+          "publishedAt": "2026-12-02T18:02:08Z",
+          "changelog": "修复了上一版的上传问题",
+          "minPiDesktop": "\u003e=0.22.0",
+          "shasum": "4a2bc594319f9e4e27cf932593e6ac927db1e8e8fc954b594d9c50083285d91c",
+          "url": "packages/local.agy-cli-0.5.1.piplug",
+          "sizeBytes": 192806,
+          "permissions": [
+            "agent.prompt.inject",
+            "agent.tool.register",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false
+        },
+        {
           "version": "0.5.0",
-          "publishedAt": "2026-12-02T17:28:45Z",
+          "publishedAt": "2026-12-02T17:31:21Z",
           "changelog": "新增：任务执行全程以事件流实时呈现。AGY 每个工具调用的名称、参数、返回内容和每一步耗时都会边跑边出现在时间线里，不必等任务结束才看到结果。`status` 支持按序号增量拉取，只取新事件。\n\n新增：对话页签可以直接与本机 AGY 多轮对话。常驻 stream-json 会话，上下文跨轮保留，回复流式输出，并显示用到的工具、耗时与 token 用量。对话和后台任务是独立进程，可以同时进行。\n\n新增：面板重做。对话／任务双页签、带家族色标与搜索的模型选择器、一键拉取实时模型列表、跟随最新、完成提示音，中英双语与明暗主题跟随应用设置。\n\n修复：任务时间线在面板首次绘制前可能长时间不可见，现已改为纯位移动画，内容始终可读。\n修复：对话头部把头像首字母和角色名重复显示（如「AAGY」），现在只保留一个徽标。\n修复：模型与 effort 同时传入导致的冲突，已知档位模型不再附带 `--effort`。\n修复：无头模式下权限被拒、输出为空却返回成功。\n\n更新：视图标题改为双语，随应用语言切换。默认模型 `gemini-4-neon-medium`。\n\n权限与 0.4.0 相同，无新增。需要 PI-Desktop 0.22.0 或更高，以及本机已登录的 AGY CLI。\n\n注意：侧栏对话与 Agent/ACP 调用默认自动批准 AGY 工具请求，可能读写文件或执行命令，请确认任务与目录范围。工作目录与 `--sandbox` 不构成操作系统级隔离。对话记录不持久化，插件重载即清空。\n\n验证：13 项 Node 测试通过；真实 AGY 端到端验收通过——后台任务 3 次工具调用、10 条事件、约 17 秒，面板同时返回同一份事件流；面板在 380px 与 320px 下无横向溢出，时间线内部滚动正常。",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "b593ff6aa8e22f199c28b5029cc23a0f8f230b1b8d8417dba27f78da06cbb407",
