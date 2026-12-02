@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-02T06:42:10Z",
-  "generatedAt": "2026-12-02T06:42:10Z",
+  "updatedAt": "2026-12-02T13:16:48Z",
+  "generatedAt": "2026-12-02T13:16:48Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8014,7 +8014,7 @@
       "versions": [
         {
           "version": "0.1.2",
-          "publishedAt": "2026-12-02T06:42:10Z",
+          "publishedAt": "2026-12-02T06:44:41Z",
           "changelog": "1.多个引用标签现在可在输入框中并排显示，点击任一标签即可查看或编辑对应的引文和回复。\n2.修复了紧接引用标签输入中文或英文时，正文行首多出空格的问题。手动输入的空行和段内缩进会保留。\n3.发送时，引文使用标准 Markdown 引用格式（\u003e），回复另起一段，不再添加「我的回复：」前缀。模型直接收到完整引文、回复和正文，无需读取附件。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "50302005b685962b0af465a2b846b64ed28585d341c39746c303cd52e8a3b66b",
@@ -8091,6 +8091,29 @@
       "publisherId": "local",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.4.0",
+          "publishedAt": "2026-12-02T13:16:48Z",
+          "changelog": "新增：右侧 Antigravity 面板可直接与本机 AGY 对话。常驻 stream-json 会话，多轮共享上下文，回复流式输出，并显示 AGY 用到的工具、耗时和 token 用量。对话与后台任务是独立进程，可同时进行。\n\n新增：面板重做。对话／任务双页签、模型选择器（家族色标 + 档位标签 + 搜索 + 一键拉取实时列表）、紧凑排版、跟随最新、背景动效、完成提示音，支持中英双语与明暗主题。\n\n更新：模型列表按 agy models 实测刷新，共 20 个——Gemini 4 Neon / Carbon / Hydrogen、Orchestrator、Claude Opus 5.5 / Sonnet 5.5。默认模型改为 gemini-4-neon-medium。旧版 Flash、Sonnet 4.6、GPT-OSS 等已下线标识移除。\n\n修复：后台任务运行时对话被完全禁用。\n修复：流式回复出现重复气泡。\n修复：错误提示被轮询冲掉，且真实错误信息被空字符串覆盖。\n修复：背景模糊动画拖慢渲染，改为软渐变后帧时间约 7ms。\n\n权限与 0.3.0 相同，无新增。需要 PI-Desktop 0.22.0 或更高，以及本机已登录的 AGY CLI。\n\n注意：侧栏对话固定自动批准 AGY 工具请求，可能读写文件或执行命令，请确认任务与目录范围。对话记录不持久化，插件重载即清空。\n\n验证：13 项 Node 测试通过；真实 AGY 端到端验收通过（跨轮上下文保持、实时模型列表、对话与后台任务并行）；面板在 320/360/420/520px 四档宽度下无横向溢出。",
+          "minPiDesktop": "\u003e=0.22.0",
+          "shasum": "472cdbca7e5e96a7c21c95174a506762c85a4feb1bcf908e71fe0f1b6776e91b",
+          "url": "packages/local.agy-cli-0.4.0.piplug",
+          "sizeBytes": 256574,
+          "permissions": [
+            "agent.prompt.inject",
+            "agent.tool.register",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/chenliang2023/pi-desktop-agy-cli",
+            "sourceRef": "v0.4.0",
+            "sourceCommit": "c04790050f9fd02093fbd16250ed26d632ebdead",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-02T13:16:48Z"
+          }
+        },
         {
           "version": "0.3.0",
           "publishedAt": "2026-11-26T02:50:55Z",
