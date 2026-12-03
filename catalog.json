@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-03T05:13:47Z",
-  "generatedAt": "2026-12-03T05:13:47Z",
+  "updatedAt": "2026-12-03T16:17:20Z",
+  "generatedAt": "2026-12-03T16:17:20Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4937,6 +4937,33 @@
       "safetyNotes": "Reads the WorkBuddy, Trae and Qoder sign-ins already saved on this machine. If an install is not in its default location, only its uninstall registry entry is read to find it. Keys for encrypted fields stay in memory. Tokens go only to each vendor's own hosts: copilot.tencent.com / codebuddy.cn / codebuddy.ai / workbuddy.ai / www.workbuddy.cn, api.trae.cn / solo.trae.cn / trae-api-cn.mchost.guru / coresg-normal.trae.ai / growsg-normal.trae.ai, gateway.qoder.com.cn / openapi.qoder.com.cn / api3.qoder.sh / openapi.qoder.sh. Chat is served from 127.0.0.1.",
       "versions": [
         {
+          "version": "1.4.3",
+          "publishedAt": "2026-12-03T16:17:20Z",
+          "changelog": "- Trae：同步完整模型目录并去重，补齐实时倍率、免费标记与会员要求，保留已选模型的设置；详情缺少容量时保留同一入口已知的上下文窗口，部分详情请求失败时也及时更新倍率和会员要求。\n- Qoder：移除签到入口、活动查询与自动补领；继续展示账号额度和资源包到期时间。\n- 账号排序：下拉选择默认、令牌、积分、名称，独立图标切换正序、倒序，并记住排序选择；缺少数据的账号排在末尾。\n- 账号详情：默认收起，可单个或整区展开、折叠。刷新和排序后保留展开状态，键盘焦点和积分保留额提示跟随原账号。\n- 使用方式：提供「优先使用」「轮流使用」「临期积分优先」三个选项；选定账号后从该账号向下尝试，到末尾后回到顶部，跳过不可用账号。原「同一会话固定」设置自动转为「优先使用」。\n- 登录识别：按启用来源与地区发现账号，跳过停用地区的 WorkBuddy 桌面登录文件；修复 Trae 在 Linux 共用路径下的地区识别问题。\n- 启停恢复：读取宿主设置成功后再加载账号，读取失败时自动重试；停用与重载时取消旧额度查询及备用请求，修复 WorkBuddy 快速停用再启用时误用旧续期请求的问题。\n- 账号操作：插件停止或重载后，旧登录、删除任务停止后续扫描和设置清理，保留新实例的账号设置。\n- 首选账号：停用、移除或删除旧首选时保留同时选定的新首选；Trae、Qoder 列表为空时也可清除旧首选。\n- 设置保存：修复宿主设置与面板同时保存时互相覆盖的问题。\n- 输入框积分：模型目录刷新后保留当前选择，修正同名模型的积分归属；目录就绪后自动更新积分，切换模型或手动刷新时忽略旧请求结果。\n- 兼容性：最低宿主版本更正为 PI-Desktop 0.16.0，安装提示补充 WorkBuddy 桌面登录的归档范围。",
+          "minPiDesktop": "\u003e=0.16.0",
+          "shasum": "61cdab4f2f3645b66a57c996a1ff8cfc9c69f5b3acbe858d6f920dab979e9255",
+          "url": "packages/io.github.chengzhi-c.pi-desktop-wtq-pool-1.4.3.piplug",
+          "sizeBytes": 1234281,
+          "permissions": [
+            "background.service",
+            "clipboard.write",
+            "models.list",
+            "provider.register",
+            "renderer.extension",
+            "shell.openExternal",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/chengzhi-c/pi-desktop-wtq-pool",
+            "sourceRef": "v1.4.3",
+            "sourceCommit": "5c4ed27f725d98e60a157a64dc2bb3e8e1c56c62",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-03T16:17:20Z"
+          }
+        },
+        {
           "version": "1.4.2",
           "publishedAt": "2026-11-26T10:58:33Z",
           "changelog": "- 账号：Trae、Qoder 的固定选择随账号增减、改名和重启保持生效；同名账号的冷却和签到状态独立，旧面板操作不会指向同名替换账号。登录到期后，输入框及时显示其他可用账号。Qoder 扫描重复安装目录时保留可用登录。\n- Trae：账号昵称与其他账号 ID 相同时，选择和签到仍指向各自账号；模型目录部分刷新失败时，仅保留失败接口的旧记录，及时移除已下架模型并更新上下文限制；损坏登录文件的错误信息隐藏凭据片段。\n- WorkBuddy：首次请求按扫描后的账号数量轮换，避免漏掉可用账号；后台扫描与登录同时进行时，保留并使用新凭据；续期后的路由域名随登录文件保存；HTTP 200 返回 JSON 错误时及时释放上游连接。\n- 网关：停止或重载时取消 Trae、Qoder 的目录请求；Trae 目录被拒后及时释放连接。\n- 面板：旧轮询失败不再干扰新一轮刷新、签到和成长任务的状态。\n- 输入框积分：切换模型再切回时忽略旧操作的响应，刷新按钮及时恢复，新请求保持各自的忙碌状态。\n- 面板：切换长短页面、确认删除或刷新成长明细时保持控件位置；切换页面后，旧请求不再拉回滚动位置。\n- 模型：别名忽略首尾空格，清空后恢复默认名称。\n- 账号：不同账号不再因文件名相似而相互覆盖。删除账号时，也会清除旧版为它保存的重复登录文件，不影响其他账号。\n- 导入：默认保留已存登录。强制导入仅接受较新记录，并保留导入期间续期的登录。\n- 隐私：损坏的登录文件不会在错误中暴露原文；诊断隐藏企业与租户标识；面板和导入工具的文件错误隐藏账号标识与本机路径。",
@@ -6953,7 +6980,7 @@
       "versions": [
         {
           "version": "1.4.1",
-          "publishedAt": "2026-12-03T05:13:47Z",
+          "publishedAt": "2026-12-03T05:16:25Z",
           "changelog": "Context Insights 1.4.1 for PI-Desktop.\n\nLocal, read-only dashboard: cross-session usage, per-session context composition, per-request timeline, context events, file activity, command executions and the subagent roster. Opens as a panel or as a sidebar view. Includes the context_report agent tool.\n\nPort of dsh-context (MIT).",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "0be5bd53bf06f1ecc400fd9e346960be8afc108516be72e6b54edd8c16e58340",
