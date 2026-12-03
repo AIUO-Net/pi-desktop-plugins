@@ -3756,6 +3756,36 @@
       "downloads": 0,
       "versions": [
         {
+          "version": "0.46.0",
+          "publishedAt": "2026-12-02T08:01:28Z",
+          "changelog": "# Changelog\n\n## 0.46.0\n\n### Breaking changes\n\n- react to turn starts at once and require PI-Desktop 0.24 (`aa130da`)\n\n### Documentation\n\n- **readme:** describe turn events, allow until quit and 0.24 requirement (`4ae5ea2`)\n- **security:** add session.observe and the new poll timing (`5b2522f`)\n\n### Tests\n\n- **tests:** cover turn-start events and the idle poll delay (`4ea7baf`)",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "8a39276c3fb62741c6d346f4110a2063871050e89c170a9ce8296112d6985312",
+          "url": "packages/eskwisit.neural-radar-0.46.0.piplug",
+          "sizeBytes": 304204,
+          "permissions": [
+            "desktop.control",
+            "notify",
+            "session.observe",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/eskwisit/pi-neural-radar",
+            "sourceRef": "v0.46.0",
+            "sourceCommit": "3c42696a44d169406cbffc4162ec6de44d0d91c2",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-02T08:01:28Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.10.3",
+            "reviewedAt": "2026-12-03T01:20:10Z"
+          }
+        },
+        {
           "version": "0.45.3",
           "publishedAt": "2026-11-22T21:52:14Z",
           "changelog": "# Changelog\n\n## 0.45.3\n\n### Fixes\n\n- **view:** keep the drawer open when clicking the open agent's tooltip (`7f80e24`)\n- **view:** keep the drawer open after sending a message (`05ee161`)\n\n### Documentation\n\n- **readme:** describe tooltip clicks and sending with the drawer open (`903f9e3`)",
