@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-03T03:26:24Z",
-  "generatedAt": "2026-12-03T03:26:24Z",
+  "updatedAt": "2026-12-03T05:13:47Z",
+  "generatedAt": "2026-12-03T05:13:47Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -3757,7 +3757,7 @@
       "versions": [
         {
           "version": "0.46.0",
-          "publishedAt": "2026-12-02T08:01:28Z",
+          "publishedAt": "2026-12-03T03:28:57Z",
           "changelog": "# Changelog\n\n## 0.46.0\n\n### Breaking changes\n\n- react to turn starts at once and require PI-Desktop 0.24 (`aa130da`)\n\n### Documentation\n\n- **readme:** describe turn events, allow until quit and 0.24 requirement (`4ae5ea2`)\n- **security:** add session.observe and the new poll timing (`5b2522f`)\n\n### Tests\n\n- **tests:** cover turn-start events and the idle poll delay (`4ea7baf`)",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "8a39276c3fb62741c6d346f4110a2063871050e89c170a9ce8296112d6985312",
@@ -6923,6 +6923,60 @@
       ]
     },
     {
+      "id": "io.github.qljiange.context-insights",
+      "name": "Context Insights",
+      "description": "PI-Desktop port of dsh-context: shows what the agent is carrying, how it got there and how it uses it. Six KPI cards, a 7-day chart, an 8-week activity heatmap, an eight-category token split, a timing split, project/skill/tool/command rankings and a searchable session list with last-message preview, all from local records with a custom date range. The same dashboard also opens as a sidebar view in the work panel.",
+      "author": "qljiange",
+      "i18n": {
+        "en": {
+          "name": "Context Insights",
+          "description": "A local dashboard for what the agent carries: cross-session usage, per-session context composition, the per-request timeline, context events, file activity, command executions and the subagent roster. Opens as a panel or as a sidebar view in the work panel.",
+          "safetyNotes": "Reads PI-Desktop's own local records only (session transcripts, the app database) and is read-only. No network requests, no writes outside the plugin's own data directory, no credentials."
+        },
+        "zh-CN": {
+          "name": "上下文洞察",
+          "description": "本地上下文仪表盘：跨会话用量、单会话上下文组成、逐请求时间线、上下文事件、文件活动、命令执行与子智能体名册。可打开为独立面板，也可作为右侧工作面板的侧边视图。",
+          "safetyNotes": "只读取 PI-Desktop 本地记录（会话转录与宿主数据库），全程只读。不发起网络请求，不在插件数据目录之外写入，不读取凭据。"
+        }
+      },
+      "categories": [
+        "developer-tools",
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/qljiange/pi-context-insights",
+      "readmeMarkdown": "# Context Insights\n\nPI-Desktop port of [dsh-context](https://github.com/bowenliang123/dsh-context) for DeepSeek Harness: a local panel that shows **what the agent is carrying, how it got there, and how it uses it**.\n\nThe context is the product here. Every number comes from records PI-Desktop already writes on this machine. Nothing is uploaded, nothing is estimated silently, and nothing is written back.\n\n![panel](renderer/index.html)\n\n---\n\n## What it does\n\n**Insights page** (density matched to dsh-context)\n\n- Six KPI cards for the chosen range: sessions (with archived count), tokens (with turns and steps), estimated cost (with priced sessions), cache hit rate (with cache reads), tool calls (with tool time), active time (with model calls).\n- Range control: today / 7 days / 30 days / all, plus a custom from-to date picker; the header shows the exact window.\n- 7-day (or 30-day) chart with a token axis, input and output bars, per-day cost tooltips and a cost legend.\n- Eight-week activity heatmap with weekday and month labels, a less-to-more legend and a **Tokens / Sessions** switch.\n- **Token statistics**: eight categories with share and estimated tokens — system prompt, tool definitions, user messages, injected context, skill injections, tool calls, reasoning, replies.\n- **Timing**: model time, tool time and other overhead as a ring, with output speed in tokens per second.\n- Four rankings: projects, skills, tool calls and command executions.\n- Session list with search over title, project and last message, project chips, an archived toggle, three sort orders, a context-pressure ring and the last-message snippet. Click a row to open its context.\n\n**Session page**\n\n- Header: title, project, model, last update, last-message snippet.\n- Ten stats: turns, steps, tool calls, failures, input, output, cost, model time, tool time, compactions, context pressure.\n- Current context: stacked bar and a clickable breakdown over the same eight categories, against the model's real context window.\n- Preview drawer: the largest item of one category, truncated, only while the setting allows it.\n- Timeline: one bar per model request or per turn (step/turn switch, real turn ids from the app database), in **Total** or **Delta** mode, with compaction and model-switch flags and a click-through step detail.\n- **DNA mode**: the live context flattened into one row per item in model read order — position, category, tool name, introduced step and token cost — with click-through to that exact message.\n- Events: compactions, model switches, errors and subagent spawns.\n- File activity: every file read, written or searched, with line deltas for `Write` and `Edit`, filter chips, a path search and a ten-row fold with **Show more**.\n- Command executions: per-program grouping, status, wall-clock time and the same ten-row fold.\n- Tools table and subagent roster; the tools table folds to ten rows too.\n\n**Agent tool**\n\n`context_report` answers with the same aggregation the panel draws: `scope: active | session | all`, plus `groupBy: tool | file | command | agent | session | project | skill`. It returns numbers and names, never message text.\n\n**Commands**\n\n- `Context Insights: Open insights page`\n- `Context Insights: Open this session's context` — opens the panel and reports the live context pressure in a toast.\n- `Context Insights: Open sidebar view` — reveals the same dashboard as a sidebar view in the work panel.\n\n---\n## Sidebar view\n\nThe dashboard also runs as a sidebar view in the work panel. Run `Context Insights: Open sidebar view`, or pick **Context Insights** in the work panel view menu. The view renders `renderer/view.html`, which reuses `panel.css` and `panel.js` and only drops the titlebar band the panel needs. The view declares the `ui.view` permission.\n\n---\n\n## Install\n\n1. Open **Plugins** in PI-Desktop.\n2. **Install from file** and pick `local.context-insights-1.4.1.piplug` (produced by `PluginPack`).\n3. Reload the plugin if the permission list changed.\n4. Open the panel from the command palette: `Context Insights`.\n\nThe panel needs no project open: it reads PI-Desktop's own records, not the workspace.\n\n---\n\n## What it is not\n\n- It is not a tokenizer. Composition is **estimated** from character density and then scaled to the prompt size the provider reported for the last request. Totals, costs and cache hits are measured values, not estimates.\n- It does not compact, prune or rewrite your context. `local.context-guard` and the host's own compaction do that; this plugin only reports what happened.\n- It is not a usage dashboard for other tools. It reads PI-Desktop records only, so Claude Code, Codex or OpenCode usage never appears here.\n- It does not replace `pi.token-insights`. That plugin covers cross-tool spend; this one covers context composition, per-request evolution and file/command activity.\n\n---\n\n## Data flow and permissions\n\nDeclared permissions: `ui.panel`, `agent.tool.register`.\nDeclared permissions: `ui.panel`, `ui.view`, `agent.tool.register`.\n| Source | Path | Mode |\n| --- | --- | --- |\n| Session transcripts | `\u003capp data\u003e/sessions/*.jsonl` | read-only |\n| App database | `\u003capp data\u003e/pi.sqlite` | read-only, opened and closed per read |\n| Own settings | plugin settings store | read, and write only when you change a setting |\n\n- The plugin asks for no host control operation. Selecting a session in PI-Desktop stays a manual step; a card opens the panel's own session view instead.\n- No network access. No credentials. No writes outside the plugin's own data directory. Two pieces of text leave the plugin process: a 180-character last-message snippet per session, and a truncated preview of the largest item in one category, the second only while **Show short content previews** is on.\n- Two passive caches keep the panel fast: a per-file parse cache keyed by modification time and size, and a database snapshot keyed by its own stamp. Both live in memory.\n\n---\n\n## Settings\n\n| Setting | Default | Meaning |\n| --- | --- | --- |\n| `defaultRange` | `7d` | Range the insights page opens with |\n| `showPreview` | `true` | Off keeps every number and sends no text to the panel |\n| `previewChars` | `600` | Length of one preview block (200–2000) |\n| `contextWindowFallback` | `131072` | Window assumed when the model record has none |\n\n---\n\n## Reading the numbers\n\n- **Billed tokens** are the sum of what the provider reported for each model request, main and subagent together. The host reports uncached input and cache reads separately, so the prompt size of a request is `input + cacheRead`; the panel shows both.\n- **Cost** comes from the usage records the host writes. When a provider has no price list, the cost stays 0 instead of being invented.\n- **Context pressure** is the prompt size of the last main-agent request divided by the model's context window from the database.\n- **Composition** starts after the last compaction boundary, so the shares describe the window rather than the whole transcript. The system prompt is measured from the harness's own system message payload, and only the last copy counts because the harness re-emits it each turn.\n- A session with no transcript yet shows an explicit \"session not found\" instead of an empty page.\n\n---\n\n## Development\n\n```\nPluginScaffold → edit → PluginCheck → PluginPack → install .piplug\n```\n\nThe panel is plain HTML/CSS/JS; the plugin process is plain CommonJS with two local modules, `lib/host.js` (records) and `lib/aggregate.js` (payloads). Both run outside PI-Desktop for testing with a small Node script that points `HostStore` at a data directory.\n\n---\n\n## License and credit\n\nMIT. The idea, the page structure and the vocabulary come from `dsh-context` by bowenliang123 (Apache-2.0), which deserves the credit for showing how useful a context panel can be. This implementation shares no code with it: it reads PI-Desktop's own transcript and database format.\n",
+      "safetyNotes": "Reads only PI-Desktop's local records: session transcripts under the app data directory and the app database, both opened read-only. Message text leaves the plugin process only as a truncated preview, and only while the showPreview setting is on. No network, no credentials, no writes outside the plugin's own data directory, and no host control operations.",
+      "versions": [
+        {
+          "version": "1.4.1",
+          "publishedAt": "2026-12-03T05:13:47Z",
+          "changelog": "Context Insights 1.4.1 for PI-Desktop.\n\nLocal, read-only dashboard: cross-session usage, per-session context composition, per-request timeline, context events, file activity, command executions and the subagent roster. Opens as a panel or as a sidebar view. Includes the context_report agent tool.\n\nPort of dsh-context (MIT).",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "0be5bd53bf06f1ecc400fd9e346960be8afc108516be72e6b54edd8c16e58340",
+          "url": "packages/io.github.qljiange.context-insights-1.4.1.piplug",
+          "sizeBytes": 201459,
+          "permissions": [
+            "agent.tool.register",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-context-insights",
+            "sourceRef": "v1.4.1",
+            "sourceCommit": "294b6e0c5640def815d4be298e722e14dedcc10b",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-03T05:13:47Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "io.github.qljiange.cot-translation",
       "name": "CoT Translation",
       "description": "Translate reasoning rows automatically when they expand. Free Google translation or a paid model: an already-added model, or your own OpenAI-compatible endpoint with your key.",
@@ -6952,7 +7006,7 @@
       "versions": [
         {
           "version": "1.0.0",
-          "publishedAt": "2026-12-03T03:26:24Z",
+          "publishedAt": "2026-12-03T03:28:57Z",
           "changelog": "First public release.\n\n- Translate an expanded reasoning row automatically, no click.\n- Three channels: free Google translate, a model already added in this app, or your own OpenAI-compatible endpoint with your key.\n- Original/translation toggle on every row, translation cache, growth-based retranslation guard.\n- Bilingual settings panel with a connection test for the custom endpoint.",
           "minPiDesktop": "\u003e=0.20.1",
           "shasum": "d1223c4f80d68c93e60a6419959d9e13cf28220b827ad7dd8069c52f80917445",
@@ -8181,7 +8235,7 @@
       "versions": [
         {
           "version": "0.5.1",
-          "publishedAt": "2026-12-02T18:02:08Z",
+          "publishedAt": "2026-12-03T03:28:57Z",
           "changelog": "修复了上一版的上传问题",
           "minPiDesktop": "\u003e=0.22.0",
           "shasum": "4a2bc594319f9e4e27cf932593e6ac927db1e8e8fc954b594d9c50083285d91c",
@@ -11826,7 +11880,7 @@
       "versions": [
         {
           "version": "0.9.0",
-          "publishedAt": "2026-12-03T01:19:25Z",
+          "publishedAt": "2026-12-03T03:28:57Z",
           "changelog": "## 0.9.0\n\n- Sub-sessions now appear as a native worker hierarchy under the session that started them.\n- The session context card shows clickable links to related collaboration sessions.\n- Requires a PI-Desktop version that supports context cards.",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "d0a6daf54b00d4b9d4611eb69eef96a13d5d6f8860a8cc204846055dc5e42e35",
