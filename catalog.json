@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-03T16:17:20Z",
-  "generatedAt": "2026-12-03T16:17:20Z",
+  "updatedAt": "2026-12-03T16:20:01Z",
+  "generatedAt": "2026-12-03T16:20:01Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4938,7 +4938,7 @@
       "versions": [
         {
           "version": "1.4.3",
-          "publishedAt": "2026-12-03T16:17:20Z",
+          "publishedAt": "2026-12-03T16:20:01Z",
           "changelog": "- Trae：同步完整模型目录并去重，补齐实时倍率、免费标记与会员要求，保留已选模型的设置；详情缺少容量时保留同一入口已知的上下文窗口，部分详情请求失败时也及时更新倍率和会员要求。\n- Qoder：移除签到入口、活动查询与自动补领；继续展示账号额度和资源包到期时间。\n- 账号排序：下拉选择默认、令牌、积分、名称，独立图标切换正序、倒序，并记住排序选择；缺少数据的账号排在末尾。\n- 账号详情：默认收起，可单个或整区展开、折叠。刷新和排序后保留展开状态，键盘焦点和积分保留额提示跟随原账号。\n- 使用方式：提供「优先使用」「轮流使用」「临期积分优先」三个选项；选定账号后从该账号向下尝试，到末尾后回到顶部，跳过不可用账号。原「同一会话固定」设置自动转为「优先使用」。\n- 登录识别：按启用来源与地区发现账号，跳过停用地区的 WorkBuddy 桌面登录文件；修复 Trae 在 Linux 共用路径下的地区识别问题。\n- 启停恢复：读取宿主设置成功后再加载账号，读取失败时自动重试；停用与重载时取消旧额度查询及备用请求，修复 WorkBuddy 快速停用再启用时误用旧续期请求的问题。\n- 账号操作：插件停止或重载后，旧登录、删除任务停止后续扫描和设置清理，保留新实例的账号设置。\n- 首选账号：停用、移除或删除旧首选时保留同时选定的新首选；Trae、Qoder 列表为空时也可清除旧首选。\n- 设置保存：修复宿主设置与面板同时保存时互相覆盖的问题。\n- 输入框积分：模型目录刷新后保留当前选择，修正同名模型的积分归属；目录就绪后自动更新积分，切换模型或手动刷新时忽略旧请求结果。\n- 兼容性：最低宿主版本更正为 PI-Desktop 0.16.0，安装提示补充 WorkBuddy 桌面登录的归档范围。",
           "minPiDesktop": "\u003e=0.16.0",
           "shasum": "61cdab4f2f3645b66a57c996a1ff8cfc9c69f5b3acbe858d6f920dab979e9255",
@@ -6954,21 +6954,9 @@
       "name": "Context Insights",
       "description": "PI-Desktop port of dsh-context: shows what the agent is carrying, how it got there and how it uses it. Six KPI cards, a 7-day chart, an 8-week activity heatmap, an eight-category token split, a timing split, project/skill/tool/command rankings and a searchable session list with last-message preview, all from local records with a custom date range. The same dashboard also opens as a sidebar view in the work panel.",
       "author": "qljiange",
-      "i18n": {
-        "en": {
-          "name": "Context Insights",
-          "description": "A local dashboard for what the agent carries: cross-session usage, per-session context composition, the per-request timeline, context events, file activity, command executions and the subagent roster. Opens as a panel or as a sidebar view in the work panel.",
-          "safetyNotes": "Reads PI-Desktop's own local records only (session transcripts, the app database) and is read-only. No network requests, no writes outside the plugin's own data directory, no credentials."
-        },
-        "zh-CN": {
-          "name": "上下文洞察",
-          "description": "本地上下文仪表盘：跨会话用量、单会话上下文组成、逐请求时间线、上下文事件、文件活动、命令执行与子智能体名册。可打开为独立面板，也可作为右侧工作面板的侧边视图。",
-          "safetyNotes": "只读取 PI-Desktop 本地记录（会话转录与宿主数据库），全程只读。不发起网络请求，不在插件数据目录之外写入，不读取凭据。"
-        }
-      },
       "categories": [
-        "developer-tools",
-        "productivity"
+        "productivity",
+        "usage-analytics"
       ],
       "verified": false,
       "trust": "community",
