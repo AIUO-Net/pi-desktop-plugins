@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-03T16:20:01Z",
-  "generatedAt": "2026-12-03T16:20:01Z",
+  "updatedAt": "2026-12-04T05:07:06Z",
+  "generatedAt": "2026-12-04T05:07:06Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8166,6 +8166,27 @@
       "homepage": "https://github.com/ioppe/pi-plugin-reply-annotations",
       "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中并把「引用」chip 写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
       "versions": [
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-12-04T05:07:06Z",
+          "changelog": "修复了引用含 LaTeX 公式的消息时，字符重复、下标被拆成多行的问题。\n\n1.在原消息中选中带公式的文字并点击「回复」，弹窗会在原句中排版行内公式、下标和分式，也支持独立成行的公式。\n2.点击「编辑原文」可修改 TeX，再点击「预览」查看排版效果。插入草稿后，点击引用标签可以再次查看公式。发送时模型会收到编辑后的 TeX 原文。\n3.插件随包提供公式渲染引擎，支持离线预览。此前已存成散乱字符的引用，可以从原消息重新选取。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "805c64b9f6970fa19d5e9a9d12503d1bdf085e9f2f9fa92fce5e546723e9b9a3",
+          "url": "packages/ioppe.reply-annotations-0.1.3.piplug",
+          "sizeBytes": 674856,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/ioppe/pi-plugin-reply-annotations",
+            "sourceRef": "v0.1.3",
+            "sourceCommit": "589e0afd29927e99929fc6c0c06d6ce7e8d51daf",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-04T05:07:06Z"
+          }
+        },
         {
           "version": "0.1.2",
           "publishedAt": "2026-12-02T06:44:41Z",
