@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-05T15:39:03Z",
-  "generatedAt": "2026-12-05T15:39:03Z",
+  "updatedAt": "2026-12-06T11:20:53Z",
+  "generatedAt": "2026-12-06T11:20:53Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4624,6 +4624,27 @@
       "safetyNotes": "纯声明式主题，仅申请 ui.theme 权限。main.js 为空生命周期，不注入脚本、不访问网络、不注册工具、不更改宿主或其他插件行为。宿主直接读取包内 CSS 与内嵌 OFL 字体，切换主题即可恢复；不含 Anthropic 专有字体、logo 或官方产品代码。",
       "versions": [
         {
+          "version": "1.2.2",
+          "publishedAt": "2026-12-06T11:20:53Z",
+          "changelog": "浅/深色轻表面与内嵌卡片层次修复\n高对比与强制色焦点修复\nCSS 构建编译器加固与冗余清理",
+          "minPiDesktop": "\u003e=0.20.1",
+          "shasum": "ce184e41285ecf11357f748427fdc8b0cf05afbe860a9df8cf88a479d05f9b00",
+          "url": "packages/io.github.b1eight.pi-desktop-claude-theme-1.2.2.piplug",
+          "sizeBytes": 59273,
+          "permissions": [
+            "ui.theme"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/B1eight/pi-desktop-claude-theme",
+            "sourceRef": "v1.2.2",
+            "sourceCommit": "c4dd29d9b3326da279a738113cb152cc341b85f3",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-06T11:20:53Z"
+          }
+        },
+        {
           "version": "1.2.1",
           "publishedAt": "2026-11-26T05:12:43Z",
           "changelog": "- **复合搜索框单边框修复**：排除「添加 AI 服务」等包裹型搜索框（`.service-chooser-search`、`.provider-service-search`、`.model-default-search`）与 `.scheduled-instruction-input` 的内层输入聚焦阴影，外层搜索框统一为克制的 1px 中性描边（同步覆写高对比度与强制色模式）。\n- **推理等级颜色闭环**：模型选择弹层底部的分段滑块选中态（`.composer-thinking-tick.active`）与输入栏常驻推理等级统一采用陶土色，同时优化滑块轨道与胶囊在浅/深色模式下的层次与可读性。\n- **多栏分区边界增强**：为左侧栏（`.sidebar-surface` / `.settings-nav`）补齐常驻 1px 右分隔线，右侧工作面板（`.work-panel`）恢复为轻量面板底色并补齐 1px 左分隔线及顶栏/窗口控制区连续底线。",
@@ -4938,7 +4959,7 @@
       "versions": [
         {
           "version": "1.4.4",
-          "publishedAt": "2026-12-05T09:50:37Z",
+          "publishedAt": "2026-12-05T15:41:38Z",
           "changelog": "### 模型与对话\n\n- 修正模型设置中的默认思考等级显示。\n- WorkBuddy：取消勾选 `off`（关闭思考）并保存后，输入框同步移除该选项。\n- Trae、Qoder：正确执行禁用工具调用的设置，保留对话中的历史工具结果。\n- 流式响应：完整事件和末尾事件统一执行大小限制，及时拒绝超大的数据帧。\n\n### 账号与签到\n\n- Trae、Qoder：并发请求失败时保留较长的冷却时间，避免账号过早恢复使用。\n- Qoder：流式响应返回 `401` 或 `403` 时识别为登录失效，自动尝试其他账号。\n- WorkBuddy：凭据归档或删除记录结构异常时保留原文件，避免覆盖归档或重新接管旧账号。\n- Trae：移除 CLI 账号的签到入口和自动签到，保留 Trae CN、TRAE SOLO CN 桌面账号的签到功能。\n\n### 面板与诊断\n\n- 模型页：修复长列表中的会员提示导致页脚下方出现大片空白、整页滚动条过长的问题。\n- Trae：账号卡片收起时显示登录来源；未发现账号时，连接检查提示应登录的桌面应用。\n- 连接检查：地址不匹配时，诊断信息仅显示本机地址。",
           "minPiDesktop": "\u003e=0.16.0",
           "shasum": "49bdf420bdf4e030fe87870cb32607bb78971846be125276e85d386c736c5d9e",
@@ -12836,7 +12857,7 @@
       "versions": [
         {
           "version": "0.3.0",
-          "publishedAt": "2026-12-05T15:39:03Z",
+          "publishedAt": "2026-12-05T15:41:38Z",
           "changelog": "## 联网访问 0.3.0\n\n同步上游 `nicobailon/pi-web-access` 到 v0.48.0（commit `896d75b`）。\n\n### 新增供应商\n\n- `autom`：Autom Google SERP 搜索\n- `specstream`：SpecStream Search API\n\n两者都需要 API key，且只在显式指定 `provider` 时生效，不参与 `all` 聚合搜索。\n\n### 其余\n\n四个工具、面板与配置项与 0.2.1 一致。上游源码 16 个文件更新、4 个新增，共 263 个文件；改动白名单仍为空，`verify:upstream` 报告 0 差异。可用供应商从 44 个增加到 46 个。\n\n### English\n\nUpstream synced to `nicobailon/pi-web-access` v0.48.0 (commit `896d75b`).\n\nTwo new search providers: `autom` and `specstream`. Both need an API key and only run when selected explicitly; neither joins the `all` aggregate.\n\nThe four tools, the panel and the settings are unchanged from 0.2.1. Sixteen upstream files were updated and four added (263 vendored, 0 patches); `verify:upstream` reports 0 differences. The usable provider count moves from 44 to 46.",
           "minPiDesktop": "\u003e=0.20.1",
           "shasum": "c1268a336158cde0d2c119ee2ac9fa8bd423082e1fd0ec6a110b16811193a9e4",
