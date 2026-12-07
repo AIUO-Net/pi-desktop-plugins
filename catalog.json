@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-07T08:42:58Z",
-  "generatedAt": "2026-12-07T08:42:58Z",
+  "updatedAt": "2026-12-07T16:40:43Z",
+  "generatedAt": "2026-12-07T16:40:43Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8243,7 +8243,7 @@
       "versions": [
         {
           "version": "0.1.4",
-          "publishedAt": "2026-12-07T08:42:58Z",
+          "publishedAt": "2026-12-07T08:45:37Z",
           "changelog": "1.在光标处插入引用。 先把光标放在输入框中需要引用的位置，再选中原文并点击「回复」。首个和后续引用都会插在该位置，插入后可紧接标签继续打字。首次使用时若尚未放置光标，引用会追加到草稿末尾。\n2.从原文编辑回复。 已引用的选区旁会显示「引用 N」。点击原文标签即可修改对应回复，输入框里的标签会在原位更新。即使同一句话被引用两次，也能分别编辑。发送草稿或删除对应引用后，原文标记会随之消失。\n3.统一标签外观。 原文与输入框中的引用现在共用拼图图标、圆角、字号和主题配色。输入框标签上的 × 用于移除引用。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "58c1ff806a0c5fa274c2d60a26fc065461a2660d1ea6f6c509bd7b70a211f1fa",
@@ -8373,6 +8373,29 @@
       "readmeMarkdown": "# Agents Anywhere 远程助手 (2.2 协议)\n\n## 用途 / What it is\n\n本插件让手机端 Agents Anywhere 通过 **Agent Server 2.2.0** 协议连接本机 PI-Desktop：查看会话列表、创建会话、发送指令、中止任务。\n\nThis plugin connects PI-Desktop to the Agents Anywhere mobile app using the **Agent Server 2.2.0** protocol. It lists sessions, creates sessions, sends messages and interrupts tasks.\n\n## 为什么新增 / Why a new plugin\n\n本插件是新增的独立插件，不是 `pi.agents-anywhere` 的更新版。原插件长期不更新，已无法兼容当前服务端。\n\n- 原插件 `pi.agents-anywhere` 1.0.3 仍使用已停用的 `wss://HOST/connector/v2/rpc`，Agent Server 2.2.0 返回 **403**。\n- 其默认域名 `api.agents-anywhere.com` 无 DNS 记录。\n- 它调用不存在的 `pi.storage` 与 `pi.bus` API，启动时抛 `TypeError` 并崩溃。\n- 原插件使用不同 ID，市场更新通道不会替换它，等待上游修复无法解决协议废弃。\n\n因此本插件以新 ID `local.agents-anywhere-v2` 重新实现 2.2.0 协议，不修改、不 fork 原插件。\n\nThis is a new independent plugin, not an update to `pi.agents-anywhere`. The original plugin has not been updated and is no longer compatible with the current server. It still calls the retired `wss://HOST/connector/v2/rpc` endpoint, which returns HTTP 403 on Agent Server 2.2.0. Its default host `api.agents-anywhere.com` has no DNS record. It calls non-existent `pi.storage` and `pi.bus` APIs and crashes on load with a `TypeError`. The original uses a different plugin ID, so the marketplace update channel cannot replace it. This plugin therefore ships under a new ID with a fresh 2.2.0 implementation and does not modify or fork the original.\n\n新版握手：\n\n```\nPOST https://web.agents-anywhere.com/api/v2/connector/auth\n     Authorization: Connector \u003cconnectorId\u003e:\u003cconnectorToken\u003e\n  -\u003e { \"accessToken\": \"...\", \"expiresIn\": 3600 }\n\nWSS  wss://web.agents-anywhere.com/api/v2/connector/ws\n     Authorization: Bearer \u003caccessToken\u003e\n     X-Device-OS: windows\n```\n\n帧格式：\n\n```\nrequest      {\"id\":\"rpc_...\",\"type\":\"request\",\"method\":\"runtime.discover\",\"params\":{}}\nresponse     {\"id\":\"rpc_...\",\"type\":\"response\",\"ok\":true,\"result\":{...}}\nnotification {\"type\":\"notification\",\"method\":\"connector.heartbeat\",\"params\":{}}\n```\n\n## 不是什么 / What it is not\n\n- 它不是应用内置的 `@agents-anywhere/dsh-bridge-next` 连接器，不启动 `anywhere-cli` 进程。\n- 它不提供完整时间线同步、附件、审批交互、终端中继。\n- 它不读取或写入 `~/.agents-anywhere` 目录。\n\n## 配置 / Configuration\n\n1. 在侧边栏点击「远程助手」，或运行命令「远程助手 v2：打开面板」。\n2. 在手机端「使用命令行连接」复制整行命令，粘贴到面板并点击「识别并建立连接」。\n3. 或手动填写 `serverUrl`、`connectorId`、`connectorToken`、`deviceName`，点击「保存并立即连接」。\n4. 状态变为「在线」即连接成功。\n\n默认 `serverUrl` 为 `https://web.agents-anywhere.com`。\n\n## 权限与数据流 / Permissions and data flow\n\n| 项 | 说明 |\n| --- | --- |\n| `ui.panel` | 打开配置面板 |\n| `ui.view` | 侧边栏「远程助手」入口 |\n| 出网实现 | Node 内置 `https`，不调用 `pi.net.fetch`；`net.domains` 声明目标域名 |\n| `desktop.control` | 调用 `session/collaboration/*` 桥接会话操作 |\n| 网络目标 | 仅 `web.agents-anywhere.com`、`api.agents-anywhere.com` |\n| 凭据 | `serverUrl` / `connectorId` / `connectorToken` / `deviceName` 保存在本机插件设置；不进入面板 HTML 之外的日志 |\n| 传输 | HTTPS + WSS，客户端帧带掩码 |\n\n远程指令复用本地会话权限，不绕过宿主边界。\n\n## 实现说明 / Implementation\n\n`ws-client.js` 使用 Node 内置 `https` / `crypto` 实现 WebSocket 升级、帧编解码、掩码、心跳与分片，不依赖第三方 `ws` 包或宿主 `pi.net.websocket` 事件契约。\n\n`main.js` 导出 `onLoad` / `onUnload` / `onPanelInvoke`，面板通过 `window.pluginBridge.invoke` 通信。\n\n## 主题适配 / Theme\n\n`views/panel.html` 使用宿主注入的 `--pi-bg`、`--pi-fg`、`--pi-card-bg`、`--pi-border`、`--pi-muted-fg`、`--pi-font-family` 变量跟随明暗主题，并监听 `appearance:changed` 与 `app.getAppearance` 设置 `data-base`。输入框、日志框、幽灵按钮与状态徽章用 `color-mix()` 从主题色派生，不保留固定深色值。\n",
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
+        {
+          "version": "2.0.1",
+          "publishedAt": "2026-12-07T16:40:43Z",
+          "changelog": "## 2.0.1\n\n修复：设备在线，但手机端显示「还没有配置 Runtime。」且「可添加」为空。\n\n- \runtime.discover 现在返回非空 configSchema（revision 1，空 object schema）。服务端 schema 不再为 null，网页端不再过滤该 Runtime 类型。\n- \runtime.configSchema 返回同一 schema；\runtime.config 回显提交的配置。\n- \runtime.start / \runtime.stop 返回 \runtime、instanceId、configDigest。\n\nFix: the device page no longer hides the runtime type.\n\n- \runtime.discover advertises a non-null configSchema (revision 1, empty object schema), so the server no longer stores schema: null and the web UI keeps the type under Available to add.\n- \runtime.configSchema returns the same schema; \runtime.config echoes the submitted config.\n- \runtime.start and \runtime.stop return \runtime, instanceId and configDigest.",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "45661a95a4f842624d28384d515cab83ce7945e35f6c6a3c116bffa23391c844",
+          "url": "packages/local.agents-anywhere-v2-2.0.1.piplug",
+          "sizeBytes": 44379,
+          "permissions": [
+            "desktop.control",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-agents-anywhere-v2",
+            "sourceRef": "v2.0.1",
+            "sourceCommit": "d6e9233cc05da4134cded99c514bacb514ee7560",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-07T16:40:43Z"
+          }
+        },
         {
           "version": "2.0.0",
           "publishedAt": "2026-12-06T14:11:58Z",
