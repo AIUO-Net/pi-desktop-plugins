@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-07T16:56:17Z",
-  "generatedAt": "2026-12-07T16:56:17Z",
+  "updatedAt": "2026-12-07T17:07:35Z",
+  "generatedAt": "2026-12-07T17:07:35Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8374,8 +8374,32 @@
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
         {
+          "version": "2.0.4",
+          "publishedAt": "2026-12-07T17:07:35Z",
+          "changelog": "## 2.0.4\n\n项目目录已可用。本版修模型。\n\n- 模型改走插件 API pi.models.list()。宿主把 models.list 只暴露给该 API，pi.desktop.invoke 不支持。\n- 首次读取成功后缓存 60 秒，避免每次刷新都问宿主。\n- 读取失败或返回空时仍回退一条默认模型，选择器不为空。\n- 字段兼容 id / modelId / value / slug 与 name / displayName / label，最多 200 条。\n\nModel list now uses pi.models.list(), the only API the host exposes for models.list.",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "ed8569a0ff7a1b2487be81538b1f41083c8b33ac77d5ea1fab4ac78c88ddf9fe",
+          "url": "packages/local.agents-anywhere-v2-2.0.4.piplug",
+          "sizeBytes": 48319,
+          "permissions": [
+            "desktop.control",
+            "models.list",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-agents-anywhere-v2",
+            "sourceRef": "v2.0.4",
+            "sourceCommit": "dd064e62ac665128f09ad918d225022c4e474f71",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-07T17:07:35Z"
+          }
+        },
+        {
           "version": "2.0.3",
-          "publishedAt": "2026-12-07T16:56:17Z",
+          "publishedAt": "2026-12-07T16:59:02Z",
           "changelog": "## 2.0.3\n\n模型列表改为读取宿主。\n\n- 新增 models.list 权限。\n- runtime.modelCatalog 调用 pi.desktop.invoke({ operation: 'models.list' })，返回真实模型。\n- 宿主无返回时回退一条默认模型，选择器不会为空。\n- 结果缓存 60 秒。\n- 模型字段容错：id / modelId / value / slug，名称 name / displayName / label。\n\nModel catalog now reads the host list through models.list (permission added). Falls back to one default model.",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "72546ad43ede5ffe3cf59e76606a418b16275e84a515759217680b966b4fa41f",
