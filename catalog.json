@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-07T16:51:35Z",
-  "generatedAt": "2026-12-07T16:51:35Z",
+  "updatedAt": "2026-12-07T16:56:17Z",
+  "generatedAt": "2026-12-07T16:56:17Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8374,8 +8374,25 @@
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
         {
+          "version": "2.0.3",
+          "publishedAt": "2026-12-07T16:56:17Z",
+          "changelog": "## 2.0.3\n\n模型列表改为读取宿主。\n\n- 新增 models.list 权限。\n- runtime.modelCatalog 调用 pi.desktop.invoke({ operation: 'models.list' })，返回真实模型。\n- 宿主无返回时回退一条默认模型，选择器不会为空。\n- 结果缓存 60 秒。\n- 模型字段容错：id / modelId / value / slug，名称 name / displayName / label。\n\nModel catalog now reads the host list through models.list (permission added). Falls back to one default model.",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "72546ad43ede5ffe3cf59e76606a418b16275e84a515759217680b966b4fa41f",
+          "url": "packages/local.agents-anywhere-v2-2.0.3.piplug",
+          "sizeBytes": 48297,
+          "permissions": [
+            "desktop.control",
+            "models.list",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false
+        },
+        {
           "version": "2.0.2",
-          "publishedAt": "2026-12-07T16:51:35Z",
+          "publishedAt": "2026-12-07T16:54:21Z",
           "changelog": "## 2.0.2\n\n修复三处：能力集校验、模型识别、项目路径。\n\n- runtime.capabilities / session.capabilities 返回 revision，服务端不再报 ProtocolCapabilitySet revision Field required。\n- runtime.modelCatalog 返回一条主机默认模型，不再返回 null。\n- 新增 fs.readDir 与 fs.readText，文件对话框可以浏览盘符与目录。\n- runtime.permissionCatalog 返回空权限目录。\n\nFix: capability set revision, model catalog and filesystem browsing for the project path picker.",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "7f95491c3eb4644dcfff23bf9cb8362dcb6aaf51a11019cf3ff12761a309fcc0",
