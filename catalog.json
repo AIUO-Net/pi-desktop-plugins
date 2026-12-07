@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-07T16:40:43Z",
-  "generatedAt": "2026-12-07T16:40:43Z",
+  "updatedAt": "2026-12-07T16:51:35Z",
+  "generatedAt": "2026-12-07T16:51:35Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8374,8 +8374,31 @@
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
         {
+          "version": "2.0.2",
+          "publishedAt": "2026-12-07T16:51:35Z",
+          "changelog": "## 2.0.2\n\n修复三处：能力集校验、模型识别、项目路径。\n\n- runtime.capabilities / session.capabilities 返回 revision，服务端不再报 ProtocolCapabilitySet revision Field required。\n- runtime.modelCatalog 返回一条主机默认模型，不再返回 null。\n- 新增 fs.readDir 与 fs.readText，文件对话框可以浏览盘符与目录。\n- runtime.permissionCatalog 返回空权限目录。\n\nFix: capability set revision, model catalog and filesystem browsing for the project path picker.",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "7f95491c3eb4644dcfff23bf9cb8362dcb6aaf51a11019cf3ff12761a309fcc0",
+          "url": "packages/local.agents-anywhere-v2-2.0.2.piplug",
+          "sizeBytes": 46585,
+          "permissions": [
+            "desktop.control",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-agents-anywhere-v2",
+            "sourceRef": "v2.0.2",
+            "sourceCommit": "e320762660fd77eee37147d3e9c9fb9778cb0553",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-07T16:51:35Z"
+          }
+        },
+        {
           "version": "2.0.1",
-          "publishedAt": "2026-12-07T16:40:43Z",
+          "publishedAt": "2026-12-07T16:43:26Z",
           "changelog": "## 2.0.1\n\n修复：设备在线，但手机端显示「还没有配置 Runtime。」且「可添加」为空。\n\n- \runtime.discover 现在返回非空 configSchema（revision 1，空 object schema）。服务端 schema 不再为 null，网页端不再过滤该 Runtime 类型。\n- \runtime.configSchema 返回同一 schema；\runtime.config 回显提交的配置。\n- \runtime.start / \runtime.stop 返回 \runtime、instanceId、configDigest。\n\nFix: the device page no longer hides the runtime type.\n\n- \runtime.discover advertises a non-null configSchema (revision 1, empty object schema), so the server no longer stores schema: null and the web UI keeps the type under Available to add.\n- \runtime.configSchema returns the same schema; \runtime.config echoes the submitted config.\n- \runtime.start and \runtime.stop return \runtime, instanceId and configDigest.",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "45661a95a4f842624d28384d515cab83ce7945e35f6c6a3c116bffa23391c844",
