@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-07T17:07:35Z",
-  "generatedAt": "2026-12-07T17:07:35Z",
+  "updatedAt": "2026-12-08T04:40:46Z",
+  "generatedAt": "2026-12-08T04:40:46Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -10611,6 +10611,30 @@
       "downloads": 0,
       "homepage": "https://github.com/zwwangoo/pi-terminal",
       "versions": [
+        {
+          "version": "0.5.1",
+          "publishedAt": "2026-12-08T04:40:46Z",
+          "changelog": "### 修复\n- **跨项目切换不再串台**：终端位置（本地/远程与工作目录）改为直接取自宿主的会话快照 `session.getActive().projectPath`，修复跨项目快速切换会话时因 `workspace.get()` 滞后导致本地会话错开到远程主机或上一个项目目录的问题；同时支持同一会话迁移项目后自动同步。\n- **双向会话归属过滤**：本地项目不再显示同会话 ID 下残留的远程终端，远程项目也不再显示本地或异主机的终端。\n- **热更新 / 插件重载后自动重附着**：后端进程每次启动生成唯一 `bootId`，面板检测到后端重载后自动重新附着当前可见与后台缓存的 tmux 标签页，修复重载后标签无法输入输出的问题。\n- **并发切会话防错位**：面板在新建标签与切会话并发时通过 `epoch` 丢弃过期结果，后端拒绝过期的 `term.open` 请求，且新建远程标签预检不再阻塞会话切换跟随。\n- **本地目录校验**：本地项目目录不存在时明确报错，不再静默回落到主目录。\n\n### 升级提示\n- 本版本用于替代 0.5.0；从 0.5.0 热升级到 0.5.1 后，如终端面板页面未自动刷新，重开一次终端面板即可启用基于 `bootId` 的热重载自动重附着。",
+          "minPiDesktop": "\u003e=0.17.0",
+          "shasum": "d92bd2acfff415a60829be563e133fb464539dd4e5a529808f7aef6829bad113",
+          "url": "packages/local.terminal-0.5.1.piplug",
+          "sizeBytes": 642437,
+          "permissions": [
+            "clipboard.read",
+            "clipboard.write",
+            "shell.openExternal",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/zwwangoo/pi-terminal",
+            "sourceRef": "v0.5.1",
+            "sourceCommit": "00e33afcbbcbc387f3b75bf0dd767589f4f96695",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-08T04:40:46Z"
+          }
+        },
         {
           "version": "0.5.0",
           "publishedAt": "2026-11-19T06:50:00Z",
