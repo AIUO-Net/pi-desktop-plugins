@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-08T04:40:46Z",
-  "generatedAt": "2026-12-08T04:40:46Z",
+  "updatedAt": "2026-12-08T10:59:24Z",
+  "generatedAt": "2026-12-08T10:59:24Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9372,6 +9372,57 @@
             "risk": "medium",
             "policyVersion": "2026.10.2",
             "reviewedAt": "2026-10-28T09:06:06Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "local.pet-companion",
+      "name": "Pet Companion",
+      "description": "A floating pixel pet for PI-Desktop. Track tasks across sessions, review progress and completion summaries, and chat in the original session. Customize the widget and browse a community pet catalog.",
+      "author": "Len",
+      "i18n": {
+        "zh-CN": {
+          "name": "桌面宠物",
+          "description": "PI-Desktop 像素宠物悬浮挂件。查看多个会话的任务状态、进度说明和完成摘要，也可在原会话中继续聊天。支持调整挂件样式，并浏览社区宠物图鉴。"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "homepage": "https://github.com/chenliang2023/pet-companion",
+      "readmeMarkdown": "# 像素宠物 / Pixel Pet Companion\r\n\r\nPI-Desktop 的像素宠物悬浮挂件，可查看会话任务、阅读进度与完成摘要，并管理本机宠物。\r\n\r\n## 功能\r\n\r\n- 查看多个会话的运行、待确认、摘要生成、完成和错误状态。\r\n- 展开任务查看步骤与摘要，也可打开对应的原会话或继续聊天。\r\n- 调整悬浮窗、面板尺寸、字号和字体。\r\n- 浏览 codex-pets.net 宠物图鉴；下载的宠物仅保存在本机。\r\n- 完成摘要默认开启，可在侧栏选择模型和思考强度，或关闭摘要。\r\n\r\n## 安全与隐私\r\n\r\n插件只把可读取的本轮公开文本交给所选模型生成进度说明或完成摘要，可能消耗模型额度。宠物素材经过校验后保存在本机；插件不会执行宠物包内的代码，也不会再分发素材。\r\n\r\n## 要求\r\n\r\nPI-Desktop 0.24.0 或更新版本。任务追踪范围取决于宿主可提供的会话状态和公开消息。",
+      "safetyNotes": "桌面控制用于读取 PI-Desktop 任务状态和本轮可读取的公开消息，并打开用户选择的原会话；只有用户主动提交的消息才会发送到该会话。进度说明和完成摘要会把有限的本轮公开文本发送给所选模型，可能消耗额度，可在侧栏关闭。社区宠物经过校验后仅保存在本机，不执行或再分发。\r\n\r\nDesktop control reads PI-Desktop task status and readable public messages from the current turn, and opens only the conversation selected by the user. Messages are sent only when explicitly submitted by the user. Progress and completion summaries send a bounded excerpt of public turn text to the selected model and may use quota; summaries can be disabled in the sidebar. Community pets are validated and stored locally; they are not executed or redistributed.",
+      "versions": [
+        {
+          "version": "2.3.0",
+          "publishedAt": "2026-12-08T10:59:24Z",
+          "changelog": "## 2.3.0\n\n- Compact progress bubbles; ordinary updates auto-dismiss, and hovering pauses the timer.\n- Group tasks with expandable details, recent steps, and completion summaries.\n- Resize the task panel from its edges; save its size, font, and typography.\n- Summarize readable public progress from the current turn with the selected model. Completion summaries take priority, and model calls share a rate limit.\n- Choose the bubble expansion direction near screen edges while keeping the pet in place.\n- Fix language-resource initialization for the widget and sidebar.\n\n## 2.3.0 更新\n\n- 优化进度气泡：普通更新会自动收起，悬停时暂停计时。\n- 支持任务分组、展开查看最近步骤和完成摘要。\n- 可拖动面板边缘调整大小，并保存尺寸与字体设置。\n- 使用所选模型概括可读取的本轮公开进展；完成摘要优先，模型调用共享限流。\n- 靠近屏幕边缘时自动选择气泡展开方向，并尽量保持宠物位置。\n- 修复挂件和侧栏的语言资源初始化。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "13b41d16f374b0d5307f627c9ebfcd0d1e4feae901098c461bb0d268eaa42761",
+          "url": "packages/local.pet-companion-2.3.0.piplug",
+          "sizeBytes": 219506,
+          "permissions": [
+            "agent.complete",
+            "desktop.control",
+            "models.list",
+            "net.fetch",
+            "session.read.all",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/chenliang2023/pet-companion",
+            "sourceRef": "v2.3.0",
+            "sourceCommit": "08d5a9f4f75b9f06298a73feaf41e0a1bc0df53c",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-08T10:59:24Z"
           }
         }
       ]
