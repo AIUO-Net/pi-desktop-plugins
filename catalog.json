@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T04:47:07Z",
-  "generatedAt": "2026-12-09T04:47:07Z",
+  "updatedAt": "2026-12-09T05:05:44Z",
+  "generatedAt": "2026-12-09T05:05:44Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8463,6 +8463,30 @@
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
         {
+          "version": "2.0.5",
+          "publishedAt": "2026-12-09T05:05:44Z",
+          "changelog": "## 2.0.5\n\n修复手机端无法获取模型。\n\n- runtime.discover 能力表增加 modelCatalog:true，并按官方协议映射上报 catalog.model/catalog.effort。\n- runtime.modelCatalog 改用 Agent Server 2.2.0 官方线上格式：displayName、reasoningItems、group、selectionId。\n- selectionId 与服务端 protocol_selection_id 算法一致。\n- 模型解析读取宿主真实字段 key/label/alias/thinkingLevels/providerName。\n- 仅缓存非空结果；失败回退默认条目；面板日志输出模型数量。\n\nModel catalog now uses the official Agent Server 2.2.0 wire format and advertises catalog.model, so the phone can list PI-Desktop models and reasoning levels again.",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "53beab9af5b733ef8ee6507dec9ccbf3859b58caae7cc6e4403e38e8b4660bdf",
+          "url": "packages/local.agents-anywhere-v2-2.0.5.piplug",
+          "sizeBytes": 55845,
+          "permissions": [
+            "desktop.control",
+            "models.list",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-agents-anywhere-v2",
+            "sourceRef": "v2.0.5",
+            "sourceCommit": "4eacf4a98faac1a34617239a946d93f8544df290",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-09T05:05:44Z"
+          }
+        },
+        {
           "version": "2.0.4",
           "publishedAt": "2026-12-08T11:02:07Z",
           "changelog": "## 2.0.4\n\n项目目录已可用。本版修模型。\n\n- 模型改走插件 API pi.models.list()。宿主把 models.list 只暴露给该 API，pi.desktop.invoke 不支持。\n- 首次读取成功后缓存 60 秒，避免每次刷新都问宿主。\n- 读取失败或返回空时仍回退一条默认模型，选择器不为空。\n- 字段兼容 id / modelId / value / slug 与 name / displayName / label，最多 200 条。\n\nModel list now uses pi.models.list(), the only API the host exposes for models.list.",
@@ -12052,7 +12076,7 @@
       "versions": [
         {
           "version": "0.14.1",
-          "publishedAt": "2026-12-09T04:47:07Z",
+          "publishedAt": "2026-12-09T04:49:53Z",
           "changelog": "## 0.14.1\n\n**Choose the model that compacts.** The memory page gains a **Compaction model**\npicker: follow the conversation's model (the default, so nothing changes for an\nexisting profile) or pin one, for example a cheaper model. A pinned model that is\nlater disabled or removed falls back to the conversation instead of failing a\nwrite you asked for.\n\n**Set how much a level may hold.** Per-memory length, entry count and total\ncharacters are now editable for both levels, and every path that spends them —\nvalidation, the capacity projection, the compaction target, history pruning —\nreads your numbers. Only a minimum is enforced; nothing caps the maximum, because\nthe real bound is what your compaction model can read in one request. Setting a\nceiling under what a level already holds is refused on the spot, with the current\ncount in the message.\n\nFiles from 0.14.0 open unchanged: they carry no thresholds, so they keep the\nnumbers they had until you edit one.",
           "minPiDesktop": "\u003e=0.25.0-beta.2",
           "shasum": "222bdd66e89494abf70f2bae7fe6a04d9493b7d898d85a0a13f34f2138e829d6",
