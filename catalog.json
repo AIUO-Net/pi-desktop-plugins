@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T16:43:02Z",
-  "generatedAt": "2026-12-09T16:43:02Z",
+  "updatedAt": "2026-12-09T21:06:02Z",
+  "generatedAt": "2026-12-09T21:06:02Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -12857,6 +12857,35 @@
             "clipboard.read",
             "clipboard.write",
             "ui.view"
+          ],
+          "fs": {},
+          "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "pi.theme-creator",
+      "name": "custom theme editor",
+      "description": "create a custom theme with custom images, gradients, blurs and gradients.",
+      "author": "",
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "pi",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "1.3.0",
+          "publishedAt": "2026-12-09T21:06:02Z",
+          "changelog": "initial release",
+          "minPiDesktop": "\u003e=0.9.0",
+          "shasum": "fe254213bc91d38f62ba131d6906d55056e1d8f776f3f7bc6e229ca2c5a7f8be",
+          "url": "packages/pi.theme-creator-1.3.0.piplug",
+          "sizeBytes": 273895,
+          "permissions": [
+            "ui.theme",
+            "ui.view",
+            "ui.window.appearance"
           ],
           "fs": {},
           "yanked": false
