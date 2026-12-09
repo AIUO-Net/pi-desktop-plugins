@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T21:06:02Z",
-  "generatedAt": "2026-12-09T21:06:02Z",
+  "updatedAt": "2026-12-09T21:07:29Z",
+  "generatedAt": "2026-12-09T21:07:29Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9537,7 +9537,7 @@
       "versions": [
         {
           "version": "2.5.7",
-          "publishedAt": "2026-12-09T16:43:02Z",
+          "publishedAt": "2026-12-09T21:07:29Z",
           "changelog": "## Pixel Pet Companion 2.5.7\n\nPolish release removing the visible focus ring / border around the floating pet when clicking, dragging, or closing the task panel. No new permissions or network domains.\n\n### Highlights (EN)\n- **Zero Pet Focus Border**: Explicitly clear `outline`, `border`, and `box-shadow` across all states (`:focus`, `:focus-visible`, `:focus-within`, `:active`) on `#pet-target`, `#pet-stage`, and bubble content so no rounded accent outline appears around the floating pet.\n- **Clean Mouse Focus Handling**: Stop mouse panel close/open actions from programmatically forcing focus onto the pet or close button; only keyboard navigation (`Enter` / `Escape`) moves focus, and mouse interactions blur any lingering focus on the pet.\n\n### 主要更新（中文）\n- **彻底隐藏宠物周围焦点边框**：为宠物热区 `.pet-target`（含 `:focus`、`:focus-visible`、`:focus-within`、`:active`）、`.pet-stage` 与气泡正文区统一清零 `outline: 0`、`border: 0` 与 `box-shadow: none`，点击、拖动或关闭面板后不再在宠物四周出现紫色圆角框。\n- **优化鼠标操作焦点行为**：修复鼠标关闭任务面板后强制调用 `petTarget.focus()`、以及右键打开面板时聚焦关闭按钮 `×` 的问题；仅键盘操作（`Enter` / `Esc`）自动转移焦点，鼠标交互时主动清除宠物残留焦点。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "25437ad2e37243769d4bc1d1cb5667106f1b4646f167c9bfaee54e52e36e1819",
@@ -12868,7 +12868,9 @@
       "name": "custom theme editor",
       "description": "create a custom theme with custom images, gradients, blurs and gradients.",
       "author": "",
-      "categories": [],
+      "categories": [
+        "themes"
+      ],
       "verified": false,
       "trust": "community",
       "publisherId": "pi",
@@ -12876,7 +12878,7 @@
       "versions": [
         {
           "version": "1.3.0",
-          "publishedAt": "2026-12-09T21:06:02Z",
+          "publishedAt": "2026-12-09T21:07:29Z",
           "changelog": "initial release",
           "minPiDesktop": "\u003e=0.9.0",
           "shasum": "fe254213bc91d38f62ba131d6906d55056e1d8f776f3f7bc6e229ca2c5a7f8be",
