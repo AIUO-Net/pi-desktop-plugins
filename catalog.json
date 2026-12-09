@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T12:33:38Z",
-  "generatedAt": "2026-12-09T12:33:38Z",
+  "updatedAt": "2026-12-09T16:43:02Z",
+  "generatedAt": "2026-12-09T16:43:02Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9536,8 +9536,35 @@
       "safetyNotes": "桌面控制用于读取 PI-Desktop 任务状态和本轮可读取的公开消息，并打开用户选择的原会话；只有用户主动提交的消息才会发送到该会话。进度说明和完成摘要会把有限的本轮公开文本发送给所选模型，可能消耗额度，可在侧栏关闭。社区宠物经过校验后仅保存在本机，不执行或再分发。\r\n\r\nDesktop control reads PI-Desktop task status and readable public messages from the current turn, and opens only the conversation selected by the user. Messages are sent only when explicitly submitted by the user. Progress and completion summaries send a bounded excerpt of public turn text to the selected model and may use quota; summaries can be disabled in the sidebar. Community pets are validated and stored locally; they are not executed or redistributed.",
       "versions": [
         {
+          "version": "2.5.7",
+          "publishedAt": "2026-12-09T16:43:02Z",
+          "changelog": "## Pixel Pet Companion 2.5.7\n\nPolish release removing the visible focus ring / border around the floating pet when clicking, dragging, or closing the task panel. No new permissions or network domains.\n\n### Highlights (EN)\n- **Zero Pet Focus Border**: Explicitly clear `outline`, `border`, and `box-shadow` across all states (`:focus`, `:focus-visible`, `:focus-within`, `:active`) on `#pet-target`, `#pet-stage`, and bubble content so no rounded accent outline appears around the floating pet.\n- **Clean Mouse Focus Handling**: Stop mouse panel close/open actions from programmatically forcing focus onto the pet or close button; only keyboard navigation (`Enter` / `Escape`) moves focus, and mouse interactions blur any lingering focus on the pet.\n\n### 主要更新（中文）\n- **彻底隐藏宠物周围焦点边框**：为宠物热区 `.pet-target`（含 `:focus`、`:focus-visible`、`:focus-within`、`:active`）、`.pet-stage` 与气泡正文区统一清零 `outline: 0`、`border: 0` 与 `box-shadow: none`，点击、拖动或关闭面板后不再在宠物四周出现紫色圆角框。\n- **优化鼠标操作焦点行为**：修复鼠标关闭任务面板后强制调用 `petTarget.focus()`、以及右键打开面板时聚焦关闭按钮 `×` 的问题；仅键盘操作（`Enter` / `Esc`）自动转移焦点，鼠标交互时主动清除宠物残留焦点。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "25437ad2e37243769d4bc1d1cb5667106f1b4646f167c9bfaee54e52e36e1819",
+          "url": "packages/local.pet-companion-2.5.7.piplug",
+          "sizeBytes": 5752267,
+          "permissions": [
+            "agent.complete",
+            "desktop.control",
+            "models.list",
+            "net.fetch",
+            "session.read.all",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/chenliang2023/pet-companion",
+            "sourceRef": "v2.5.7",
+            "sourceCommit": "a98e71c6dda2e998fea29adb597bd0ff17f27f52",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-09T16:43:02Z"
+          }
+        },
+        {
           "version": "2.5.6",
-          "publishedAt": "2026-12-09T12:33:38Z",
+          "publishedAt": "2026-12-09T12:35:02Z",
           "changelog": "## Pixel Pet Companion 2.5.6\n\nMajor upgrade from 2.3.0 to 2.5.6 — redesigned pocket notebook UI, real-time synced bubbles with scope \u0026 size controls, inline AskUser multiple-choice answering, theme sync, and click-drift fix. No new permissions or network domains added.\n\n### Highlights (EN)\n- **Task Notebook \u0026 Navigation**: Strictly sorted by recent activity with configurable session limit (1–20), flat status color coding (idle / running / done / blocked), jump-style task detail view with recent 3-turn public context, safe pure-DOM Markdown rendering with copyable code blocks, session hide/restore, and two-step safe close/remove.\n- **Live Synced Bubbles \u0026 Controls**: Real-time bubble ↔ task-list sync with chronological multi-task switching, 6s auto-hide with renewal, clip-preview + expand-to-read mode, 4-tier bubble frequency scope (`Quiet` / `Soft progress notes` [default] / `Key updates` / `All live`), 5-step bubble size slider (`212px`–`352px`), and automatic bubble muting while the task panel is open.\n- **Interactive AskUser Answering**: Answer PI-Desktop single-select, multi-select, multi-question, and custom \"Other\" choices directly inside the task detail card (`agent/askTool/resolve` with host confirmation).\n- **Cute Visuals, Fonts \u0026 Theme Sync**: Pocket pixel journal theme with 3 bundled SIL OFL fonts (10–24px), livelier pet copy, automatic light/dark sync with PI-Desktop appearance, and tray-restore support when opening the original conversation.\n- **Pixel-Tight Hitbox \u0026 Zero Click Drift (2.5.6)**: Tight visible-pixel hitbox with host 120×120 / Windows minimum-window clamp awareness so clicking or dragging the floating pet never drifts.\n\n### 主要更新（中文）\n- **任务小本本与跳转导航**：严格按最近对话时间倒序展示并支持自定义显示数量（1–20 条），改用直观状态配色（无色空闲 / 黄色进行中 / 绿色刚结束 / 红色等待确认或报错）；点击任务直接跳转详情上下文（最近 3 轮公开对话），支持纯 DOM 安全 Markdown 渲染与代码一键复制、隐藏/恢复会话，以及防误触两步确认关闭/移除。\n- **实时同步气泡与可调挡位**：气泡与任务列表实时进展同步，多任务并行按先后顺序带标题切换，6 秒无新动态自动收起并支持展开全文查看；新增 4 档气泡实时范围（安静 / 轻柔进度小纸条[默认] / 适中关键进展 / 全部实时）与 5 档气泡大小滑块；打开任务面板时自动静默气泡，提示改为轻巧内联提示条。\n- **小窗直接作答选择题**：对话弹出 AskUser 选择题时，红灯气泡与任务详情页可直接单选、多选、填「其他」或跳过提交，无需切回主窗口（复走宿主确认机制，不新增权限）。\n- **可爱视觉、内置字体与明暗主题**：统一口袋像素手帐主题并离线内置 3 款 SIL OFL 开源可爱字体（支持 10–24px），宠物回复与摘要语气升级为软萌带表情风格；同步宿主亮/暗色外观，支持从托盘唤起主窗口打开原会话。\n- **精准像素热区与点击防漂移（2.5.6）**：按精灵可见像素贴合拖动热区，适配 PI-Desktop 120×120 及 Windows 最小窗口夹紧限制，彻底消除未打开面板时点击或拖动宠物的漂移问题。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "ee275ead57497a0691a0e3c092dfdeb4e029ec42685266097e87d30012ad1bbc",
