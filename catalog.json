@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T04:23:38Z",
-  "generatedAt": "2026-12-09T04:23:38Z",
+  "updatedAt": "2026-12-09T04:47:07Z",
+  "generatedAt": "2026-12-09T04:47:07Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -3757,7 +3757,7 @@
       "versions": [
         {
           "version": "0.46.1",
-          "publishedAt": "2026-12-08T14:14:53Z",
+          "publishedAt": "2026-12-09T04:26:25Z",
           "changelog": "# Changelog\n\n## 0.46.1\n\n### Performance\n\n- **view:** cut radar CPU and GPU use with frame budget and batched drawing (`360df98`)",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "60f2943b4dac8a522e4e853ea163801d00e0c78d7d375cb72ef200cd891df1ce",
@@ -6014,7 +6014,7 @@
       "versions": [
         {
           "version": "0.3.5",
-          "publishedAt": "2026-12-06T06:23:47Z",
+          "publishedAt": "2026-12-09T04:26:25Z",
           "changelog": "## Pi Pets 0.3.5\n\n**Dragging moves the window instead of resizing it.**\nPulling the pet now repositions the window itself, so the pet and its controls stay exactly the same size from the first drag to the hundredth. Under fractional display scaling (125%, 150%) the window used to creep a little larger on every drag; the size baseline is now read from the real window bounds, so twenty consecutive drags land within 2 DIP of where they started.\n\n**Animations stop the moment you stop.**\nReleasing the drag cuts the walk cycle immediately instead of letting the last loop play out. Moving the cursor off the pet cuts the jump on the same frame. Stopping mid-move no longer leaves a tail frame hanging.\n\n**Dragging no longer counts as hovering.**\nHolding the pet still used to start the hover animation underneath your cursor. Dragging and hovering are now separate: drag wins while the button is down, and the hover jump fires the instant you let go.\n\n**Bounds.**\nThe pet can be pulled to the left, right and top edges of the workspace and stops there — it cannot be dragged past them. The bottom edge stops above the taskbar. Nothing snaps; the edge is simply a wall.\n\n**Compatibility.**\nRequires PI-Desktop 0.25.0-beta.1 or newer. Existing pets, imported atlases and settings are untouched by this update.",
           "minPiDesktop": "\u003e=0.25.0-beta.1",
           "shasum": "689d0e6703e2b5c8477a3ce4e9e44ea784323dceb4bdeabf7dc6d829514c4e9a",
@@ -12051,8 +12051,38 @@
       "safetyNotes": "Reads the tail of the selected conversation to suggest the next message and to name sessions, and writes only inside the plugin's own data directory. Memory stays local. The optional memory policy is a fixed paragraph appended to the system prompt by an agent extension, which runs with the agent's own trust.",
       "versions": [
         {
+          "version": "0.14.1",
+          "publishedAt": "2026-12-09T04:47:07Z",
+          "changelog": "## 0.14.1\n\n**Choose the model that compacts.** The memory page gains a **Compaction model**\npicker: follow the conversation's model (the default, so nothing changes for an\nexisting profile) or pin one, for example a cheaper model. A pinned model that is\nlater disabled or removed falls back to the conversation instead of failing a\nwrite you asked for.\n\n**Set how much a level may hold.** Per-memory length, entry count and total\ncharacters are now editable for both levels, and every path that spends them —\nvalidation, the capacity projection, the compaction target, history pruning —\nreads your numbers. Only a minimum is enforced; nothing caps the maximum, because\nthe real bound is what your compaction model can read in one request. Setting a\nceiling under what a level already holds is refused on the spot, with the current\ncount in the message.\n\nFiles from 0.14.0 open unchanged: they carry no thresholds, so they keep the\nnumbers they had until you edit one.",
+          "minPiDesktop": "\u003e=0.25.0-beta.2",
+          "shasum": "222bdd66e89494abf70f2bae7fe6a04d9493b7d898d85a0a13f34f2138e829d6",
+          "url": "packages/pi.official-enhancements-0.14.1.piplug",
+          "sizeBytes": 425635,
+          "permissions": [
+            "agent.complete",
+            "agent.extension",
+            "agent.prompt.inject",
+            "agent.tool.register",
+            "composer.suggest",
+            "composer.transform",
+            "models.list",
+            "session.autoTitle",
+            "session.read.all",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/Tioit-Wang/pi-plugin-official-enhancements",
+            "sourceRef": "v0.14.1",
+            "sourceCommit": "99e04225f8b647158c22e5300f3f6705978900b9",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-09T04:47:07Z"
+          }
+        },
+        {
           "version": "0.14.0",
-          "publishedAt": "2026-12-09T04:23:38Z",
+          "publishedAt": "2026-12-09T04:26:25Z",
           "changelog": "## 0.14.0\n\n**The memory policy now lives in the system prompt.** An agent extension\n(`agent/memory-policy.mjs`) appends a fixed, versioned paragraph before every\nturn while memory is on, and stops the moment the switch goes off. No stored\nmemory is ever placed in the prompt — recall stays the only path.\n\n**A full level is compacted instead of refused.** The plugin compacts the level\nthat reached its ceiling (80% target, so one more full entry still fits), sends\nthe waiting write along so the model can drop what the new fact supersedes, and\nstill stores your exact words verbatim. The model call no longer holds the write\nqueue: a recall or a note in the other level does not wait for it.\n\n**Fixed while building this**: answers longer than 64 entries were silently\ntrimmed; an edited entry that triggered a compaction was stored inactive while\nreporting success; de-duplication could merge `src/App.jsx` into `src/app.jsx`;\na repeatedly compacted store could reach its row ceiling and become read-only.\n\nRequires PI-Desktop 0.25.0-beta.2 or newer. The new `agent.extension` grant is\nhigh risk and only installable from a local folder or a development profile.",
           "minPiDesktop": "\u003e=0.25.0-beta.2",
           "shasum": "4a03cf6d3b03705fd45f02269de1374c82aa0b21826b1cf6085856b8e30348b5",
