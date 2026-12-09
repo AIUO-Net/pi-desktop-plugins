@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-09T05:05:44Z",
-  "generatedAt": "2026-12-09T05:05:44Z",
+  "updatedAt": "2026-12-09T06:20:28Z",
+  "generatedAt": "2026-12-09T06:20:28Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8463,8 +8463,32 @@
       "safetyNotes": "连接凭据仅保存在本机插件设置；网络通信仅指向用户配置的 Agents Anywhere 服务端（HTTPS/WSS）；远程指令复用本地会话权限，不绕过宿主边界。",
       "versions": [
         {
+          "version": "2.0.6",
+          "publishedAt": "2026-12-09T06:20:28Z",
+          "changelog": "## 2.0.6\n\n修复远程创建会话与发送消息。\n\n- 宿主把 session/collaboration/spawn 和 send 限制为活跃 Agent 工具调用上下文，远程请求始终 PERMISSION_DENIED。\n- 改用 session/create + agent/prompt（与 pi.piopt 远程功能相同的未门控通道），中止改用 agent/abort。\n- 会话列表改用 session/list，collaboration/list 作为回退。\n- desktop.invoke 错误现在传回手机端，不再静默吞掉。\n\nRemote session creation, messaging and interruption now use the un-gated desktop channels (session/create, agent/prompt, agent/abort).",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "9956363746850fe831bafbf291fac831602cfcfd24c2295d8c8cce0626be28c8",
+          "url": "packages/local.agents-anywhere-v2-2.0.6.piplug",
+          "sizeBytes": 58835,
+          "permissions": [
+            "desktop.control",
+            "models.list",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-agents-anywhere-v2",
+            "sourceRef": "v2.0.6",
+            "sourceCommit": "b38b48d1ee50ff321c341d2619e72bd295fe7427",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-09T06:20:28Z"
+          }
+        },
+        {
           "version": "2.0.5",
-          "publishedAt": "2026-12-09T05:05:44Z",
+          "publishedAt": "2026-12-09T05:09:44Z",
           "changelog": "## 2.0.5\n\n修复手机端无法获取模型。\n\n- runtime.discover 能力表增加 modelCatalog:true，并按官方协议映射上报 catalog.model/catalog.effort。\n- runtime.modelCatalog 改用 Agent Server 2.2.0 官方线上格式：displayName、reasoningItems、group、selectionId。\n- selectionId 与服务端 protocol_selection_id 算法一致。\n- 模型解析读取宿主真实字段 key/label/alias/thinkingLevels/providerName。\n- 仅缓存非空结果；失败回退默认条目；面板日志输出模型数量。\n\nModel catalog now uses the official Agent Server 2.2.0 wire format and advertises catalog.model, so the phone can list PI-Desktop models and reasoning levels again.",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "53beab9af5b733ef8ee6507dec9ccbf3859b58caae7cc6e4403e38e8b4660bdf",
