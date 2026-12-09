@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-08T10:59:24Z",
-  "generatedAt": "2026-12-08T10:59:24Z",
+  "updatedAt": "2026-12-08T14:14:53Z",
+  "generatedAt": "2026-12-08T14:14:53Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -3755,6 +3755,36 @@
       "publisherId": "eskwisit",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.46.1",
+          "publishedAt": "2026-12-08T14:14:53Z",
+          "changelog": "# Changelog\n\n## 0.46.1\n\n### Performance\n\n- **view:** cut radar CPU and GPU use with frame budget and batched drawing (`360df98`)",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "60f2943b4dac8a522e4e853ea163801d00e0c78d7d375cb72ef200cd891df1ce",
+          "url": "packages/eskwisit.neural-radar-0.46.1.piplug",
+          "sizeBytes": 307734,
+          "permissions": [
+            "desktop.control",
+            "notify",
+            "session.observe",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/eskwisit/pi-neural-radar",
+            "sourceRef": "v0.46.1",
+            "sourceCommit": "ecd23d45308dfe02e36c477826d2949911666f2a",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-08T14:14:53Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.10.3",
+            "reviewedAt": "2026-12-09T03:27:49Z"
+          }
+        },
         {
           "version": "0.46.0",
           "publishedAt": "2026-12-03T03:28:57Z",
@@ -8375,7 +8405,7 @@
       "versions": [
         {
           "version": "2.0.4",
-          "publishedAt": "2026-12-07T17:07:35Z",
+          "publishedAt": "2026-12-08T11:02:07Z",
           "changelog": "## 2.0.4\n\n项目目录已可用。本版修模型。\n\n- 模型改走插件 API pi.models.list()。宿主把 models.list 只暴露给该 API，pi.desktop.invoke 不支持。\n- 首次读取成功后缓存 60 秒，避免每次刷新都问宿主。\n- 读取失败或返回空时仍回退一条默认模型，选择器不为空。\n- 字段兼容 id / modelId / value / slug 与 name / displayName / label，最多 200 条。\n\nModel list now uses pi.models.list(), the only API the host exposes for models.list.",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "ed8569a0ff7a1b2487be81538b1f41083c8b33ac77d5ea1fab4ac78c88ddf9fe",
@@ -9400,7 +9430,7 @@
       "versions": [
         {
           "version": "2.3.0",
-          "publishedAt": "2026-12-08T10:59:24Z",
+          "publishedAt": "2026-12-08T11:02:07Z",
           "changelog": "## 2.3.0\n\n- Compact progress bubbles; ordinary updates auto-dismiss, and hovering pauses the timer.\n- Group tasks with expandable details, recent steps, and completion summaries.\n- Resize the task panel from its edges; save its size, font, and typography.\n- Summarize readable public progress from the current turn with the selected model. Completion summaries take priority, and model calls share a rate limit.\n- Choose the bubble expansion direction near screen edges while keeping the pet in place.\n- Fix language-resource initialization for the widget and sidebar.\n\n## 2.3.0 更新\n\n- 优化进度气泡：普通更新会自动收起，悬停时暂停计时。\n- 支持任务分组、展开查看最近步骤和完成摘要。\n- 可拖动面板边缘调整大小，并保存尺寸与字体设置。\n- 使用所选模型概括可读取的本轮公开进展；完成摘要优先，模型调用共享限流。\n- 靠近屏幕边缘时自动选择气泡展开方向，并尽量保持宠物位置。\n- 修复挂件和侧栏的语言资源初始化。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "13b41d16f374b0d5307f627c9ebfcd0d1e4feae901098c461bb0d268eaa42761",
@@ -10664,7 +10694,7 @@
       "versions": [
         {
           "version": "0.5.1",
-          "publishedAt": "2026-12-08T04:40:46Z",
+          "publishedAt": "2026-12-08T11:02:07Z",
           "changelog": "### 修复\n- **跨项目切换不再串台**：终端位置（本地/远程与工作目录）改为直接取自宿主的会话快照 `session.getActive().projectPath`，修复跨项目快速切换会话时因 `workspace.get()` 滞后导致本地会话错开到远程主机或上一个项目目录的问题；同时支持同一会话迁移项目后自动同步。\n- **双向会话归属过滤**：本地项目不再显示同会话 ID 下残留的远程终端，远程项目也不再显示本地或异主机的终端。\n- **热更新 / 插件重载后自动重附着**：后端进程每次启动生成唯一 `bootId`，面板检测到后端重载后自动重新附着当前可见与后台缓存的 tmux 标签页，修复重载后标签无法输入输出的问题。\n- **并发切会话防错位**：面板在新建标签与切会话并发时通过 `epoch` 丢弃过期结果，后端拒绝过期的 `term.open` 请求，且新建远程标签预检不再阻塞会话切换跟随。\n- **本地目录校验**：本地项目目录不存在时明确报错，不再静默回落到主目录。\n\n### 升级提示\n- 本版本用于替代 0.5.0；从 0.5.0 热升级到 0.5.1 后，如终端面板页面未自动刷新，重开一次终端面板即可启用基于 `bootId` 的热重载自动重附着。",
           "minPiDesktop": "\u003e=0.17.0",
           "shasum": "d92bd2acfff415a60829be563e133fb464539dd4e5a529808f7aef6829bad113",
