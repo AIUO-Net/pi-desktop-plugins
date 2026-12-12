@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-12T17:50:57Z",
-  "generatedAt": "2026-12-12T17:50:57Z",
+  "updatedAt": "2026-12-12T18:20:05Z",
+  "generatedAt": "2026-12-12T18:20:05Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8357,7 +8357,7 @@
       "versions": [
         {
           "version": "0.1.2",
-          "publishedAt": "2026-12-12T17:50:57Z",
+          "publishedAt": "2026-12-12T17:52:21Z",
           "changelog": "首个上架版本。\n\n- 注册会话级上下文策略：把已完成的工作折叠成摘要，原始会话记录不改写，可按需搜索并逐字恢复原文。\n- 提供 acp_status、compress、search_context、decompress 四个工具。\n- 打包内置 acp-kernel 0.0.101，不需要 node_modules，不发起网络请求。\n- 需要支持可信上下文策略的 PI-Desktop 版本（vastsa/PI-Desktop#2895）；旧版本加载后不注册任何功能。\n- 需要授予 agent.extension 权限（在插件沙箱外运行，可读取当前会话）。",
           "minPiDesktop": "\u003e=0.25.0",
           "shasum": "15a6d1e41e23db14342ef3a18f6738199a91ae1ccef7718ea9d425a27f6d7be7",
@@ -8374,6 +8374,54 @@
             "sourceCommit": "d200b8345cfe7b289908f3d595a5b489b2fcaf21",
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-12-12T17:50:57Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "io.github.zszz3.pi-context",
+      "name": "PI Context",
+      "description": "See what the model actually receives: a per-conversation context view (usage, composition, per-request timeline, compactions, every request's content) and a global overview of every conversation's context and token usage.",
+      "author": "zszz3",
+      "i18n": {
+        "zh-CN": {
+          "name": "PI Context 上下文观察",
+          "description": "看清模型实际收到了什么：每个会话的上下文视图（用量、构成、逐次请求时间线、压缩、每次请求的完整内容），以及所有会话上下文与 Token 用量的全局总览。"
+        }
+      },
+      "categories": [
+        "developer-tools",
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/zszz3/pi-context",
+      "readmeMarkdown": "## PI Context\r\n\r\nTwo views:\r\n\r\n- **Context Overview** (left sidebar, global): every conversation's context, daily token usage and usage by model (from PI-Desktop usage records), compactions and tool calls.\r\n- **Context** (work panel tab, per conversation): window usage against the auto-compaction point, composition (system prompt, tool schemas, messages, tool calls/results, images), per-request timeline, compactions and every request's content.\r\n\r\nAfter installing, start or continue a conversation: the agent extension loads with the next session and records requests from then on.\r\n\r\nRequires PI-Desktop 0.24.0 or later. Source and screenshots: https://github.com/zszz3/pi-context",
+      "safetyNotes": "Runs as a trusted Agent extension outside the plugin sandbox and observes every model request of each conversation without changing it. Keeps per-conversation snapshots and the last 40 request bodies in the plugin's local data folder (deleted on uninstall); reads PI-Desktop usage records (usage.read). Makes no network requests.\r\n\r\n作为受信任的 Agent 扩展在插件沙箱外运行，只观察每个会话发给模型的请求，不做修改。会话快照和最近 40 次请求内容保存在插件本地数据目录（卸载时删除）；读取 PI-Desktop 的用量记录。不发起任何网络请求。",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-12-12T18:20:05Z",
+          "changelog": "First marketplace release.\n\n- Context Overview sidebar page: all conversations' context, daily token usage, usage by model, compactions, tool calls\n- Context work panel view: window usage, composition, per-request timeline, compactions, every request's content\n- Observe-only trusted agent extension; data stays local",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "ef4aef0b1b70ab74b130159b322cb378a0b6a8560016146a1b2227aa99b30c56",
+          "url": "packages/io.github.zszz3.pi-context-0.1.0.piplug",
+          "sizeBytes": 929041,
+          "permissions": [
+            "agent.extension",
+            "ui.view",
+            "usage.read"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/zszz3/pi-context",
+            "sourceRef": "v0.1.0",
+            "sourceCommit": "8b68d13c1d236463a990871fe5e748f1acdb6aef",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-12T18:20:05Z"
           }
         }
       ]
@@ -9607,7 +9655,7 @@
       "versions": [
         {
           "version": "2.5.8",
-          "publishedAt": "2026-12-12T15:39:58Z",
+          "publishedAt": "2026-12-12T17:52:21Z",
           "changelog": "## Pixel Pet Companion 2.5.8\n\nStability-focused release hardening host IPC, polling, transparent window geometry, shortcut handling, and memory/VRAM usage. No new permissions or network domains.\n\n### Highlights (EN)\n- **Host IPC Timeouts \u0026 Graceful Degradation**: Add per-call timeouts across host session/status/settings/model requests, cancel pending timers on unload, and add a transient stale-while-revalidate grace window (1–2 transient hiccups no longer wipe the task list or kick users out of detail view).\n- **Reduced Disk/IPC Load \u0026 Race Fixes**: Cache active pet metadata (5s TTL, invalidated on select/import/remove) with error isolation, retry transient Windows `EPERM`/`EBUSY` renames, decompress downloaded pet ZIPs asynchronously, guard mid-unload `onPanelInvoke` references, and abort/cap lingering timed-out summary completions.\n- **Anti-Crash \u0026 Anti-Accidental-Close Floating Window**: Intercept accidental `Ctrl+W` / `Cmd+W` / `Alt+F4` and drag-drop navigation while the always-on-top widget holds OS focus; fix `innerWidth === 0` `Infinity`/`NaN` resize collapse, `hostMinWidth` one-way ratchet lockup, redundant drag `resizeTo` DWM churn, and unguarded `setPointerCapture` freezes; make polling resilient with `try/finally` and backoff.\n- **Memory \u0026 VRAM Reduction**: Load widget spritesheets via revocable `Blob` ObjectURLs, bound client history/draft caches, and crop local library card thumbnails to lightweight `128×128` first-frame images.\n\n### 主要更新（中文）\n- **后端 IPC 防卡死与降载**：为所有宿主状态、设置、消息与操作请求补齐单次超时保护，卸载时主动清理在途计时器；新增瞬断宽限期（连续 1–2 次偶发抖动保留上次健康快照，不再清空任务列表或把详情页踢回列表）；缓存当前宠物元数据并隔离读盘异常，Windows 下写入增加 `EPERM`/`EBUSY` 重试，ZIP 下载改为异步解压；摘要队列超时触发 `AbortSignal` 并限制残留并发上限。\n- **悬浮窗防误退、防崩溃与几何修复**：拦截悬浮窗持焦时的 `Ctrl+W` / `Cmd+W` / `Alt+F4` 及误拖文件导航；修复切屏/锁屏瞬间 `innerWidth === 0` 引发的 `Infinity`/`NaN` 尺寸异常与 `hostMinWidth` 单向棘轮锁死；拖动期间仅在实际尺寸漂移时才调用 `resizeTo`，动画仅在行/帧变化时更新 DOM 并在隐藏时暂停；为轮询循环补齐 `try/finally` 与失败退避，修复边缘缩放捕获异常可能冻结 UI 的问题。\n- **显存与内存裁剪**：悬浮窗改用可回收 `Blob` ObjectURL 加载精灵图并限制本地缓存上限；侧栏「我的小伙伴」缩略图改为离屏裁剪 `128×128` 首帧小图缓存，大幅降低本地宠物较多时的显存占用。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "cbf370f0d5230ad6d350620ecf50cb49c13544c4cea015f4fb9d58066f509b48",
