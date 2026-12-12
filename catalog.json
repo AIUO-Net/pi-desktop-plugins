@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-12T15:39:58Z",
-  "generatedAt": "2026-12-12T15:39:58Z",
+  "updatedAt": "2026-12-12T17:50:57Z",
+  "generatedAt": "2026-12-12T17:50:57Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8331,6 +8331,49 @@
             "sourceCommit": "34f0be0ffe15fcfd725bcb8994bead735c71aa83",
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-11-27T09:51:17Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "io.github.zszz3.billion-context",
+      "name": "Billion Context",
+      "description": "Fold finished work into model-written summaries and recover the exact original on demand, powered by acp-kernel.",
+      "author": "zszz3",
+      "i18n": {
+        "zh-CN": {
+          "name": "Billion Context 上下文折叠",
+          "description": "把已完成的工作折叠成模型撰写的摘要，需要时按需检索并恢复原文。基于 acp-kernel。"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/zszz3/pi-desktop-billion-context",
+      "readmeMarkdown": "# Billion Context\r\n\r\n把已完成的工作折叠成模型撰写的摘要，需要时按需检索并逐字恢复原文。插件注册 PI-Desktop 原生的会话级上下文策略：会话记录本身不被改写，只有发给模型的请求使用折叠后的形式。\r\n\r\n基于 ranxianglei 的 [acp-kernel](https://github.com/ranxianglei/acp-kernel) 0.0.101（[billion-context](https://github.com/ranxianglei/billion-context) 的压缩引擎）。\r\n\r\n## 要求\r\n\r\n- PI-Desktop 需包含可信上下文策略支持（[vastsa/PI-Desktop#2895](https://github.com/vastsa/PI-Desktop/pull/2895)）。旧版本可以加载，但不会注册任何功能。\r\n- 需要授予 `agent.extension` 权限：可信扩展在插件沙箱外运行，可读取当前会话。\r\n\r\n## 使用\r\n\r\n这些工具由模型调用，不是斜杠命令。例如对 Agent 说：“看一下 acp_status，把已完成的审计折叠掉，再搜索 traceAlpha 并恢复对应块。”\r\n\r\n| 工具 | 用途 |\r\n| --- | --- |\r\n| `acp_status` | 上下文用量、已折叠块、可折叠分组及引用 |\r\n| `compress` | 把一段引用范围（≥ 5,000 字符）折叠成 50–20,000 字符的摘要 |\r\n| `search_context` | 在摘要和被折叠的原文中做词法搜索（前 5 条） |\r\n| `decompress` | 在下一次请求中恢复某个块 |\r\n\r\n策略启用期间，桌面端自动压缩关闭，手动压缩仍可用。插件只在每个会话的扩展存储中保存块元数据和摘要（上限 220 KiB，不保存原文副本）。编辑、重新生成或切换消息版本会清空该存储。不发起网络请求。\r\n\r\n源码与更多说明：https://github.com/zszz3/pi-desktop-billion-context",
+      "safetyNotes": "作为受信任的 Agent 扩展在插件沙箱外运行，可读取当前会话。只在会话存储中保存折叠元数据和摘要，不发起任何网络请求。",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishedAt": "2026-12-12T17:50:57Z",
+          "changelog": "首个上架版本。\n\n- 注册会话级上下文策略：把已完成的工作折叠成摘要，原始会话记录不改写，可按需搜索并逐字恢复原文。\n- 提供 acp_status、compress、search_context、decompress 四个工具。\n- 打包内置 acp-kernel 0.0.101，不需要 node_modules，不发起网络请求。\n- 需要支持可信上下文策略的 PI-Desktop 版本（vastsa/PI-Desktop#2895）；旧版本加载后不注册任何功能。\n- 需要授予 agent.extension 权限（在插件沙箱外运行，可读取当前会话）。",
+          "minPiDesktop": "\u003e=0.25.0",
+          "shasum": "15a6d1e41e23db14342ef3a18f6738199a91ae1ccef7718ea9d425a27f6d7be7",
+          "url": "packages/io.github.zszz3.billion-context-0.1.2.piplug",
+          "sizeBytes": 275984,
+          "permissions": [
+            "agent.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/zszz3/pi-desktop-billion-context",
+            "sourceRef": "v0.1.2",
+            "sourceCommit": "d200b8345cfe7b289908f3d595a5b489b2fcaf21",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-12T17:50:57Z"
           }
         }
       ]
