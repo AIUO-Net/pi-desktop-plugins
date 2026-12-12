@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-11T10:58:40Z",
-  "generatedAt": "2026-12-11T10:58:40Z",
+  "updatedAt": "2026-12-12T15:39:58Z",
+  "generatedAt": "2026-12-12T15:39:58Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4989,7 +4989,7 @@
       "versions": [
         {
           "version": "1.4.6",
-          "publishedAt": "2026-12-11T10:58:40Z",
+          "publishedAt": "2026-12-11T11:00:04Z",
           "changelog": "### 账号管理\n\n- Qoder 支持通过官方浏览器授权添加国内、国际账号；Trae、Qoder 支持保存桌面登录、导入 JSON 和保留多个账号副本。\n- 已保存的 Trae、Qoder 账号参与账号选择与自动切换；账号卡片显示保存状态和续期失败提示，Trae 优先显示邮箱，Qoder 优先显示账号名称。\n- Qoder 登录与导入会读取 `username` 字段；已有记录缺少名称时，从官方用户信息补全账号显示名。\n- Trae、Qoder 账号可单独启用、停用、移出账号池和恢复；删除保存副本前需确认，桌面应用当前登录保留。\n- WorkBuddy 本机登录及归档删除前需确认；重新扫描不会恢复已删除的登录。窄屏下，添加和保存 / 导入操作随操作组换行。\n\n### 凭证与续期\n\n- 凭证按来源和区域去重并原子保存；导入或浏览器授权替换对应账号，保存桌面登录会保留可用的导入、授权及续期副本。\n- 已保存账号的访问令牌将在五分钟内到期时自动续期；停止插件会取消旧续期，较早开始的续期结果不会覆盖导入、删除或授权后的凭证。\n- 保存桌面登录时跳过缺少用户 ID 的账号并报告数量；JSON 导入限制为 32 KiB（UTF-8 字节数），损坏的账号文件会在连接检查中提示恢复方法。\n- Qoder 导入兼容 `machineID`、`machineId`、`machine_id`，授权与续期支持 `expires_in`；缺少机器标识时提示重新授权，未知到期时间的存档让位于已确认有效的桌面登录。\n- Trae、Qoder 的旧令牌请求迟到失败时，不会冷却已更新的账号；额度不足和限流冷却仍然生效。\n\n### 请求与签到\n\n- WorkBuddy 流式错误会脱敏并保留多行内容；旧请求认证失败不会重复刷新或暂停已续期的登录。\n- Trae 限制流式预读等待时间，排队期间及时发送响应头与保活，并继续转发后续内容和流内错误。\n- WorkBuddy 国际版不参与自动签到；国际账号冷却时仍会更新积分。\n- Trae 国内账号支持默认关闭的独立签到模式；开启后，桌面及导入或保存的账号使用各自的稳定签到设备号。",
           "minPiDesktop": "\u003e=0.16.0",
           "shasum": "b035da77ad40d03ccdc5d61d537e5c1200c394af3e6dd211e9217bd22c651879",
@@ -9562,6 +9562,33 @@
       "readmeMarkdown": "# 像素宠物 / Pixel Pet Companion\r\n\r\nPI-Desktop 的像素宠物悬浮挂件，可查看会话任务、阅读进度与完成摘要，并管理本机宠物。\r\n\r\n## 功能\r\n\r\n- 查看多个会话的运行、待确认、摘要生成、完成和错误状态。\r\n- 展开任务查看步骤与摘要，也可打开对应的原会话或继续聊天。\r\n- 调整悬浮窗、面板尺寸、字号和字体。\r\n- 浏览 codex-pets.net 宠物图鉴；下载的宠物仅保存在本机。\r\n- 完成摘要默认开启，可在侧栏选择模型和思考强度，或关闭摘要。\r\n\r\n## 安全与隐私\r\n\r\n插件只把可读取的本轮公开文本交给所选模型生成进度说明或完成摘要，可能消耗模型额度。宠物素材经过校验后保存在本机；插件不会执行宠物包内的代码，也不会再分发素材。\r\n\r\n## 要求\r\n\r\nPI-Desktop 0.24.0 或更新版本。任务追踪范围取决于宿主可提供的会话状态和公开消息。",
       "safetyNotes": "桌面控制用于读取 PI-Desktop 任务状态和本轮可读取的公开消息，并打开用户选择的原会话；只有用户主动提交的消息才会发送到该会话。进度说明和完成摘要会把有限的本轮公开文本发送给所选模型，可能消耗额度，可在侧栏关闭。社区宠物经过校验后仅保存在本机，不执行或再分发。\r\n\r\nDesktop control reads PI-Desktop task status and readable public messages from the current turn, and opens only the conversation selected by the user. Messages are sent only when explicitly submitted by the user. Progress and completion summaries send a bounded excerpt of public turn text to the selected model and may use quota; summaries can be disabled in the sidebar. Community pets are validated and stored locally; they are not executed or redistributed.",
       "versions": [
+        {
+          "version": "2.5.8",
+          "publishedAt": "2026-12-12T15:39:58Z",
+          "changelog": "## Pixel Pet Companion 2.5.8\n\nStability-focused release hardening host IPC, polling, transparent window geometry, shortcut handling, and memory/VRAM usage. No new permissions or network domains.\n\n### Highlights (EN)\n- **Host IPC Timeouts \u0026 Graceful Degradation**: Add per-call timeouts across host session/status/settings/model requests, cancel pending timers on unload, and add a transient stale-while-revalidate grace window (1–2 transient hiccups no longer wipe the task list or kick users out of detail view).\n- **Reduced Disk/IPC Load \u0026 Race Fixes**: Cache active pet metadata (5s TTL, invalidated on select/import/remove) with error isolation, retry transient Windows `EPERM`/`EBUSY` renames, decompress downloaded pet ZIPs asynchronously, guard mid-unload `onPanelInvoke` references, and abort/cap lingering timed-out summary completions.\n- **Anti-Crash \u0026 Anti-Accidental-Close Floating Window**: Intercept accidental `Ctrl+W` / `Cmd+W` / `Alt+F4` and drag-drop navigation while the always-on-top widget holds OS focus; fix `innerWidth === 0` `Infinity`/`NaN` resize collapse, `hostMinWidth` one-way ratchet lockup, redundant drag `resizeTo` DWM churn, and unguarded `setPointerCapture` freezes; make polling resilient with `try/finally` and backoff.\n- **Memory \u0026 VRAM Reduction**: Load widget spritesheets via revocable `Blob` ObjectURLs, bound client history/draft caches, and crop local library card thumbnails to lightweight `128×128` first-frame images.\n\n### 主要更新（中文）\n- **后端 IPC 防卡死与降载**：为所有宿主状态、设置、消息与操作请求补齐单次超时保护，卸载时主动清理在途计时器；新增瞬断宽限期（连续 1–2 次偶发抖动保留上次健康快照，不再清空任务列表或把详情页踢回列表）；缓存当前宠物元数据并隔离读盘异常，Windows 下写入增加 `EPERM`/`EBUSY` 重试，ZIP 下载改为异步解压；摘要队列超时触发 `AbortSignal` 并限制残留并发上限。\n- **悬浮窗防误退、防崩溃与几何修复**：拦截悬浮窗持焦时的 `Ctrl+W` / `Cmd+W` / `Alt+F4` 及误拖文件导航；修复切屏/锁屏瞬间 `innerWidth === 0` 引发的 `Infinity`/`NaN` 尺寸异常与 `hostMinWidth` 单向棘轮锁死；拖动期间仅在实际尺寸漂移时才调用 `resizeTo`，动画仅在行/帧变化时更新 DOM 并在隐藏时暂停；为轮询循环补齐 `try/finally` 与失败退避，修复边缘缩放捕获异常可能冻结 UI 的问题。\n- **显存与内存裁剪**：悬浮窗改用可回收 `Blob` ObjectURL 加载精灵图并限制本地缓存上限；侧栏「我的小伙伴」缩略图改为离屏裁剪 `128×128` 首帧小图缓存，大幅降低本地宠物较多时的显存占用。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "cbf370f0d5230ad6d350620ecf50cb49c13544c4cea015f4fb9d58066f509b48",
+          "url": "packages/local.pet-companion-2.5.8.piplug",
+          "sizeBytes": 5774680,
+          "permissions": [
+            "agent.complete",
+            "desktop.control",
+            "models.list",
+            "net.fetch",
+            "session.read.all",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/chenliang2023/pet-companion",
+            "sourceRef": "v2.5.8",
+            "sourceCommit": "7d4c7ccca05a48af63d38e59d09aab1051ae2abd",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-12T15:39:58Z"
+          }
+        },
         {
           "version": "2.5.7",
           "publishedAt": "2026-12-09T21:07:29Z",
