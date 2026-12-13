@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-13T20:35:50Z",
-  "generatedAt": "2026-12-13T20:35:50Z",
+  "updatedAt": "2026-12-13T23:44:48Z",
+  "generatedAt": "2026-12-13T23:44:48Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2468,8 +2468,29 @@
       "downloads": 0,
       "versions": [
         {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-13T23:44:48Z",
+          "changelog": "改进上下文经验条：显示已用容量，固定纹理并平滑左至右增长；完善像素导航、滑杆、工具与授权状态、Markdown、通知、计划任务、插件及工作面板样式。保留原生光标、正文和代码字体可读性，仅使用 ui.theme 权限。",
+          "minPiDesktop": "\u003e=0.15.6",
+          "shasum": "99650a13ea1f392ffac1a96f526bc6a59730a6123ff8f1eecf043997d63e4ccf",
+          "url": "packages/community.deepslate.pixel-theme-1.0.3.piplug",
+          "sizeBytes": 2167661,
+          "permissions": [
+            "ui.theme"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/AYANE225/pi-theme-deepslate",
+            "sourceRef": "v1.0.3",
+            "sourceCommit": "abd4cd4be4a08318b4e2f9788f95e1a5143ea839",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-13T23:44:48Z"
+          }
+        },
+        {
           "version": "1.0.1",
-          "publishedAt": "2026-12-13T20:35:50Z",
+          "publishedAt": "2026-12-13T20:37:11Z",
           "changelog": "免费开源的原创暗色像素主题，包含动态上下文经验条、语义化会话状态图标、点阵字体与原创纹理；不包含游戏贴图或自定义指针。",
           "minPiDesktop": "\u003e=0.15.6",
           "shasum": "5d05ae2984c27c807738b3b43a99a80501d9ccb187834dcab94f00c08a0089ab",
