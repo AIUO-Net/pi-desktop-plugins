@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-12T18:20:05Z",
-  "generatedAt": "2026-12-12T18:20:05Z",
+  "updatedAt": "2026-12-13T03:55:51Z",
+  "generatedAt": "2026-12-13T03:55:51Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11221,6 +11221,48 @@
           ],
           "fs": {},
           "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "local.token-meter",
+      "name": "PI-token-meter",
+      "description": "Directly display the current session token usage at the bottom of the dialog box, and click to expand for more information such as conversation rounds.",
+      "author": "",
+      "i18n": {
+        "zh-CN": {
+          "name": "Token实时统计显示",
+          "description": "在对话框下方直接显示当前会话token用量，点击展开会话轮次等更多信息"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.2.0",
+          "publishedAt": "2026-12-13T03:55:51Z",
+          "changelog": "在 PI-Desktop 输入框控制栏显示当前本机会话的已确认 token 消耗。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "1cd37db14d8abb26140f0d46dfa79296366fb9158286d711de31d76680a013bf",
+          "url": "packages/local.token-meter-0.2.0.piplug",
+          "sizeBytes": 38323,
+          "permissions": [
+            "models.list",
+            "renderer.extension",
+            "usage.read"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/xacft/token-meter",
+            "sourceRef": "v0.2.0",
+            "sourceCommit": "416eda58039abb0ba647dc8cfa18f7a36a16c97b",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-13T03:55:51Z"
+          }
         }
       ]
     },
