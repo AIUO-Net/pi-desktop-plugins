@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-13T12:37:11Z",
-  "generatedAt": "2026-12-13T12:37:11Z",
+  "updatedAt": "2026-12-13T20:35:50Z",
+  "generatedAt": "2026-12-13T20:35:50Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2447,6 +2447,39 @@
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-11-06T08:06:10Z"
           }
+        }
+      ]
+    },
+    {
+      "id": "community.deepslate.pixel-theme",
+      "name": "Deepslate-MC",
+      "description": "Free dark pixel-art theme with live context XP and semantic session icons.",
+      "author": "",
+      "i18n": {
+        "zh-CN": {
+          "name": "深板岩之夜-我的世界",
+          "description": "我的世界暗色像素主题：上下文经验条实时反映用量，会话状态用专属图标区分。"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "community",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "1.0.1",
+          "publishedAt": "2026-12-13T20:35:50Z",
+          "changelog": "免费开源的原创暗色像素主题，包含动态上下文经验条、语义化会话状态图标、点阵字体与原创纹理；不包含游戏贴图或自定义指针。",
+          "minPiDesktop": "\u003e=0.15.6",
+          "shasum": "5d05ae2984c27c807738b3b43a99a80501d9ccb187834dcab94f00c08a0089ab",
+          "url": "packages/community.deepslate.pixel-theme-1.0.1.piplug",
+          "sizeBytes": 296343,
+          "permissions": [
+            "ui.theme"
+          ],
+          "fs": {},
+          "yanked": false
         }
       ]
     },
