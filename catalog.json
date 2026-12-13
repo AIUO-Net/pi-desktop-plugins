@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-13T03:55:51Z",
-  "generatedAt": "2026-12-13T03:55:51Z",
+  "updatedAt": "2026-12-13T12:37:11Z",
+  "generatedAt": "2026-12-13T12:37:11Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8403,7 +8403,7 @@
       "versions": [
         {
           "version": "0.1.0",
-          "publishedAt": "2026-12-12T18:20:05Z",
+          "publishedAt": "2026-12-13T12:37:11Z",
           "changelog": "First marketplace release.\n\n- Context Overview sidebar page: all conversations' context, daily token usage, usage by model, compactions, tool calls\n- Context work panel view: window usage, composition, per-request timeline, compactions, every request's content\n- Observe-only trusted agent extension; data stays local",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "ef4aef0b1b70ab74b130159b322cb378a0b6a8560016146a1b2227aa99b30c56",
@@ -11243,7 +11243,7 @@
       "versions": [
         {
           "version": "0.2.0",
-          "publishedAt": "2026-12-13T03:55:51Z",
+          "publishedAt": "2026-12-13T12:37:11Z",
           "changelog": "在 PI-Desktop 输入框控制栏显示当前本机会话的已确认 token 消耗。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "1cd37db14d8abb26140f0d46dfa79296366fb9158286d711de31d76680a013bf",
