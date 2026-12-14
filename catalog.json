@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-14T12:53:23Z",
-  "generatedAt": "2026-12-14T12:53:23Z",
+  "updatedAt": "2026-12-14T13:35:17Z",
+  "generatedAt": "2026-12-14T13:35:17Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8944,7 +8944,7 @@
       "versions": [
         {
           "version": "1.4.13",
-          "publishedAt": "2026-12-14T12:53:23Z",
+          "publishedAt": "2026-12-14T13:35:17Z",
           "changelog": "首次提交插件中心。提供米白与深墨主题、Clawd 像素小蟹、阅读工作台、会话导航和用量统计。小蟹随任务栏和审批栏移动。1.4.13 补齐中英文商店信息和安全说明。\n\n非官方社区项目。MIT 仅适用于项目代码，Claude 标志、Clawd 角色及动画和 Anthropic 字体的再分发授权尚未核实。详见[素材声明](https://github.com/panghu10001/pi-claude-studio/blob/v1.4.13/NOTICE.md)。",
           "minPiDesktop": "\u003e=0.23.0",
           "shasum": "b52494fd76e0dd657083c7027d39813ea5027817f87f6a115751adf8baa4e6ec",
@@ -11322,14 +11322,10 @@
       "id": "local.token-meter",
       "name": "PI-token-meter",
       "description": "Directly display the current session token usage at the bottom of the dialog box, and click to expand for more information such as conversation rounds.",
-      "author": "",
-      "i18n": {
-        "zh-CN": {
-          "name": "Token实时统计显示",
-          "description": "在对话框下方直接显示当前会话token用量，点击展开会话轮次等更多信息"
-        }
-      },
-      "categories": [],
+      "author": "Huige",
+      "categories": [
+        "usage-analytics"
+      ],
       "verified": false,
       "trust": "community",
       "publisherId": "local",
