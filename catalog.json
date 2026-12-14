@@ -8930,18 +8930,6 @@
       "name": "Claude Studio · 主题与桌宠",
       "description": "非官方 Claude 风格明暗主题，含 Clawd 像素小蟹、Anthropic 字体、阅读工作台与会话统计。第三方素材说明见 NOTICE.md。",
       "author": "Claude Studio Contributors",
-      "i18n": {
-        "en": {
-          "name": "Claude Studio · Themes and Companion",
-          "description": "Unofficial light and dark themes with Clawd, Anthropic fonts, a reading workspace and session statistics. See NOTICE.md for third-party assets.",
-          "safetyNotes": "The renderer processes loaded messages locally for navigation, bookmarks, statistics and file and link indexing. The main process queries only the active session ID and usage for completed turns. It does not read message bodies. Preferences, bookmark excerpts, snippets and imported media stay on this device."
-        },
-        "zh-CN": {
-          "name": "Claude Studio · 主题与桌宠",
-          "description": "非官方 Claude 风格明暗主题，含 Clawd 像素小蟹、Anthropic 字体、阅读工作台与会话统计。第三方素材说明见 NOTICE.md。",
-          "safetyNotes": "渲染扩展在本机处理已加载的消息，用于导航、书签、统计和文件链接索引。主进程仅查询当前会话标识与已完成回合的用量，不读取消息正文。偏好、书签摘录、片段和导入媒体保存在本机。"
-        }
-      },
       "categories": [
         "productivity",
         "themes"
