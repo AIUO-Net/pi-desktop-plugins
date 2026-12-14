@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-13T23:46:09Z",
-  "generatedAt": "2026-12-13T23:46:09Z",
+  "updatedAt": "2026-12-14T12:26:45Z",
+  "generatedAt": "2026-12-14T12:26:45Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11314,6 +11314,59 @@
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-12-13T03:55:51Z"
           }
+        }
+      ]
+    },
+    {
+      "id": "local.ui-annotator",
+      "name": "UI-annotator",
+      "description": "",
+      "author": "",
+      "i18n": {
+        "zh-CN": {
+          "name": "UI-标注",
+          "description": "点击UI标注可以打开一个画布，在画布中放置UI组件，最后创建并发送到用户当前点击的会话"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishedAt": "2026-12-14T12:26:45Z",
+          "changelog": "增加了锁定用户当前会话的功能",
+          "minPiDesktop": "\u003e=0.9.0",
+          "shasum": "d6f998c49bf1ef9ab3b83d8efca4aec3f2bde1c212f42ad0328a0613c026dbfe",
+          "url": "packages/local.ui-annotator-0.4.0.piplug",
+          "sizeBytes": 172558,
+          "permissions": [
+            "agent.prompt.inject",
+            "agent.tool.register",
+            "clipboard.write",
+            "desktop.control",
+            "fs.read",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {
+            "read": {
+              "root": "workspace",
+              "scope": [
+                "**/*.png",
+                "**/*.jpg",
+                "**/*.jpeg",
+                "**/*.webp",
+                "**/*.gif",
+                "**/*.bmp",
+                "**/*.svg",
+                "**/*.avif"
+              ]
+            }
+          },
+          "yanked": false
         }
       ]
     },
