@@ -2452,9 +2452,9 @@
     },
     {
       "id": "community.deepslate.pixel-theme",
-      "name": "Deepslate-MC",
-      "description": "Free dark pixel-art theme with live context XP and semantic session icons.",
-      "author": "",
+      "name": "深板岩之夜--深色护眼MC主题",
+      "description": "面向 PI-Desktop 的暗色像素风主题，以深板岩、矿物高光和实时上下文经验条打造沉浸式工作界面，同时保留正文可读性、原生光标和完整控件交互。\n（后续更新针对100轮对话的中转站而增加血条显示动画）",
+      "author": "AYANE225",
       "categories": [
         "themes"
       ],
@@ -2462,6 +2462,7 @@
       "trust": "community",
       "publisherId": "community",
       "downloads": 0,
+      "homepage": "https://github.com/AYANE225",
       "versions": [
         {
           "version": "1.0.3",
