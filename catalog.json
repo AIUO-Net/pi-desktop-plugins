@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-14T12:26:45Z",
-  "generatedAt": "2026-12-14T12:26:45Z",
+  "updatedAt": "2026-12-14T12:53:23Z",
+  "generatedAt": "2026-12-14T12:53:23Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8926,6 +8926,61 @@
       ]
     },
     {
+      "id": "local.claude-studio",
+      "name": "Claude Studio · 主题与桌宠",
+      "description": "非官方 Claude 风格明暗主题，含 Clawd 像素小蟹、Anthropic 字体、阅读工作台与会话统计。第三方素材说明见 NOTICE.md。",
+      "author": "Claude Studio Contributors",
+      "i18n": {
+        "en": {
+          "name": "Claude Studio · Themes and Companion",
+          "description": "Unofficial light and dark themes with Clawd, Anthropic fonts, a reading workspace and session statistics. See NOTICE.md for third-party assets.",
+          "safetyNotes": "The renderer processes loaded messages locally for navigation, bookmarks, statistics and file and link indexing. The main process queries only the active session ID and usage for completed turns. It does not read message bodies. Preferences, bookmark excerpts, snippets and imported media stay on this device."
+        },
+        "zh-CN": {
+          "name": "Claude Studio · 主题与桌宠",
+          "description": "非官方 Claude 风格明暗主题，含 Clawd 像素小蟹、Anthropic 字体、阅读工作台与会话统计。第三方素材说明见 NOTICE.md。",
+          "safetyNotes": "渲染扩展在本机处理已加载的消息，用于导航、书签、统计和文件链接索引。主进程仅查询当前会话标识与已完成回合的用量，不读取消息正文。偏好、书签摘录、片段和导入媒体保存在本机。"
+        }
+      },
+      "categories": [
+        "productivity",
+        "themes"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "homepage": "https://github.com/panghu10001/pi-claude-studio",
+      "readmeMarkdown": "# Claude Studio · PI-Desktop 社区主题\n\n米白与深墨两套纯色背景，搭配分层的思考与工具文字、可调阅读宽度和 Clawd 像素小蟹。本版沿用个人版的星芒标志、桌宠图集、动作预览库和六份离线字体。\n\n\u003e **非官方项目与素材声明**　Claude Studio 由社区独立开发，与 Anthropic 及 PI-Desktop 官方无隶属关系，未获其背书。项目代码采用 MIT。仓库和安装包内的 Claude 标志、Clawd 角色及相关动画、Anthropic 字体不在本项目 MIT 授权范围内。维护者尚未核实这些素材的再分发授权。请在使用或再分发前阅读 [素材来源与权利声明](https://github.com/panghu10001/pi-claude-studio/blob/v1.4.13/NOTICE.md)。\n\n![浅色聊天界面](https://raw.githubusercontent.com/panghu10001/pi-claude-studio/v1.4.13/docs/light.png)\n\n![深色聊天界面](https://raw.githubusercontent.com/panghu10001/pi-claude-studio/v1.4.13/docs/dark.png)\n\n## 安装和使用\n\n1. 在仓库 Releases 下载 `.piplug` 文件，在 PI-Desktop 的插件页手动安装或更新。清单声明最低版本为 0.23.0。\n2. 在外观设置选择 Claude Jelly 浅色或深色。点击输入栏旁的小蟹打开工作台，也可以用 Tab 聚焦后按 Enter 或空格。按 Esc 关闭。\n3. 在工作台调整行距、字体与阅读宽度。小蟹停在任务栏或审批栏的右上方，随展开和折叠移动。没有这些栏位时，它停在输入框右上方。将鼠标停在小蟹上可查看已有会话费用。换算只作估计，具体账单请以服务商为准。\n\nAnthropic Sans 用于界面，Serif 用于阅读，Mono 用于代码。中文由系统字体回退。插件 ID 仍为 `local.claude-studio`，安装会更新同一 ID 的旧版本。插件在手动安装后生效。\n\n## 权限和数据\n\n| 权限 | 用途 |\n| --- | --- |\n| `ui.theme` | 注册和切换两套主题 |\n| `renderer.extension` | 在宿主窗口显示工作台、桌宠、上下文卡片，并处理已渲染的消息 |\n| `session.read` | 识别当前会话，隔离各会话的统计与书签 |\n| `usage.read` | 汇总当前会话已完成的用量和费用记录 |\n\n渲染扩展运行在应用界面中，有能力读取可见内容。导航、文件链接索引和统计会在本地处理已加载消息。保存书签会保存最多 240 个字符的消息摘录。偏好、片段、书签和导入媒体使用本机浏览器存储。共享设备前请先检查本地数据。复制功能会按操作写入系统剪贴板。请只导入可信的本地素材。插件未声明网络或命令执行权限。\n\n## 从源码构建\n\n需要 Node.js 20 或更新版本。基础构建和单元测试无需下载依赖。\n\n```sh\nnode scripts/build.mjs\nnpm test\nnode scripts/stage.mjs\n```\n\n在 PI-Desktop 中对 `dist/claude-studio` 依次运行 PluginCheck 和 PluginPack。运行目录由清单、主入口、主题、字体许可及渲染模块组成。源码中的 `manifest.json` 和 `themes/` 由构建脚本生成。\n\n浏览器测试可选。设置 `PLAYWRIGHT_MODULE` 指向本机 playwright-core 的 `index.mjs`，`BROWSER_EXE` 指向 Chromium 浏览器，`PI_SCRATCH_DIR` 指向可写的临时目录。完成上面的构建后，运行 `node scripts/browser-test.mjs --local-fonts` 检查打包目录内的字体和交互。桌宠布局测试 `node scripts/mascot-dom-test.mjs` 另需 `PI_HOST_CSS` 指向本机 PI 渲染样式表。截图使用示例消息。\n\n## 许可\n\n项目代码采用 [MIT](https://github.com/panghu10001/pi-claude-studio/blob/v1.4.13/LICENSE)。[NOTICE.md](https://github.com/panghu10001/pi-claude-studio/blob/v1.4.13/NOTICE.md) 列出第三方素材的来源、适用许可和未核实的授权事项。安装包根目录也附有这两份文件。\n",
+      "safetyNotes": "渲染扩展在本机处理已加载的消息，用于导航、书签、统计和文件链接索引。主进程仅查询当前会话标识与已完成回合的用量，不读取消息正文。偏好、书签摘录、片段和导入媒体保存在本机。",
+      "versions": [
+        {
+          "version": "1.4.13",
+          "publishedAt": "2026-12-14T12:53:23Z",
+          "changelog": "首次提交插件中心。提供米白与深墨主题、Clawd 像素小蟹、阅读工作台、会话导航和用量统计。小蟹随任务栏和审批栏移动。1.4.13 补齐中英文商店信息和安全说明。\n\n非官方社区项目。MIT 仅适用于项目代码，Claude 标志、Clawd 角色及动画和 Anthropic 字体的再分发授权尚未核实。详见[素材声明](https://github.com/panghu10001/pi-claude-studio/blob/v1.4.13/NOTICE.md)。",
+          "minPiDesktop": "\u003e=0.23.0",
+          "shasum": "b52494fd76e0dd657083c7027d39813ea5027817f87f6a115751adf8baa4e6ec",
+          "url": "packages/local.claude-studio-1.4.13.piplug",
+          "sizeBytes": 2822411,
+          "permissions": [
+            "renderer.extension",
+            "session.read",
+            "ui.theme",
+            "usage.read"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/panghu10001/pi-claude-studio",
+            "sourceRef": "v1.4.13",
+            "sourceCommit": "bfd3f711102f47f08a70b6881de787dfd549538b",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-14T12:53:23Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "local.context-guard",
       "name": "Context Guard",
       "description": "Early native compaction and recoverable batched folding of old tool outputs. Preserves user messages, assistant conclusions and complete local history.",
@@ -11336,7 +11391,7 @@
       "versions": [
         {
           "version": "0.4.0",
-          "publishedAt": "2026-12-14T12:26:45Z",
+          "publishedAt": "2026-12-14T12:28:07Z",
           "changelog": "增加了锁定用户当前会话的功能",
           "minPiDesktop": "\u003e=0.9.0",
           "shasum": "d6f998c49bf1ef9ab3b83d8efca4aec3f2bde1c212f42ad0328a0613c026dbfe",
