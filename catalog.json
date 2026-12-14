@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-13T23:44:48Z",
-  "generatedAt": "2026-12-13T23:44:48Z",
+  "updatedAt": "2026-12-13T23:46:09Z",
+  "generatedAt": "2026-12-13T23:46:09Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2455,13 +2455,9 @@
       "name": "Deepslate-MC",
       "description": "Free dark pixel-art theme with live context XP and semantic session icons.",
       "author": "",
-      "i18n": {
-        "zh-CN": {
-          "name": "深板岩之夜-我的世界",
-          "description": "我的世界暗色像素主题：上下文经验条实时反映用量，会话状态用专属图标区分。"
-        }
-      },
-      "categories": [],
+      "categories": [
+        "themes"
+      ],
       "verified": false,
       "trust": "community",
       "publisherId": "community",
@@ -2469,7 +2465,7 @@
       "versions": [
         {
           "version": "1.0.3",
-          "publishedAt": "2026-12-13T23:44:48Z",
+          "publishedAt": "2026-12-13T23:46:09Z",
           "changelog": "改进上下文经验条：显示已用容量，固定纹理并平滑左至右增长；完善像素导航、滑杆、工具与授权状态、Markdown、通知、计划任务、插件及工作面板样式。保留原生光标、正文和代码字体可读性，仅使用 ui.theme 权限。",
           "minPiDesktop": "\u003e=0.15.6",
           "shasum": "99650a13ea1f392ffac1a96f526bc6a59730a6123ff8f1eecf043997d63e4ccf",
