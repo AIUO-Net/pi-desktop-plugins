@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-15T11:40:51Z",
-  "generatedAt": "2026-12-15T11:40:51Z",
+  "updatedAt": "2026-12-15T21:11:07Z",
+  "generatedAt": "2026-12-15T21:11:07Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2464,6 +2464,20 @@
       "downloads": 0,
       "homepage": "https://github.com/AYANE225",
       "versions": [
+        {
+          "version": "1.0.4",
+          "publishedAt": "2026-12-15T21:11:07Z",
+          "changelog": "为消息操作增加清晰标签，区分「复制」「创建分支」「重新生成」「编辑重发」和「删除」，同时保留客户端原生图标。\n为排队消息的「上移」「下移」「编辑」「移除」增加标签；「立即发送」及等待、保存中的状态文字仍由客户端显示。\n窄窗口下操作按钮自动换行，减少拥挤和遮挡。\n保留危险操作样式、禁用状态、键盘焦点、高对比度和减少动态效果支持。\n不增加权限或网络访问，不替换系统光标，不改动主题原创美术和上下文经验条。",
+          "minPiDesktop": "\u003e=0.15.6",
+          "shasum": "7ef460789726754b294e6785c4620a20cd83113309bd8b87a19ff919e94442a5",
+          "url": "packages/community.deepslate.pixel-theme-1.0.4.piplug",
+          "sizeBytes": 4450416,
+          "permissions": [
+            "ui.theme"
+          ],
+          "fs": {},
+          "yanked": false
+        },
         {
           "version": "1.0.3",
           "publishedAt": "2026-12-13T23:46:09Z",
