@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-15T01:25:23Z",
-  "generatedAt": "2026-12-15T01:25:23Z",
+  "updatedAt": "2026-12-15T09:47:28Z",
+  "generatedAt": "2026-12-15T09:47:28Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9749,7 +9749,7 @@
       "versions": [
         {
           "version": "2.7.2",
-          "publishedAt": "2026-12-15T01:25:23Z",
+          "publishedAt": "2026-12-15T01:26:47Z",
           "changelog": "## Pixel Pet Companion 2.7.2\n\nFocused refinement building on `2.7.1`: unifies Pet Size with Floating Bubble controls in `Settings -\u003e Pet \u0026 Bubble` alongside a 1:1 live sprite/scale preview, enforces clean 3-mode floating bubble rules with a 1-8 step batched summary slider and toggleable real-time text/tool filters, polishes frosted bubble appearance with configurable stay duration, and suppresses intermediate transition noise. Permissions (`ui.view`, `ui.panel`, `net.fetch`, `desktop.control`, `session.read.all`, `agent.complete`, `models.list`) and network domain (`codex-pets.net`) remain unchanged.\n\n### Highlights (EN)\n- **Unified Pet \u0026 Bubble Settings + 1:1 Scale Preview**: Consolidated the `0.75x-1.25x` Pet Size slider into `Settings -\u003e Pet \u0026 Bubble` right beside bubble width and height (removing the duplicate slider in My Pets), and upgraded the 1:1 live preview stage to measure sprite pixel bounds and reflect live pet scale proportionally with the floating bubble.\n- **Clearer 3-Mode Bubble Rules**:\n  - **Results only (`quiet`)**: Pops only on completion, pending input/questions, or errors; locks AI Summary to key outcomes only (no mid-run summary calls or duration overrides).\n  - **Milestones (`summary`, recommended)**: Dedicated strictly to batched AI stage summaries without raw assistant text or tool action popups.\n  - **Live updates (`all`)**: Pairs batched AI stage summaries with selectable public progress text (`bubbleShowText`) and 10 per-category humanized tool filters (`read`, `edit`, `command`, `search`, `web`, `git`, `test`, `image`, `plan`, `other`, `bubbleToolCategories`).\n- **1-8 Step Batched AI Summary Slider**: Simplified AI summary frequency for Milestones and Live updates into a `1-8` step slider (`1` summarizes every step cleanly), preserving compatibility with older saved preferences.\n- **Frosted Bubble Styling, Duration \u0026 Noise Reduction**: Restyled floating and preview bubbles with frosted semi-transparent surfaces, pill status badges, hover-revealed close button, configurable progress bubble stay duration (`4s`, `6s`, `10s`, `15s`, or stay visible `0`) with live timer sync, humanized tool names, and suppression of `waiting-model` / `summarizing` transition bubbles.\n\n### 主要更新（中文）\n- **统一「桌宠与气泡」模块 \u0026 1:1 宠物大小实时预览**：将原先分散在「我的宠物」里的宠物缩放滑块合并到 **设置 → 桌宠与气泡** 中，与气泡宽高放在同一处；1:1 预览舞台同步接入真实精灵像素边界与倍速缩放（`0.75×–1.25×`），拖动时实时看到桌面宠物与头顶气泡的真实比例。\n- **三档播报清晰边界与「只报结果」锁定**：\n  - **只报结果（`quiet`）**：仅在完成、待确认或报错时弹出；自动锁定摘要时机为「仅关键节点」并隐藏过程步数/停留时长设置，后端同步拦截运行中摘要模型调用。\n  - **阶段播报（`summary`，推荐）**：仅弹出 AI 阶段攒批摘要，不加工具动作与助手原始文本。\n  - **实时播报（`all`）**：在阶段攒批摘要基础上，支持自主开关「公开过程文本」（`bubbleShowText`），并按 10 类拟人化工具动作（读取文件、修改代码、执行命令、检索内容、查阅网页、Git 操作、运行测试、处理图像、规划任务、其他工具，支持全选/清空）自选过滤。\n- **阶段攒批 `1–8` 步滑动进度条**：「阶段播报」与「实时播报」统一采用 `1–8` 步攒批滑块（拉到 `1` 步可实现单步汇总），免去冗余下拉选项并兼容旧配置。\n- **磨砂气泡样式、停留时长与过程降噪**：重做头顶气泡磨砂半透明表面、多层轻阴影、圆润状态胶囊与悬停关闭按钮；支持过程气泡停留时长配置（`4 秒 / 6 秒 / 10 秒 / 15 秒 / 不自动收起`）与实时计时同步，并将工具名拟人化、屏蔽 `waiting-model` 与 `summarizing` 等中间过渡噪音。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "4bb8d337da61eb21dc829b7b587f822d79d258be028d151165803e89f99b1e40",
@@ -10674,6 +10674,39 @@
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-10-14T05:44:42Z"
           }
+        }
+      ]
+    },
+    {
+      "id": "local.pi-sodium-engine",
+      "name": "pi-sodium-engine",
+      "description": "",
+      "author": "",
+      "i18n": {
+        "zh-CN": {
+          "name": "pi-钠引擎",
+          "description": "为pi的卡顿做了部分的优化\n\n「消息时间戳」开关（默认开）复用 Intl.DateTimeFormat。它只拦截与 PI 消息时间戳完全相同的两种 Date#toLocaleString / toLocaleTimeString 调用（单个语言代码或省略 locale、固定选项、1970 年及以后的有效日期），输出与原生一致；其他调用原样交给原生方法。"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-12-15T09:47:28Z",
+          "changelog": "添加了隐藏会话的无效显示工作\n\n流式事件批次、稳定历史复用",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "9c2d2e74f4b4da8f13c35ad3aefa79e1cb8d0a1b93d76e519f296aa40a7ff689",
+          "url": "packages/local.pi-sodium-engine-0.1.1.piplug",
+          "sizeBytes": 29619,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false
         }
       ]
     },
