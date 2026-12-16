@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-16T06:20:12Z",
-  "generatedAt": "2026-12-16T06:20:12Z",
+  "updatedAt": "2026-12-16T06:21:35Z",
+  "generatedAt": "2026-12-16T06:21:35Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2466,7 +2466,7 @@
       "versions": [
         {
           "version": "1.0.4",
-          "publishedAt": "2026-12-15T21:11:07Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "为消息操作增加清晰标签，区分「复制」「创建分支」「重新生成」「编辑重发」和「删除」，同时保留客户端原生图标。\n为排队消息的「上移」「下移」「编辑」「移除」增加标签；「立即发送」及等待、保存中的状态文字仍由客户端显示。\n窄窗口下操作按钮自动换行，减少拥挤和遮挡。\n保留危险操作样式、禁用状态、键盘焦点、高对比度和减少动态效果支持。\n不增加权限或网络访问，不替换系统光标，不改动主题原创美术和上下文经验条。",
           "minPiDesktop": "\u003e=0.15.6",
           "shasum": "7ef460789726754b294e6785c4620a20cd83113309bd8b87a19ff919e94442a5",
@@ -2885,12 +2885,6 @@
       "name": "BCE Prompt Enhance",
       "description": "Adds a BCE enhance icon to the composer that indexes the workspace and rewrites the draft with code context.",
       "author": "linqiu",
-      "i18n": {
-        "zh-CN": {
-          "name": "BCE 提示词增强",
-          "description": "在输入框加入 BCE 增强图标：增量索引当前项目，补全代码上下文后改写草稿。"
-        }
-      },
       "categories": [
         "productivity"
       ],
@@ -2899,11 +2893,12 @@
       "publisherId": "dsh",
       "downloads": 0,
       "homepage": "https://github.com/linqiu919/dsh-bce",
+      "readmeMarkdown": "# BCE Prompt Enhance (`dsh.bce`)\n\nContext-aware prompt enhancement for PI-Desktop, powered by your configured **Better Context Engine (BCE)** MCP server (`search_context` + `enhance_prompt`).\n\n复用已配置的 **Better Context Engine（BCE）** MCP 服务，在 PI-Desktop 输入框中一键增量索引当前本地项目并改写提示词。\n\n## Features / 功能特性\n\n- **One-click native composer transform / 一键原生增强**：Integrates via PI-Desktop's native `composerTransforms` (`composer.transform` permission only) with automatic draft replacement, `@` file-reference preservation, stale-draft guard, and one-step undo.\n- **Zero duplicate credentials / 零重复配置**：Automatically reuses your existing BCE MCP configuration without storing or persisting your BCE token.\n- **Multi-source \u0026 Magpie MCP Hub compatible / 多源与 Magpie 网关兼容**：Supports both `stdio` (`bce-tool`) and Streamable `http` gateways (including Magpie MCP Hub full-exposure `bce__*` and on-demand `find_tools` + `call_tool` modes).\n- **Zero runtime dependencies / 零外部依赖**：Pure ESM Node modules with built-in stdio and Streamable HTTP MCP clients, automatic idle cleanup (10 min), and 90s shared timeout.\n\n## Requirements / 环境要求\n\n- **PI-Desktop**: `\u003e= 0.25.0-beta.2`\n- **BCE MCP**: A configured `bce-tool` MCP server (standalone or behind Magpie MCP Hub)\n  - For `stdio` entries, `--no-webbrowser-enhance-prompt` is appended automatically by the plugin.\n  - For Streamable `http` gateways (e.g. Magpie MCP Hub), make sure the gateway's `bce` args include `--no-webbrowser-enhance-prompt`.\n  - For non-Git folders, add `--allow-non-git` to your `bce-tool` arguments.\n\n## MCP Discovery Order / MCP 自动发现顺序\n\nBecause PI-Desktop does not expose a host API for plugins to call user-configured MCP servers directly, this plugin discovers and falls back across your existing local MCP configurations in order:\n\n1. **Plugin settings custom command** (`command`) — stdio `bce-tool`\n2. **PI-Desktop user MCP servers** (`\u003cproject\u003e/.agents/servers/*.json`, then `~/.agents/servers/*.json`, honoring `\u003cdataDir\u003e/agent-capabilities/mcp.json`) — direct `bce` entries first, then MCP Hub HTTP gateways\n3. **Claude Code / Codex / Magpie** (`~/.claude.json`, `~/.codex/config.toml`, `~/.config/magpie/library.json`) — direct `bce` entries first, then HTTP gateways as fallback\n\n## Commands / 命令\n\n| Command ID | Title | Description |\n| :--- | :--- | :--- |\n| `dsh.bce.detect` | `BCE: Check detected MCP server` | Shows which MCP source (`pi-desktop`, `claude`, `codex`, `magpie`, or `settings`), transport (`stdio` / `http`), and redacted command/URL will be used. |\n\n## Settings / 插件设置\n\n| Key | Type | Default | Description |\n| :--- | :--- | :--- | :--- |\n| `server` | `string` | `\"\"` | Optional. Specific MCP server id/name to pick across PI-Desktop, Claude Code, Codex, and Magpie configs. Leave empty for automatic discovery. |\n| `command` | `string` | `\"\"` | Optional. Full custom stdio command line (e.g. `npx -y bce-tool --base-url ... --token ...`). Leave empty to reuse your existing MCP config without duplicating tokens. |\n\n## Permissions \u0026 External Services / 权限与外部服务说明\n\n- **Declared permission**: `composer.transform` (medium risk) — runs `onComposerTransform` only when you explicitly click **Enhance prompt with BCE** / **用 BCE 增强提示词** in the composer.\n- **Local files read**: Reads your existing local MCP configuration files (`.agents/servers/*.json`, `~/.claude.json`, `~/.codex/config.toml`, `~/.config/magpie/library.json`) strictly to locate your `bce-tool` launch command or local MCP Hub endpoint.\n- **External service**: Communicates only with the BCE MCP server / MCP Hub endpoint you already configured (invoking `search_context` and `enhance_prompt`).\n- **Privacy \u0026 redaction**: Tokens, API keys, and Authorization headers are never persisted by this plugin and are automatically redacted (`***`) from error messages, logs, and detection toasts.\n\n## Usage / 使用方法\n\n1. Open a local project in PI-Desktop.\n2. Run **BCE: Check detected MCP server** from the command palette to verify detection.\n3. Type a prompt in the composer and click the **Enhance prompt with BCE** (**用 BCE 增强提示词**) button next to the send button.\n4. Use PI-Desktop's native undo button to restore the original draft if needed.\n\n\u003e Tip: If you only want BCE prompt enhancement and want to hide PI-Desktop's built-in enhance button, you can disable prompt enhancement in PI-Desktop's **Official Enhancements** settings.\n\n## License\n\nMIT",
       "safetyNotes": "仅在本地读取已有 MCP 配置（PI-Desktop .agents/servers、~/.claude.json、~/.codex/config.toml 或 ~/.config/magpie/library.json）以复用 bce-tool 命令或 Magpie MCP Hub 网关。插件不持久化 Token，日志与提示中自动脱敏。",
       "versions": [
         {
           "version": "0.1.0",
-          "publishedAt": "2026-12-16T06:20:12Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "首发版本 0.1.0：通过原生 composerTransforms 接入 Better Context Engine (BCE) MCP，一键增量索引当前项目并改写输入框提示词；零外部依赖，兼容 PI-Desktop 独立 MCP、Magpie MCP Hub（全量前缀与按需加载）、Claude Code 与 Codex，支持 Token 自动脱敏。",
           "minPiDesktop": "\u003e=0.25.0-beta.2",
           "shasum": "2908da264db52e969247eebf26eeabed004710fb29df6a080afe5a3b2245bef1",
@@ -3866,7 +3861,7 @@
       "versions": [
         {
           "version": "0.52.0",
-          "publishedAt": "2026-12-13T07:27:46Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "# Changelog\n\n## 0.52.0\n\n### Features\n\n- **view:** drop the subagents section from the drawer (`66a2418`)\n\n### Documentation\n\n- **readme:** remove the drawer's subagents section (`46a0a0c`)",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "f610d003191e4a13a96e417648a4fbb55df9bb6e4d3e98da6b35077fb6bce139",
@@ -5128,7 +5123,7 @@
       "versions": [
         {
           "version": "1.4.8",
-          "publishedAt": "2026-12-15T22:06:26Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "- WorkBuddy 按账单计量单位统计对话积分，排除「Buddy AI体验版资源点包」等云服务资源点；兼容 `credit`、`credits` 及旧版缺少单位的积分包。\n- 修复 Trae `trae.com.cn` 根域凭据的续期。\n- Qoder 多账号积分探测按轮次推进；并发扫描只更新仍属于当前扫描的区域状态。\n- 更新 PI-Desktop 0.25.0-beta.4 的思考档位兼容性说明。",
           "minPiDesktop": "\u003e=0.16.0",
           "shasum": "a56752208f10b61467a5cecfe438ed382a0d76529687807996cfce8856b9608a",
@@ -6207,7 +6202,7 @@
       "versions": [
         {
           "version": "0.3.15",
-          "publishedAt": "2026-12-14T02:26:05Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "v0.3.15 更新说明\n- 宠物设置新增本地库与社区浏览，支持搜索和排序。\n- Codex Pets 数据源改用 codex-pets.net，已导入的旧宠物继续保留可用。\n- 修复头像被遮挡，简介改为两行显示。\n- 下载、点赞、浏览数按实际数据展示；未提供或整页全零的指标自动隐藏。\n- Petdex 卡片优先加载小图预览。\n- 社区快捷加入只收藏，不切换当前桌宠；删除本地宠物前需确认。",
           "minPiDesktop": "\u003e=0.25.0-beta.1",
           "shasum": "93a9e442601085715a304f74feda97492cba877a15c838eab846697262beb944",
@@ -9895,7 +9890,7 @@
       "versions": [
         {
           "version": "2.7.3",
-          "publishedAt": "2026-12-15T11:40:51Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "## Pixel Pet Companion 2.7.3\n\nFocused bugfix building on `2.7.2`: fixes expanded conversation messages in the floating task panel showing garbled half-cut host truncation text (`[truncated for display; the full content remains in the transcrip`), raises history fetch limits, repairs truncated Markdown code fences, and adds a localized truncation notice with a direct Open Session action. Permissions (`ui.view`, `ui.panel`, `net.fetch`, `desktop.control`, `session.read.all`, `agent.complete`, `models.list`) and network domain (`codex-pets.net`) remain unchanged.\n\n### Bug Fixes (EN)\n- **Higher History Fetch Limit \u0026 Clean Boundaries**: Raised `session/get` `contentLimit` in `history()` from `1800` to `16000` characters and removed the matching `1800`-char second cut in `extractRecentTurns()` (now capped cleanly at `20000` chars on safe word/newline and UTF-16 surrogate boundaries).\n- **Strip Host Truncation Markers \u0026 Repair Code Fences**: Stripped any host `[truncated for display; ...]` notice in both conversation history and live progress snippets into a structured `msg.truncated` flag, and automatically closed any unclosed Markdown code fences (` ``` ` / ` ~~~ `) left open by upstream truncation.\n- **Localized Truncation Hint + Direct Open Session Link**: When an extremely long message is genuinely truncated after expanding, displays a subtle localized note (`Long message — showing the beginning only.`) paired with a **Read full in session ↗** button wired to `pet.widget.openSession`.\n\n### 修复内容（中文）\n- **放宽历史正文拉取上限与安全边界截断**：将 `history()` 请求 `session/get` 的 `contentLimit` 从 `1800` 提高至 **`16000`** 字符，并将 `extractRecentTurns()` 的二次硬切从 `1800` 放宽至 **`20000`** 字符（按换行/空格及 UTF-16 代理对安全边界截断），彻底解决长消息末尾提示被拦腰砍断成 `...transcrip` 的问题。\n- **剥离宿主截断标记 \u0026 自动闭合受损代码围栏**：识别并移除历史正文与运行中进度摘要末尾的 `[truncated for display; ...]` 英文标记，转为结构化字段 `truncated: true`，并在截断处自动补全未闭合的 Markdown 代码块（```` ``` ```` / `~~~`），防止后续排版错乱。\n- **本地化提示与一键跳转原会话**：超长消息在点开「展开全文 ▾」且确实被截断时，于正文底部显示清晰提示（「该条内容较长，仅展示前段正文。」）与 **打开原会话查看全文 ↗** 按钮，点击即可直达原对话。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "e95288ec9323856d63a97a2a8246d2baf2e2db62d8f5e7dbcf4c65aa7692e93e",
@@ -10869,7 +10864,7 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishedAt": "2026-12-15T09:47:28Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "添加了隐藏会话的无效显示工作\n\n流式事件批次、稳定历史复用",
           "minPiDesktop": "0.25.0-beta.2",
           "shasum": "9c2d2e74f4b4da8f13c35ad3aefa79e1cb8d0a1b93d76e519f296aa40a7ff689",
@@ -11159,7 +11154,7 @@
       "versions": [
         {
           "version": "0.1.3",
-          "publishedAt": "2026-12-13T12:42:11Z",
+          "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "首个公开版本。\n\n- 按用户消息回合回退对话：删除所选消息及其后全部内容（宿主保留修订历史）。\n- 可选每轮工作区快照（自动或手动），一键文件恢复：快照内文件复制回工作区，删除该轮 AI 新建的文件。\n- 界面跟随应用语言（中/英），支持深色模式。\n- 源码：codetest1files/local-session-rewind，tag v0.1.3。",
           "minPiDesktop": "\u003e=0.8.0",
           "shasum": "09c56a1723c85d2bcebd22967586fbc6ece7566a276f60bc259c6176d4378c49",
