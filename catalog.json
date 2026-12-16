@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-15T22:06:26Z",
-  "generatedAt": "2026-12-15T22:06:26Z",
+  "updatedAt": "2026-12-16T06:20:12Z",
+  "generatedAt": "2026-12-16T06:20:12Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -2881,6 +2881,50 @@
       ]
     },
     {
+      "id": "dsh.bce",
+      "name": "BCE Prompt Enhance",
+      "description": "Adds a BCE enhance icon to the composer that indexes the workspace and rewrites the draft with code context.",
+      "author": "linqiu",
+      "i18n": {
+        "zh-CN": {
+          "name": "BCE 提示词增强",
+          "description": "在输入框加入 BCE 增强图标：增量索引当前项目，补全代码上下文后改写草稿。"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "dsh",
+      "downloads": 0,
+      "homepage": "https://github.com/linqiu919/dsh-bce",
+      "safetyNotes": "仅在本地读取已有 MCP 配置（PI-Desktop .agents/servers、~/.claude.json、~/.codex/config.toml 或 ~/.config/magpie/library.json）以复用 bce-tool 命令或 Magpie MCP Hub 网关。插件不持久化 Token，日志与提示中自动脱敏。",
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishedAt": "2026-12-16T06:20:12Z",
+          "changelog": "首发版本 0.1.0：通过原生 composerTransforms 接入 Better Context Engine (BCE) MCP，一键增量索引当前项目并改写输入框提示词；零外部依赖，兼容 PI-Desktop 独立 MCP、Magpie MCP Hub（全量前缀与按需加载）、Claude Code 与 Codex，支持 Token 自动脱敏。",
+          "minPiDesktop": "\u003e=0.25.0-beta.2",
+          "shasum": "2908da264db52e969247eebf26eeabed004710fb29df6a080afe5a3b2245bef1",
+          "url": "packages/dsh.bce-0.1.0.piplug",
+          "sizeBytes": 89568,
+          "permissions": [
+            "composer.transform"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/linqiu919/dsh-bce",
+            "sourceRef": "pi-desktop-v0.1.0",
+            "sourceCommit": "a19557ffe2d1338bbd3f790c36b31864358f1d0e",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-16T06:20:12Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "eskwisit.ast-lens",
       "name": "AST Lens",
       "description": "The agent reads code as code: structural search and rewrite with ast-grep, and go-to-definition, references, rename, hover, symbols and diagnostics from the language server picked by the file extension, and a debugger that shows the stack and values at a breakpoint, instead of grepping text.",
@@ -3820,6 +3864,36 @@
       "publisherId": "eskwisit",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.52.0",
+          "publishedAt": "2026-12-13T07:27:46Z",
+          "changelog": "# Changelog\n\n## 0.52.0\n\n### Features\n\n- **view:** drop the subagents section from the drawer (`66a2418`)\n\n### Documentation\n\n- **readme:** remove the drawer's subagents section (`46a0a0c`)",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "f610d003191e4a13a96e417648a4fbb55df9bb6e4d3e98da6b35077fb6bce139",
+          "url": "packages/eskwisit.neural-radar-0.52.0.piplug",
+          "sizeBytes": 313543,
+          "permissions": [
+            "desktop.control",
+            "notify",
+            "session.observe",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/eskwisit/pi-neural-radar",
+            "sourceRef": "v0.52.0",
+            "sourceCommit": "1e1ebf2c283486a0ec18e92ea01f06b79f7e2fb5",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-13T07:27:46Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.10.3",
+            "reviewedAt": "2026-12-16T03:26:38Z"
+          }
+        },
         {
           "version": "0.46.1",
           "publishedAt": "2026-12-09T04:26:25Z",
@@ -11051,6 +11125,66 @@
             "sourceCommit": "1ce27113876568a818dd5df863566321f77a2936",
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-11-27T05:25:59Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "local.session-rewind",
+      "name": "Session Rewind",
+      "description": "One-click rewind: jump the conversation back to any earlier turn and restore the workspace files to their pre-turn state from automatic local snapshots. Snapshots stay inside the plugin's private data directory.",
+      "author": "local",
+      "i18n": {
+        "en": {
+          "name": "Session Rewind",
+          "description": "One-click rewind: jump the conversation back to any earlier turn and restore the workspace files to their pre-turn state from automatic local snapshots. Snapshots stay inside the plugin's private data directory.",
+          "safetyNotes": "Reads session messages of the active session; truncates the conversation only when you confirm in the panel. Copies workspace files (excluding .git/node_modules/build output, 4MB per file, 300MB per snapshot) into the plugin's own data directory; restores only inside the current workspace root and never deletes files outside it. No network access, no agent tools, no shell."
+        },
+        "zh-CN": {
+          "name": "????",
+          "description": "????:???????????,???????????????????????????????????????????",
+          "safetyNotes": "??????????;???????????????????????(?? .git/node_modules/????,??? 4MB????? 300MB ??)???????????;???????????????,???????????????????? AI ?????? shell?"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "homepage": "https://github.com/codetest1files/local-session-rewind",
+      "readmeMarkdown": "# Session Rewind (????)\n\nOne-click rewind for PI-Desktop conversations, with optional workspace file restore.\n???? PI-Desktop ????,????????????\n\n## What it does\n\n- Lists user turns of the current session; rewind deletes the selected message and everything after it.\n- Auto-snapshot (optional): each new user message snapshots the workspace first; turn cards show a snapshot badge.\n- Rewind with \"restore files\": snapshot files are restored, agent-created files from that turn are removed.\n- Snapshots are pruned to the latest 30; single files capped at 4MB, 300MB total.\n\n## Permissions\n\n- session.observe / session.read.all / session.delete.all: read session messages and truncate after the chosen message.\n- ui.panel: show the rewind panel.\n\n## Source\n\nhttps://github.com/codetest1files/local-session-rewind (tag v0.1.1)",
+      "safetyNotes": "Reads session messages of the active session; truncates the conversation only when you confirm in the panel. Copies workspace files (excluding .git/node_modules/build output, 4MB per file, 300MB per snapshot) into the plugin's own data directory; restores only inside the current workspace root and never deletes files outside it. No network access, no agent tools, no shell.",
+      "versions": [
+        {
+          "version": "0.1.3",
+          "publishedAt": "2026-12-13T12:42:11Z",
+          "changelog": "首个公开版本。\n\n- 按用户消息回合回退对话：删除所选消息及其后全部内容（宿主保留修订历史）。\n- 可选每轮工作区快照（自动或手动），一键文件恢复：快照内文件复制回工作区，删除该轮 AI 新建的文件。\n- 界面跟随应用语言（中/英），支持深色模式。\n- 源码：codetest1files/local-session-rewind，tag v0.1.3。",
+          "minPiDesktop": "\u003e=0.8.0",
+          "shasum": "09c56a1723c85d2bcebd22967586fbc6ece7566a276f60bc259c6176d4378c49",
+          "url": "packages/local.session-rewind-0.1.3.piplug",
+          "sizeBytes": 34542,
+          "permissions": [
+            "session.delete.all",
+            "session.observe",
+            "session.read.all",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/codetest1files/local-session-rewind",
+            "sourceRef": "v0.1.3",
+            "sourceCommit": "b5388cc9a8f0ded98dff92041579dd65c165e817",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-13T12:42:11Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.10.3",
+            "reviewedAt": "2026-12-16T03:26:36Z"
           }
         }
       ]
