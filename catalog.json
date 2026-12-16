@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-16T06:21:35Z",
-  "generatedAt": "2026-12-16T06:21:35Z",
+  "updatedAt": "2026-12-16T14:14:27Z",
+  "generatedAt": "2026-12-16T14:14:27Z",
   "policyVersion": "2026.10.3",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9338,6 +9338,52 @@
           ],
           "fs": {},
           "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "local.html-studio",
+      "name": "PI HTML Studio",
+      "description": "Browse 81 HTML design templates across 13 categories. Choose a style, then use your current PI conversation to create, preview and refine slides, posters, social cards and more.",
+      "author": "hewinloose",
+      "i18n": {
+        "zh-CN": {
+          "name": "PI HTML 设计工作室",
+          "description": "从 13 类、81 套 HTML 设计模板中选一种风格，把笔记、文案或数据做成演示文稿、海报、小红书卡片或网页。在当前 PI 对话中就能预览和改稿。"
+        }
+      },
+      "categories": [
+        "media-creative"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "homepage": "https://github.com/hewinloose/pi-html-studio",
+      "readmeMarkdown": "## 用模板把想法做成 HTML\r\n\r\n在 PI-Desktop 的本地智能体会话中，点击输入框左侧的叠层图标「设计模板」，即可浏览 13 个分类、81 套模板。支持按名称、用途和风格搜索。\r\n\r\n### 试做一张读书卡\r\n\r\n1. 搜索「羊皮纸」，打开 Kami 模板预览。\r\n2. 点击「使用模板」，把下面的要求和你的笔记加到输入框里。\r\n3. 确认后发送。预览生成的 HTML，再在同一对话中提出修改要求。\r\n\r\n\u003e 把这段笔记排成一张 3∶4 的小红书读书卡，保留一句原文和我的三条感想。\r\n\r\n### 还能做什么\r\n\r\n- 搜索「瑞士」，把季度总结做成 HTML 演示文稿。\r\n- 搜索「财报」，把业务数据整理成可浏览的报告。\r\n- 搜索「海报」或「简历」，选择版式并替换成自己的内容。\r\n\r\n### 使用条件\r\n\r\n需要 PI-Desktop 0.24.0 或更高版本。模板库可离线浏览，生成内容使用当前会话的模型和工具，无需为插件单独配置 API Key。输出为 HTML 文件，插件不直接导出 PPTX 或发布到社交平台。\r\n\r\n模板来源为 OpenMotion 的 HTML Anything（legacy）。[查看源码和使用说明](https://github.com/hewinloose/pi-html-studio)",
+      "safetyNotes": "renderer.extension 用于在输入框工具栏显示模板库。点击「使用模板」后，插件通过 composer.insertText 在光标处插入指令，若已选中文字则替换选区，由你确认后发送。agent.tool.register 用于注册只读模板查询工具。插件本身不读取对话或草稿，不扫描项目文件，不联网。内容生成、保存和预览由当前 PI 智能体按会话权限执行。",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishedAt": "2026-12-16T14:14:27Z",
+          "changelog": "首次在插件市场发布 PI HTML Studio。\n\n- 提供 13 个分类、81 套 HTML 设计模板，支持搜索、预览和插入可编辑指令。\n- 支持在当前对话中查询模板、生成 HTML 并继续改稿。\n- 补齐客户端兼容版本声明，支持 PI-Desktop 0.24.0 及以上版本。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "097b1358d1b059a2ab062e1bfd88eb9eff26cfd3cf16de76cb4fcce3be3b5fd6",
+          "url": "packages/local.html-studio-0.1.1.piplug",
+          "sizeBytes": 4189543,
+          "permissions": [
+            "agent.tool.register",
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/hewinloose/pi-html-studio",
+            "sourceRef": "v0.1.1",
+            "sourceCommit": "3231c148905b75aaa1b6cd9c64c9404e31030911",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-16T14:14:27Z"
+          }
         }
       ]
     },
