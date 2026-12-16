@@ -6132,6 +6132,37 @@
       "homepage": "https://github.com/hawchou1995/pi-pets",
       "versions": [
         {
+          "version": "0.3.15",
+          "publishedAt": "2026-12-14T02:26:05Z",
+          "changelog": "v0.3.15 更新说明\n- 宠物设置新增本地库与社区浏览，支持搜索和排序。\n- Codex Pets 数据源改用 codex-pets.net，已导入的旧宠物继续保留可用。\n- 修复头像被遮挡，简介改为两行显示。\n- 下载、点赞、浏览数按实际数据展示；未提供或整页全零的指标自动隐藏。\n- Petdex 卡片优先加载小图预览。\n- 社区快捷加入只收藏，不切换当前桌宠；删除本地宠物前需确认。",
+          "minPiDesktop": "\u003e=0.25.0-beta.1",
+          "shasum": "93a9e442601085715a304f74feda97492cba877a15c838eab846697262beb944",
+          "url": "packages/io.github.hawchou1995.pi-pets-0.3.15.piplug",
+          "sizeBytes": 301575,
+          "permissions": [
+            "net.fetch",
+            "session.observe",
+            "session.read.all",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/hawchou1995/pi-pets",
+            "sourceRef": "v0.3.15",
+            "sourceCommit": "cd8e8e0fddb0fca8c49951b3bcff4082c4455754",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-14T02:26:05Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.10.3",
+            "reviewedAt": "2026-12-16T03:26:34Z"
+          }
+        },
+        {
           "version": "0.3.5",
           "publishedAt": "2026-12-09T04:26:25Z",
           "changelog": "## Pi Pets 0.3.5\n\n**Dragging moves the window instead of resizing it.**\nPulling the pet now repositions the window itself, so the pet and its controls stay exactly the same size from the first drag to the hundredth. Under fractional display scaling (125%, 150%) the window used to creep a little larger on every drag; the size baseline is now read from the real window bounds, so twenty consecutive drags land within 2 DIP of where they started.\n\n**Animations stop the moment you stop.**\nReleasing the drag cuts the walk cycle immediately instead of letting the last loop play out. Moving the cursor off the pet cuts the jump on the same frame. Stopping mid-move no longer leaves a tail frame hanging.\n\n**Dragging no longer counts as hovering.**\nHolding the pet still used to start the hover animation underneath your cursor. Dragging and hovering are now separate: drag wins while the button is down, and the hover jump fires the instant you let go.\n\n**Bounds.**\nThe pet can be pulled to the left, right and top edges of the workspace and stops there — it cannot be dragged past them. The bottom edge stops above the taskbar. Nothing snaps; the edge is simply a wall.\n\n**Compatibility.**\nRequires PI-Desktop 0.25.0-beta.1 or newer. Existing pets, imported atlases and settings are untouched by this update.",
