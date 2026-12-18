@@ -4,9 +4,9 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-16T14:14:27Z",
-  "generatedAt": "2026-12-16T14:14:27Z",
-  "policyVersion": "2026.10.3",
+  "updatedAt": "2026-12-16T14:15:58Z",
+  "generatedAt": "2026-12-16T14:15:58Z",
+  "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
     "agents-workflow": {
@@ -9365,7 +9365,7 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishedAt": "2026-12-16T14:14:27Z",
+          "publishedAt": "2026-12-16T14:15:58Z",
           "changelog": "首次在插件市场发布 PI HTML Studio。\n\n- 提供 13 个分类、81 套 HTML 设计模板，支持搜索、预览和插入可编辑指令。\n- 支持在当前对话中查询模板、生成 HTML 并继续改稿。\n- 补齐客户端兼容版本声明，支持 PI-Desktop 0.24.0 及以上版本。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "097b1358d1b059a2ab062e1bfd88eb9eff26cfd3cf16de76cb4fcce3be3b5fd6",
@@ -11720,14 +11720,8 @@
     {
       "id": "local.ui-annotator",
       "name": "UI-annotator",
-      "description": "",
+      "description": "UI标注插件，可以在单独的画布中添加你想要的组件，然后发送给AI。AI会根据画布组件的位置开始创建组件",
       "author": "",
-      "i18n": {
-        "zh-CN": {
-          "name": "UI-标注",
-          "description": "点击UI标注可以打开一个画布，在画布中放置UI组件，最后创建并发送到用户当前点击的会话"
-        }
-      },
       "categories": [],
       "verified": false,
       "trust": "community",
