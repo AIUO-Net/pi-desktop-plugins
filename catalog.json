@@ -7403,6 +7403,37 @@
       "safetyNotes": "Sends the text of an expanded reasoning row to the channel you choose: Google translate (free), a model already configured in this app, or your own OpenAI-compatible endpoint. The custom API key is stored as plain text in the plugin settings file on this machine. No session record, model context or reasoning parameter is changed.",
       "versions": [
         {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-22T04:08:23Z",
+          "changelog": "Fixes the settings panel so it can configure the model.\n\n- Load the settings panel config from the plugin's own channel: the model list now arrives as { models }, so the dropdown lists the models added in the app.\n- Save from the panel goes through the plugin's own settings channel.\n- Guard an empty model list at panel start, so the panel no longer stops before loading.\n- Empty numeric fields no longer save as 0.\n- Bump the version to 1.0.3.",
+          "minPiDesktop": "\u003e=0.20.1",
+          "shasum": "a1ccda38b576fed869a5ed2f06420d3f7a41481dfe387563312cd55b4d42d711",
+          "url": "packages/io.github.qljiange.cot-translation-1.0.3.piplug",
+          "sizeBytes": 65060,
+          "permissions": [
+            "agent.complete",
+            "models.list",
+            "net.fetch",
+            "renderer.extension",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/qljiange/pi-cot-translation",
+            "sourceRef": "v1.0.3",
+            "sourceCommit": "35abbadb81602a3aad4bf6816a8b1cd7de7887cd",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-22T04:08:23Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-23T06:05:21Z"
+          }
+        },
+        {
           "version": "1.0.0",
           "publishedAt": "2026-12-03T03:28:57Z",
           "changelog": "First public release.\n\n- Translate an expanded reasoning row automatically, no click.\n- Three channels: free Google translate, a model already added in this app, or your own OpenAI-compatible endpoint with your key.\n- Original/translation toggle on every row, translation cache, growth-based retranslation guard.\n- Bilingual settings panel with a connection test for the custom endpoint.",
