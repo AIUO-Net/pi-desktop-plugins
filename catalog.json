@@ -10998,6 +10998,26 @@
       "downloads": 0,
       "versions": [
         {
+          "version": "0.1.7",
+          "publishedAt": "2026-12-16T23:35:07Z",
+          "changelog": "-暂停隐藏会话中已知循环装饰动画，保持可见动效。\n -复用 PI 已知的两种消息时间戳格式，关闭选项或插件可恢复原有 Date 方法。\n -新增默认开启的消息行查询缓存：只针对 .thread-content 容器和精确行选择器启用。\n -消息行增删或标记属性变化会使缓存失效；流式文字更新复用已有行列表。\n -消息容器或祖先移出文档后，释放行缓存根、旧 NodeList 和对应观察器；最后一个根释放后也断开共享移除观察器。\n -成员变化后立即丢弃旧 NodeList；仍挂载的隐藏会话、同轮重新挂载保持缓存，离线、跨文档或 Shadow DOM 查询使用原方法。无轮询或新增布局读取。\n -卸载后的时间戳包装器即使被后装代码持有，也仅透传原方法，不再重建格式器缓存，且不会覆盖后装方法。\n提供按需、有限的本地性能采样，不读取消息或输入内容、不联网、不上传遥测。",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "c03259a3665230bf63096a15403061f1366ae130efe6477fb8fc21bdfc660d68",
+          "url": "packages/local.pi-sodium-engine-0.1.7.piplug",
+          "sizeBytes": 47611,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-23T06:05:55Z"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishedAt": "2026-12-16T06:21:35Z",
           "changelog": "添加了隐藏会话的无效显示工作\n\n流式事件批次、稳定历史复用",
