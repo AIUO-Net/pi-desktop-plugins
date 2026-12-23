@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-18T04:46:00Z",
-  "generatedAt": "2026-12-18T04:46:00Z",
+  "updatedAt": "2026-12-21T15:59:51Z",
+  "generatedAt": "2026-12-21T15:59:51Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11333,7 +11333,7 @@
       "versions": [
         {
           "version": "0.1.1",
-          "publishedAt": "2026-12-18T04:46:00Z",
+          "publishedAt": "2026-12-21T15:59:51Z",
           "changelog": ".code-block：深色代码面板、金色木质边框、阴影。\n.code-block-head：木质渐变标题栏。\n.code-block-lang：text 标签改为浅金色像素风。\n.code-copy-btn：木质按钮、悬停和复制完成状态。\n保留原生代码选择、复制、语法高亮和横向滚动。\n新增新版 .dock / .dock-header-symbol 选择器，清单收起/展开分别使用闭合/打开宝箱。\n重新裁切 Chest.png 的两个完整帧。\n提高 Hat Mouse 选择器优先级。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "7b5de6a1baddfecf2606189d73056fb590e071f5f95d86ef4b435ae441ac0d35",
