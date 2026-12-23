@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-23T08:08:56Z",
-  "generatedAt": "2026-12-23T08:08:56Z",
+  "updatedAt": "2026-12-23T09:24:20Z",
+  "generatedAt": "2026-12-23T09:24:20Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -8638,7 +8638,7 @@
       "versions": [
         {
           "version": "0.2.0",
-          "publishedAt": "2026-12-23T08:08:56Z",
+          "publishedAt": "2026-12-23T09:24:20Z",
           "changelog": "- 适配 PI-Desktop 0.25.0 起的上下文策略接口，旧版 0.1.x 在这些版本上无法使用。\n- 新增自动提醒：上下文快满且有足够内容可折叠时，每轮提醒模型一次，提醒不写入会话记录。\n- 安装后请到“设置 → 对话 → 上下文管理”选择 Billion Context，对所有会话生效。\n- 停用或卸载前请先切换到其他策略，否则消息会发送失败。\n- 限制：正在进行的这一轮不能折叠；短会话可能更费 token。",
           "minPiDesktop": "\u003e=0.25.0",
           "shasum": "4cb3e0c77d85395c1e58a2951790a2c04d501f453f610c29f562a5f1044d27a0",
@@ -14439,6 +14439,41 @@
           ],
           "fs": {},
           "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "trellis.project-loader",
+      "name": "trellis.project-loader",
+      "description": "trellis.project-loader,自用trellis插件",
+      "author": "",
+      "categories": [
+        "agents-workflow"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "trellis",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.1.4",
+          "publishedAt": "2026-12-23T06:44:44Z",
+          "changelog": "trellis.project-loader,自用trellis插件",
+          "minPiDesktop": "\u003e=0.25.1",
+          "shasum": "a637aaffd962b9a85bd85f9a7aee454dba1ffbb1899a92edc1967e5af6618afb",
+          "url": "packages/trellis.project-loader-0.1.4.piplug",
+          "sizeBytes": 14253,
+          "permissions": [
+            "agent.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-23T09:24:34Z"
+          }
         }
       ]
     }
