@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-24T15:39:32Z",
-  "generatedAt": "2026-12-24T15:39:32Z",
+  "updatedAt": "2026-12-24T15:56:29Z",
+  "generatedAt": "2026-12-24T15:56:29Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4461,7 +4461,7 @@
       "versions": [
         {
           "version": "0.3.0",
-          "publishedAt": "2026-12-24T02:34:52Z",
+          "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容",
           "minPiDesktop": "\u003e=0.25.1",
           "shasum": "4131c48fb9f430422cc59ed8cfe1234521a94a8e255281a9f889a0d318f7cadc",
@@ -9527,7 +9527,7 @@
       "versions": [
         {
           "version": "0.7.0",
-          "publishedAt": "2026-12-20T12:59:18Z",
+          "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "## PI HTML Studio v0.7.0\n\n本次更新全面升级模板图库与预览体验，新增 CLI 支持及交互式工程图模板。\n\n### 新增功能\n- 支持 PI Desktop 和 Pi CLI 双端使用，CLI 输入 /html 即可打开模板图库。\n- 新增系统架构图、时序图、审批流程图、状态生命周期图、工程时间线。\n- 新增代码状态机、代码时序图、代码流程图，支持源码与图形双向定位、执行路径追踪及分支切换。\n\n### 体验优化\n- 全新本地浏览器图库，使用真实 HTML 预览替代静态截图。\n- 支持自由缩放、原始尺寸、适应窗口、全屏预览及幻灯片翻页。\n- 优化分类筛选和中英文关键词搜索。\n- 合并重复度较高的模板卡片，支持在详情页切换不同示例场景，保留全部原始模板 ID 和生成规则。\n\n### 模板库\n- 14 个分类、83 张展示卡片、89 套独立生成规则。\n- 图库及示例支持本地离线预览，无需额外安装依赖。\n- 选择模板后自动回填当前会话草稿，不自动发送。\n\n### 项目致谢\n模板库基于 HTML Anything（OpenMotion）适配，工程图交互设计参考 Archify，感谢相关开源项目及其贡献者。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "502b305b25a963785ffc24bc9c6d4aaa6901c8ac13d2bf77c37a8b9148fc4243",
@@ -11094,7 +11094,7 @@
       "versions": [
         {
           "version": "0.1.8",
-          "publishedAt": "2026-12-24T03:13:57Z",
+          "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "新增-叶节点变更不再查询后代行标记，直接遍历变更节点列表；保留行成员变化失效、缓存命中和脱离文档后的清理行为。\n修复-dock 入口初始定位时即脱离行内布局，减少一次多余挂载尺寸反馈；非 dock 宿主保留 inline 回退。\n增加-行内叶节点替换、嵌套行变更及入口回退回归覆盖。不包含宿主补丁、依赖或本机配置。",
           "minPiDesktop": "0.25.0-beta.2",
           "shasum": "7337bdfa1153dc1230d62abae40566cbb75cea5d935a689a4b9a4acc030ffcb6",
@@ -14450,7 +14450,7 @@
       "versions": [
         {
           "version": "0.4.0",
-          "publishedAt": "2026-12-17T11:57:06Z",
+          "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "## 联网访问 0.4.0\n\n同步上游 `nicobailon/pi-web-access` 到 v0.49.0（commit `33ee356`）。\n\n### 新增\n\n- 自定义供应商：`customSearchProviders`（搜索 API）与 `customFetchProviders`（页面读取 API）写进配置后可按名字像内置供应商一样使用，配方见上游 `docs/custom-providers.md`\n- `fetch_content` 支持本机 PDF 文件\n- `web_search` 新增 `objective` 参数；Exa 新增 `exaSearchType`\n- retrieval-only 模式：`PI_WEB_ACCESS_RETRIEVAL_ONLY=1` 或 `retrievalOnly: true` 时插件不主动调用模型\n\n### 变更\n\n- 上游移除 14 个内置搜索供应商：`serper`、`serpapi`、`serply`、`searchapi`、`serpbase`、`autom`、`cloro`、`xcrawl`、`serpdive`、`search1api`、`outcrawl`、`sofya`、`specstream`、`brightdata` SERP\n- 内置供应商 48 → 34（本构建可用 32）；`brightdata` Web Unlocker 页面抓取保留\n- 四个工具与面板行为不变\n\n### English\n\nUpstream synced to `nicobailon/pi-web-access` v0.49.0 (commit `33ee356`).\n\nAdded: custom search and fetch providers via `customSearchProviders` / `customFetchProviders`, local PDF fetching, `objective` on `web_search`, `exaSearchType`, and retrieval-only mode.\n\nRemoved fourteen built-in search providers (serper, serpapi, serply, searchapi, serpbase, autom, cloro, xcrawl, serpdive, search1api, outcrawl, sofya, specstream, brightdata SERP). Builtin providers: 48 to 34 (32 usable in this build); the brightdata Web Unlocker page fetch remains. The four tools and the panel behave as before.",
           "minPiDesktop": "\u003e=0.20.1",
           "shasum": "bc8fae1c7d75b4d6ded3a43aedc56c5e6534c866c42c76ef65465e7c31480b63",
@@ -14591,7 +14591,7 @@
       "versions": [
         {
           "version": "0.1.9",
-          "publishedAt": "2026-12-24T02:32:51Z",
+          "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "切合trellis-wiki的记忆机制",
           "minPiDesktop": "\u003e=0.25.1",
           "shasum": "01dc32eed834c78d37e840c5b512b990efbdeb16f40349ce562084b72a31e1ae",
