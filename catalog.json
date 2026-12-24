@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-24T03:15:31Z",
-  "generatedAt": "2026-12-24T03:15:31Z",
+  "updatedAt": "2026-12-24T15:39:32Z",
+  "generatedAt": "2026-12-24T15:39:32Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4438,6 +4438,52 @@
             "sourceCommit": "0ff92b753acd0d19f3415c1d6a0afa5ca22b9cb1",
             "builder": "console-upload@1.0.0",
             "builtAt": "2026-11-05T11:19:10Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "hans.prompt-policy",
+      "name": "hans.prompt-policy",
+      "description": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容",
+      "author": "",
+      "i18n": {
+        "zh-CN": {
+          "name": "hans.prompt-policy",
+          "description": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "hans",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.3.0",
+          "publishedAt": "2026-12-24T02:34:52Z",
+          "changelog": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容",
+          "minPiDesktop": "\u003e=0.25.1",
+          "shasum": "4131c48fb9f430422cc59ed8cfe1234521a94a8e255281a9f889a0d318f7cadc",
+          "url": "packages/hans.prompt-policy-0.3.0.piplug",
+          "sizeBytes": 16015,
+          "permissions": [
+            "agent.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/xhl592576605/pi-prompt-policy",
+            "sourceRef": "v0.3.0",
+            "sourceCommit": "ae46ae35b46513b2ecdc5e6f78a1e6ad4449afd7",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-24T02:34:52Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-24T15:56:00Z"
           }
         }
       ]
@@ -9480,6 +9526,28 @@
       "safetyNotes": "renderer.extension 用于在输入框工具栏显示模板库。点击「使用模板」后，插件通过 composer.insertText 在光标处插入指令，若已选中文字则替换选区，由你确认后发送。agent.tool.register 用于注册只读模板查询工具。插件本身不读取对话或草稿，不扫描项目文件，不联网。内容生成、保存和预览由当前 PI 智能体按会话权限执行。",
       "versions": [
         {
+          "version": "0.7.0",
+          "publishedAt": "2026-12-20T12:59:18Z",
+          "changelog": "## PI HTML Studio v0.7.0\n\n本次更新全面升级模板图库与预览体验，新增 CLI 支持及交互式工程图模板。\n\n### 新增功能\n- 支持 PI Desktop 和 Pi CLI 双端使用，CLI 输入 /html 即可打开模板图库。\n- 新增系统架构图、时序图、审批流程图、状态生命周期图、工程时间线。\n- 新增代码状态机、代码时序图、代码流程图，支持源码与图形双向定位、执行路径追踪及分支切换。\n\n### 体验优化\n- 全新本地浏览器图库，使用真实 HTML 预览替代静态截图。\n- 支持自由缩放、原始尺寸、适应窗口、全屏预览及幻灯片翻页。\n- 优化分类筛选和中英文关键词搜索。\n- 合并重复度较高的模板卡片，支持在详情页切换不同示例场景，保留全部原始模板 ID 和生成规则。\n\n### 模板库\n- 14 个分类、83 张展示卡片、89 套独立生成规则。\n- 图库及示例支持本地离线预览，无需额外安装依赖。\n- 选择模板后自动回填当前会话草稿，不自动发送。\n\n### 项目致谢\n模板库基于 HTML Anything（OpenMotion）适配，工程图交互设计参考 Archify，感谢相关开源项目及其贡献者。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "502b305b25a963785ffc24bc9c6d4aaa6901c8ac13d2bf77c37a8b9148fc4243",
+          "url": "packages/local.html-studio-0.7.0.piplug",
+          "sizeBytes": 11149366,
+          "permissions": [
+            "agent.tool.register",
+            "renderer.extension",
+            "shell.openExternal"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "low",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-24T15:56:03Z"
+          }
+        },
+        {
           "version": "0.1.1",
           "publishedAt": "2026-12-16T14:15:58Z",
           "changelog": "首次在插件市场发布 PI HTML Studio。\n\n- 提供 13 个分类、81 套 HTML 设计模板，支持搜索、预览和插入可编辑指令。\n- 支持在当前对话中查询模板、生成 HTML 并继续改稿。\n- 补齐客户端兼容版本声明，支持 PI-Desktop 0.24.0 及以上版本。",
@@ -11025,6 +11093,26 @@
       "downloads": 0,
       "versions": [
         {
+          "version": "0.1.8",
+          "publishedAt": "2026-12-24T03:13:57Z",
+          "changelog": "新增-叶节点变更不再查询后代行标记，直接遍历变更节点列表；保留行成员变化失效、缓存命中和脱离文档后的清理行为。\n修复-dock 入口初始定位时即脱离行内布局，减少一次多余挂载尺寸反馈；非 dock 宿主保留 inline 回退。\n增加-行内叶节点替换、嵌套行变更及入口回退回归覆盖。不包含宿主补丁、依赖或本机配置。",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "7337bdfa1153dc1230d62abae40566cbb75cea5d935a689a4b9a4acc030ffcb6",
+          "url": "packages/local.pi-sodium-engine-0.1.8.piplug",
+          "sizeBytes": 51463,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-24T15:56:02Z"
+          }
+        },
+        {
           "version": "0.1.7",
           "publishedAt": "2026-12-23T06:45:15Z",
           "changelog": "-暂停隐藏会话中已知循环装饰动画，保持可见动效。\n -复用 PI 已知的两种消息时间戳格式，关闭选项或插件可恢复原有 Date 方法。\n -新增默认开启的消息行查询缓存：只针对 .thread-content 容器和精确行选择器启用。\n -消息行增删或标记属性变化会使缓存失效；流式文字更新复用已有行列表。\n -消息容器或祖先移出文档后，释放行缓存根、旧 NodeList 和对应观察器；最后一个根释放后也断开共享移除观察器。\n -成员变化后立即丢弃旧 NodeList；仍挂载的隐藏会话、同轮重新挂载保持缓存，离线、跨文档或 Shadow DOM 查询使用原方法。无轮询或新增布局读取。\n -卸载后的时间戳包装器即使被后装代码持有，也仅透传原方法，不再重建格式器缓存，且不会覆盖后装方法。\n提供按需、有限的本地性能采样，不读取消息或输入内容、不联网、不上传遥测。",
@@ -11469,7 +11557,7 @@
       "versions": [
         {
           "version": "0.1.3",
-          "publishedAt": "2026-12-24T03:15:31Z",
+          "publishedAt": "2026-12-24T15:39:32Z",
           "changelog": "将边框和焦点样式设置为 PI-Desktop 原生的暗色主题。这样可以防止用户的暗色主题重置清除画面边框，并保留聚焦的阴影。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "90063b63f91fc3cc4586c13e812914f410c3b29bce32e2bd10c2407286497915",
@@ -14361,6 +14449,32 @@
       "safetyNotes": "Runs the upstream pi-web-access modules unchanged and calls the open web on the agent's behalf. net.anyHost is required because provider endpoints and user-supplied URLs are open-world. agent.prompt.inject contributes one instruction skill, agent.complete backs fetch_content mode answer, keyboard.globalShortcut binds one panel command, and shell.openExternal opens a result link the user clicks. Credentials stay in the plugin data directory and are never logged.",
       "versions": [
         {
+          "version": "0.4.0",
+          "publishedAt": "2026-12-17T11:57:06Z",
+          "changelog": "## 联网访问 0.4.0\n\n同步上游 `nicobailon/pi-web-access` 到 v0.49.0（commit `33ee356`）。\n\n### 新增\n\n- 自定义供应商：`customSearchProviders`（搜索 API）与 `customFetchProviders`（页面读取 API）写进配置后可按名字像内置供应商一样使用，配方见上游 `docs/custom-providers.md`\n- `fetch_content` 支持本机 PDF 文件\n- `web_search` 新增 `objective` 参数；Exa 新增 `exaSearchType`\n- retrieval-only 模式：`PI_WEB_ACCESS_RETRIEVAL_ONLY=1` 或 `retrievalOnly: true` 时插件不主动调用模型\n\n### 变更\n\n- 上游移除 14 个内置搜索供应商：`serper`、`serpapi`、`serply`、`searchapi`、`serpbase`、`autom`、`cloro`、`xcrawl`、`serpdive`、`search1api`、`outcrawl`、`sofya`、`specstream`、`brightdata` SERP\n- 内置供应商 48 → 34（本构建可用 32）；`brightdata` Web Unlocker 页面抓取保留\n- 四个工具与面板行为不变\n\n### English\n\nUpstream synced to `nicobailon/pi-web-access` v0.49.0 (commit `33ee356`).\n\nAdded: custom search and fetch providers via `customSearchProviders` / `customFetchProviders`, local PDF fetching, `objective` on `web_search`, `exaSearchType`, and retrieval-only mode.\n\nRemoved fourteen built-in search providers (serper, serpapi, serply, searchapi, serpbase, autom, cloro, xcrawl, serpdive, search1api, outcrawl, sofya, specstream, brightdata SERP). Builtin providers: 48 to 34 (32 usable in this build); the brightdata Web Unlocker page fetch remains. The four tools and the panel behave as before.",
+          "minPiDesktop": "\u003e=0.20.1",
+          "shasum": "bc8fae1c7d75b4d6ded3a43aedc56c5e6534c866c42c76ef65465e7c31480b63",
+          "url": "packages/pi.web-access-0.4.0.piplug",
+          "sizeBytes": 8849063,
+          "permissions": [
+            "agent.complete",
+            "agent.prompt.inject",
+            "agent.tool.register",
+            "keyboard.globalShortcut",
+            "net.anyHost",
+            "shell.openExternal",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "low",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-24T15:56:03Z"
+          }
+        },
+        {
           "version": "0.3.0",
           "publishedAt": "2026-12-05T15:41:38Z",
           "changelog": "## 联网访问 0.3.0\n\n同步上游 `nicobailon/pi-web-access` 到 v0.48.0（commit `896d75b`）。\n\n### 新增供应商\n\n- `autom`：Autom Google SERP 搜索\n- `specstream`：SpecStream Search API\n\n两者都需要 API key，且只在显式指定 `provider` 时生效，不参与 `all` 聚合搜索。\n\n### 其余\n\n四个工具、面板与配置项与 0.2.1 一致。上游源码 16 个文件更新、4 个新增，共 263 个文件；改动白名单仍为空，`verify:upstream` 报告 0 差异。可用供应商从 44 个增加到 46 个。\n\n### English\n\nUpstream synced to `nicobailon/pi-web-access` v0.48.0 (commit `896d75b`).\n\nTwo new search providers: `autom` and `specstream`. Both need an API key and only run when selected explicitly; neither joins the `all` aggregate.\n\nThe four tools, the panel and the settings are unchanged from 0.2.1. Sixteen upstream files were updated and four added (263 vendored, 0 patches); `verify:upstream` reports 0 differences. The usable provider count moves from 44 to 46.",
@@ -14459,6 +14573,44 @@
           ],
           "fs": {},
           "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "trellis.project-loader",
+      "name": "trellis.project-loader",
+      "description": "trellis.project-loader,自用trellis插件",
+      "author": "",
+      "categories": [
+        "agents-workflow"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "trellis",
+      "downloads": 0,
+      "versions": [
+        {
+          "version": "0.1.9",
+          "publishedAt": "2026-12-24T02:32:51Z",
+          "changelog": "切合trellis-wiki的记忆机制",
+          "minPiDesktop": "\u003e=0.25.1",
+          "shasum": "01dc32eed834c78d37e840c5b512b990efbdeb16f40349ce562084b72a31e1ae",
+          "url": "packages/trellis.project-loader-0.1.9.piplug",
+          "sizeBytes": 30968,
+          "permissions": [
+            "agent.complete",
+            "agent.extension",
+            "models.list",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-24T15:56:01Z"
+          }
         }
       ]
     }
