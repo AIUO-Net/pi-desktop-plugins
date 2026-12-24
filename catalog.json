@@ -14441,41 +14441,6 @@
           "yanked": false
         }
       ]
-    },
-    {
-      "id": "trellis.project-loader",
-      "name": "trellis.project-loader",
-      "description": "trellis.project-loader,自用trellis插件",
-      "author": "",
-      "categories": [
-        "agents-workflow"
-      ],
-      "verified": false,
-      "trust": "community",
-      "publisherId": "trellis",
-      "downloads": 0,
-      "versions": [
-        {
-          "version": "0.1.4",
-          "publishedAt": "2026-12-23T06:44:44Z",
-          "changelog": "trellis.project-loader,自用trellis插件",
-          "minPiDesktop": "\u003e=0.25.1",
-          "shasum": "a637aaffd962b9a85bd85f9a7aee454dba1ffbb1899a92edc1967e5af6618afb",
-          "url": "packages/trellis.project-loader-0.1.4.piplug",
-          "sizeBytes": 14253,
-          "permissions": [
-            "agent.extension"
-          ],
-          "fs": {},
-          "yanked": false,
-          "review": {
-            "decision": "approved",
-            "risk": "medium",
-            "policyVersion": "2026.12.1",
-            "reviewedAt": "2026-12-23T09:24:34Z"
-          }
-        }
-      ]
     }
   ]
 }
