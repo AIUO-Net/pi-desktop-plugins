@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-24T18:48:23Z",
-  "generatedAt": "2026-12-24T18:48:23Z",
+  "updatedAt": "2026-12-25T02:21:31Z",
+  "generatedAt": "2026-12-25T02:21:31Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11556,8 +11556,28 @@
       "homepage": "https://github.com/moke1999-not/pi-stardew-valley-theme",
       "versions": [
         {
+          "version": "0.1.5",
+          "publishedAt": "2026-12-25T02:21:31Z",
+          "changelog": "与 Composer 布局的兼容性：移至非交互式伪元素。外壳保留零宽的原生边框，并保留相同的视觉内嵌并加内边距，保留其原始定位锚点，用于放置在壳体外的控件。帧不会拦截指针输入。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "6d1562dc3c0a6f2de9c3dac2d1e127b27f51c08f7fc02c57442dee45624a271d",
+          "url": "packages/local.stardew-pi-theme-0.1.5.piplug",
+          "sizeBytes": 2627047,
+          "permissions": [
+            "ui.theme"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-25T02:21:39Z"
+          }
+        },
+        {
           "version": "0.1.4",
-          "publishedAt": "2026-12-24T18:48:23Z",
+          "publishedAt": "2026-12-24T18:48:43Z",
           "changelog": "In PI-Desktop, open Plugins → More → Install plugin package.\nSelect the downloaded .piplug file and review the ui.theme permission.\nOpen Settings → Appearance and select the Stardew theme.",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "bb0f7b85d5a2ec230631e577e5c004481433eb3fc6b0dc73f5ee29992e450145",
