@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-25T02:21:31Z",
-  "generatedAt": "2026-12-25T02:21:31Z",
+  "updatedAt": "2026-12-25T03:37:47Z",
+  "generatedAt": "2026-12-25T03:37:47Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11092,6 +11092,26 @@
       "publisherId": "local",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.1.14",
+          "publishedAt": "2026-12-25T03:37:47Z",
+          "changelog": "窄窗使用稳定的宽度把手观察盒与 dock 裁切，减少高度反馈循环；保留可见把手命中和 dock 区域交互。历史 Electron A/B 在 650 px 下为基线 3/3 出现警告、候选 0/3；本次未重跑此宿主实验。\n时间戳缓存支持省略 locale 的复用，并按每次调用的当前本地时区偏移格式化；日期保留原生路径。\n修正采样完成标签：按优化总开关显示，不再因只关闭隐藏动效而显示为关闭。",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "d09cd7b09fc2c8e883927046cc6e26cbda3ae0bb38ec7c5d998902f76ab77048",
+          "url": "packages/local.pi-sodium-engine-0.1.14.piplug",
+          "sizeBytes": 59927,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-25T03:38:08Z"
+          }
+        },
         {
           "version": "0.1.8",
           "publishedAt": "2026-12-24T15:56:29Z",
