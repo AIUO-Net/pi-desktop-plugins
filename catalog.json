@@ -2349,6 +2349,41 @@
       "safetyNotes": "Uses your already signed-in models through the host (agent.complete); the plugin never sees API keys. desktop.control lets it list sessions, read a transcript, and send a prompt into a session. Conversations are stored only in this plugin's local data directory. No network of its own.",
       "versions": [
         {
+          "version": "0.1.16",
+          "publishedAt": "2026-12-26T18:40:48Z",
+          "changelog": "## 0.1.16\n\n切换会话时，迟到的回复不再打断当前对话或清空新草稿。修复中文输入法选词时误发送的问题，改善附件并发上传和历史保存，长对话滚动更流畅。\n\nLate replies no longer interrupt another chat or clear a newer draft. Selecting text with an input method no longer sends it by mistake. Attachment uploads and history saves are more reliable, and long chats feel smoother.",
+          "minPiDesktop": "\u003e=0.21.1-0",
+          "shasum": "c9331c1aa8176346ac835d5b69b5e7a120898d9d06ac0811ebb961debc503323",
+          "url": "packages/com.vastsa.side-chat-0.1.16.piplug",
+          "sizeBytes": 1021370,
+          "permissions": [
+            "agent.complete",
+            "agent.extension",
+            "clipboard.write",
+            "desktop.control",
+            "models.list",
+            "renderer.extension",
+            "shell.openExternal",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/vastsa/pi-desktop-side-chat",
+            "sourceRef": "v0.1.16",
+            "sourceCommit": "8cb07ef698d3416621c58747fc2cc28768984c88",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-26T18:40:48Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-26T18:41:18Z"
+          }
+        },
+        {
           "version": "0.1.15",
           "publishedAt": "2026-11-09T10:39:18Z",
           "changelog": "Release 0.1.15: hide inactive automatically empty history buckets and distinguish same-name nonempty project histories without merging, deleting or changing their keys. Preserve attachments, permissions and main/side isolation.",
