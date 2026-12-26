@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-26T18:41:15Z",
-  "generatedAt": "2026-12-26T18:41:15Z",
+  "updatedAt": "2026-12-26T23:02:16Z",
+  "generatedAt": "2026-12-26T23:02:16Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -11127,6 +11127,26 @@
       "publisherId": "local",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.1.16",
+          "publishedAt": "2026-12-26T23:02:16Z",
+          "changelog": "共享容器移除监听改为只观察缓存容器祖先路径的直接子节点变化，不再接收整片文档子树的内容变化；\n消息行成员追踪仍限定在对应 transcript 内。\n容器移动后重建监听路径；监听注册失败时清理部分注册，并让受影响容器回退到原生查询。\n覆盖并发移动、兄弟容器独立释放和无关内容更新隔离。\n时间戳缓存加固运行时区变化、DST、历史秒级偏移与 Date 实例方法覆盖的兼容性。\n10 秒本地采样增加慢帧脚本/调用来源和慢交互目标标签、类名的有限归因；支持时使用 LoAF，否则回退 longtask。\n不读取聊天或草稿文本、不上传采样数据。两种接口的指标口径不同，不能跨环境直接比较。",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "1fd47c564d52d3f993864ee8571ce57f2b5580572ee55325d97c03bdf71e13c8",
+          "url": "packages/local.pi-sodium-engine-0.1.16.piplug",
+          "sizeBytes": 65000,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-26T23:02:33Z"
+          }
+        },
         {
           "version": "0.1.14",
           "publishedAt": "2026-12-25T03:38:18Z",
