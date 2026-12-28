@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-27T09:20:47Z",
-  "generatedAt": "2026-12-27T09:20:47Z",
+  "updatedAt": "2026-12-27T09:42:45Z",
+  "generatedAt": "2026-12-27T09:42:45Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -12726,7 +12726,7 @@
       "versions": [
         {
           "version": "0.17.0",
-          "publishedAt": "2026-12-27T09:20:47Z",
+          "publishedAt": "2026-12-27T09:42:45Z",
           "changelog": "## 0.17.0 · 文件管理器 / File Manager\n\n- 优化重复文件名搜索和目录刷新，先显示文件，稍后补齐 Git 状态。索引仅在内存中保存文件名和路径等元数据，失效时重新扫描。\n- 支持嵌套筛选、行内新建和 F2 重命名、多选打开或复制路径。新增 Ctrl/Cmd+P 快速打开、文档前后导航、恢复关闭的文件、标签排序和可选预览模式。\n- 会话产物支持树形与列表布局，长列表按可视区域渲染。优化文件夹和工具栏状态过渡，支持减少动态效果。\n- 相比市场 0.9.1，包含 Git 工作台、Markdown 链接、历史提交卡片与会话产物。会话产物读取和预览包括当前会话保留的工作区外文件，需宿主授权；SSH 只读。\n\nFaster repeated filename search and directory refresh, deferred Git badges, inline edits, multi-selection, Quick Open, navigation history, optional preview tabs, and windowed session artifacts. Compared with marketplace 0.9.1, this includes Git operations, Markdown link opening, a commit history card and permission-gated session snapshots (including retained external files). SSH workspaces remain read-only.\n\n[Benchmarks and regression evidence](https://github.com/Tioit-Wang/pi-desktop-plugin-file-manager/blob/v0.17.0/docs/performance/workbench/README.md)",
           "minPiDesktop": "\u003e=0.9.0",
           "shasum": "1deed45a463b974235b7a70455bcd7f1a55659e8140b3f4d4210b98d50a5d886",
