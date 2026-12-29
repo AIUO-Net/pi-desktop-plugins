@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-29T07:40:32Z",
-  "generatedAt": "2026-12-29T07:40:32Z",
+  "updatedAt": "2026-12-29T07:41:10Z",
+  "generatedAt": "2026-12-29T07:41:10Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4496,7 +4496,7 @@
       "versions": [
         {
           "version": "0.3.1",
-          "publishedAt": "2026-12-29T07:40:32Z",
+          "publishedAt": "2026-12-29T07:40:54Z",
           "changelog": "优化了提示版本",
           "minPiDesktop": "\u003e=0.25.1",
           "shasum": "d3ba88b37728de0c32a9486237b31f3af6d0d9c7626b1005584de24eed0fb418",
@@ -14824,6 +14824,29 @@
       "publisherId": "trellis",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.1.15",
+          "publishedAt": "2026-12-29T07:41:10Z",
+          "changelog": "更新了提示词的注入等等内容",
+          "minPiDesktop": "\u003e=0.25.1",
+          "shasum": "4a88b06319ec8da73d5dcf95650b4cb6bc26f48c57d1e62098c4c56a7123a9a4",
+          "url": "packages/trellis.project-loader-0.1.15.piplug",
+          "sizeBytes": 49515,
+          "permissions": [
+            "agent.complete",
+            "agent.extension",
+            "models.list",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-29T07:41:27Z"
+          }
+        },
         {
           "version": "0.1.9",
           "publishedAt": "2026-12-24T15:56:29Z",
