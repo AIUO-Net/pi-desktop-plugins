@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-29T08:28:59Z",
-  "generatedAt": "2026-12-29T08:28:59Z",
+  "updatedAt": "2026-12-29T08:38:56Z",
+  "generatedAt": "2026-12-29T08:38:56Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -12718,6 +12718,74 @@
       ]
     },
     {
+      "id": "pi.design.studio",
+      "name": "设计工坊",
+      "description": "在无限画板并排编辑 HTML、设计组件与交互原型，并将选区引用到原生会话。",
+      "author": "PI-Desktop",
+      "i18n": {
+        "en": {
+          "name": "Design Studio",
+          "description": "Edit HTML artboards side by side, design components and interactive prototypes, and reference selections in chat. The editor and sample projects are in Chinese.",
+          "safetyNotes": "Projects use local plugin storage, the current workspace or folders you authorize in the native picker. The plugin uses Node file APIs for projects, versions and assets, checking access and links. It appends references to drafts without sending them. Tools access only objects authorized for this turn. Imported scripts are disabled in design mode."
+        },
+        "zh-CN": {
+          "name": "设计工坊",
+          "description": "在无限画板并排编辑 HTML、设计组件与交互原型，并将选区引用到原生会话。",
+          "safetyNotes": "工程使用插件本地数据目录、当前工作区或经原生选择器授权的文件夹。插件进程通过 Node 文件 API 读写专属工程、版本和素材，检查授权及链接。仅追加引用，不发送草稿；工具只访问用户本轮授权的对象。导入脚本在设计时禁用。"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "pi",
+      "downloads": 0,
+      "readmeMarkdown": "## 设计工坊 · Design Studio\n\n首次提交插件中心。内置企业落地页、手机软件、企业中台三个离线示例，支持多画板 HTML 编辑、组件实例、交互原型、独立演示与会话引用。修复原型连线误报、流程入口联动和浮层焦点，补齐中英文市场说明。编辑器和示例主要使用中文。需要支持设计工坊扩展 API 的 PI-Desktop；已内置同 ID 插件时请勿重复安装。\n\n在本地会话打开设计工坊，选择示例或新建工程。通过原型面板选择流程，在预览中试用。建议升级前备份工程。\n\n工程使用插件本地数据目录、当前工作区或经原生选择器授权的文件夹。插件进程通过 Node 文件 API 读写专属工程、版本和素材，检查授权及链接。仅追加引用，不发送草稿；工具只访问用户本轮授权的对象。导入脚本在设计时禁用。",
+      "safetyNotes": "工程使用插件本地数据目录、当前工作区或经原生选择器授权的文件夹。插件进程通过 Node 文件 API 读写专属工程、版本和素材，检查授权及链接。仅追加引用，不发送草稿；工具只访问用户本轮授权的对象。导入脚本在设计时禁用。",
+      "versions": [
+        {
+          "version": "0.2.4",
+          "publishedAt": "2026-12-29T08:38:56Z",
+          "changelog": "## 设计工坊 0.2.4\n\n**需要 PI-Desktop 0.26.0 或更高版本。** 编辑器与三个离线示例主要使用中文。\n\n- 在无限画板上并排编辑 HTML、设计组件和交互原型。可将选区引用到会话，或通过设计工坊专家协作修改。引用只加入草稿，不会自动发送。\n- 防止旧引用覆盖外部编辑器刚保存的修改。工程目录不可用时，未保存草稿留在当前工作台；关闭或重载前请在版本历史中另存本地副本。\n- 在版本历史中检查并确认从命名版本恢复单张缺页；恢复不会重写健康页面。\n- 独立画布副本保留内部动作。原型初始数据与编辑器资源分离，离线演示不再夹带未使用的组件库。支持移出为独立窗口并停靠回工作面板。\n\n## Design Studio 0.2.4\n\nRequires PI-Desktop 0.26.0 or later. Edit HTML artboards and interactive prototypes, then reference selected objects in chat. Stale edit references cannot silently overwrite conflicting external changes. Save a disconnected draft as a local copy before closing the editor, or restore one missing page from a named version. Independent copies retain their internal actions. The editor and sample projects are primarily in Chinese.",
+          "minPiDesktop": "\u003e=0.26.0",
+          "shasum": "0b9f3d3c6b4f8440fe9bc8abaa60ee0d35baf38a1ae478e5bccdaff767fbb1ef",
+          "url": "packages/pi.design.studio-0.2.4.piplug",
+          "sizeBytes": 3473556,
+          "permissions": [
+            "agent.expert",
+            "agent.tool.register",
+            "fs.read",
+            "fs.write",
+            "renderer.extension",
+            "session.observe",
+            "ui.panel",
+            "ui.view"
+          ],
+          "fs": {
+            "read": {
+              "root": "userSelected"
+            },
+            "write": {
+              "root": "userSelected"
+            }
+          },
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/Tioit-Wang/pi-desktop-plugin-design-studio",
+            "sourceRef": "c9c03f2496b6b52e179ef46865b69ddb7c3dee60",
+            "sourceCommit": "c9c03f2496b6b52e179ef46865b69ddb7c3dee60",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-29T08:38:56Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-29T11:30:35Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "pi.file-manager",
       "name": "File Manager",
       "description": "Browse, view and edit the open project in the right work panel: a full directory tree with per-file-type icons, syntax-highlighted editing, a Markdown preview, image and media viewing, CSV/JSON structured views, read-only SQLite browsing with a SQL query box, a context menu for creating and renaming, and filename search.",
@@ -14223,7 +14291,7 @@
       "versions": [
         {
           "version": "2.0.0",
-          "publishedAt": "2026-12-29T08:28:59Z",
+          "publishedAt": "2026-12-29T08:30:12Z",
           "changelog": "## 主题工坊 2.0.0\n\n**需要 PI-Desktop 0.26.0 或更高版本。** 0.25.2 及更早的正式版不具备完整编辑能力。编辑器主要使用中文。\n\n- 用真实宿主组件和模拟数据预览侧栏、对话、工具状态等界面；支持多个画布、专注模式、独立窗口和快捷键适配可见区域。\n- 提供八套离线内置主题，可复制编辑、管理样式与素材、保存版本并导出独立主题包。\n- 手动编辑与 AI 协作使用同一草稿。发生冲突或写入失败时保留本地内容和撤销历史；非冲突修改可合并。停止任务会同时阻止其子任务继续写入。\n- 保护导入的原始样式，区分读取失败与宿主能力缺失。试用主题时可保留或还原，15 秒未确认会自动还原。\n\n## Theme Studio 2.0.0\n\nRequires PI-Desktop 0.26.0 or later. The editor is primarily in Chinese. Preview real app components using simulated data, edit eight offline presets, manage multiple canvases and export standalone themes. Local edits and undo history survive failed synchronization or conflicts. Guarded trials revert automatically after 15 seconds unless confirmed.",
           "minPiDesktop": "\u003e=0.26.0",
           "shasum": "2fbf9288975d26f5bea370f4271b774cdc833aa6d1932eb9b8e5e195c0a061ae",
