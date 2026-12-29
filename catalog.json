@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-29T07:41:10Z",
-  "generatedAt": "2026-12-29T07:41:10Z",
+  "updatedAt": "2026-12-29T08:28:59Z",
+  "generatedAt": "2026-12-29T08:28:59Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -14222,6 +14222,39 @@
       "downloads": 0,
       "versions": [
         {
+          "version": "2.0.0",
+          "publishedAt": "2026-12-29T08:28:59Z",
+          "changelog": "## 主题工坊 2.0.0\n\n**需要 PI-Desktop 0.26.0 或更高版本。** 0.25.2 及更早的正式版不具备完整编辑能力。编辑器主要使用中文。\n\n- 用真实宿主组件和模拟数据预览侧栏、对话、工具状态等界面；支持多个画布、专注模式、独立窗口和快捷键适配可见区域。\n- 提供八套离线内置主题，可复制编辑、管理样式与素材、保存版本并导出独立主题包。\n- 手动编辑与 AI 协作使用同一草稿。发生冲突或写入失败时保留本地内容和撤销历史；非冲突修改可合并。停止任务会同时阻止其子任务继续写入。\n- 保护导入的原始样式，区分读取失败与宿主能力缺失。试用主题时可保留或还原，15 秒未确认会自动还原。\n\n## Theme Studio 2.0.0\n\nRequires PI-Desktop 0.26.0 or later. The editor is primarily in Chinese. Preview real app components using simulated data, edit eight offline presets, manage multiple canvases and export standalone themes. Local edits and undo history survive failed synchronization or conflicts. Guarded trials revert automatically after 15 seconds unless confirmed.",
+          "minPiDesktop": "\u003e=0.26.0",
+          "shasum": "2fbf9288975d26f5bea370f4271b774cdc833aa6d1932eb9b8e5e195c0a061ae",
+          "url": "packages/pi.theme.studio-2.0.0.piplug",
+          "sizeBytes": 2126882,
+          "permissions": [
+            "agent.tool.register",
+            "composer.suggest",
+            "fs.read",
+            "session.observe",
+            "ui.panel",
+            "ui.theme",
+            "ui.view"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/Tioit-Wang/pi-desktop-plugin-theme-studio",
+            "sourceRef": "11da8ba52d007764ca768cb0c3d371c30618b0e5",
+            "sourceCommit": "11da8ba52d007764ca768cb0c3d371c30618b0e5",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-29T08:28:59Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-29T08:30:02Z"
+          }
+        },
+        {
           "version": "1.5.0",
           "publishedAt": "2026-09-28T09:50:54Z",
           "changelog": "## 1.5.0\n\n### 新增\n\n- **顶条成为可编辑区域**：区域从 7 个增加到 9 个，新增「左栏顶条」sidebar-top 与「右栏顶条」dock-top（底色 / 渐变 / 模糊 / 圆角，没有图片槽）。此前左右顶条不在任何可编辑区域内 —— 左栏贴图只在内容区生效、顶条裸奔；右栏内容透明时 55% 白的抬升条会把饱和底色漂成另一截。现在两处都能单独设。\n- **保存新增审计门槛**：主题落盘前先跑 auditDesign() —— 正文对比度 4.5:1 / 装饰 3:1、按钮配对（主按钮墨色、ghost 静置态、次级按钮与页面底可区分）、抬升条漂白（色度保留率低于 60%）；未通过会返回失败项，确认后可传 forceAudit 强行落盘。\n- **内置预设随插件升级刷新**：预设修订会刷进你已有的主题库。内置预设仍是只读，只有设计对不上的本地副本才会被修订；库里已有的其他主题不受影响。\n\n### 修复\n\n- 内置预设 qq-2008 顶条修正：bg-dock-raised 由 #ffffff8c 改为 #ffffff59（顶条洗色 56% 到通过），标题栏渐变改为上深下浅，底边不再比内容深一截。\n- npm run audit:presets 改为复用 auditDesign()，与保存门槛同一套标准，5 个内置预设全部通过。\n\n## 1.4.1\n\n- 修好内置预设的按钮可读性：qq-2008 的 accent 压深到 #1066ad（主按钮 5.3:1），文字四档提到可读 alpha，success / warning 压深，tile 家族改成宿主同款墨色混合（按钮底与页面底 1.16:1）；business-blue / china-red 的 tile-hover 换成 8% 墨色混合（次级按钮与页面底 1.1:1 以上）。\n- token 表 56 到 75：补上 send-disabled、settings-field、scrim、modal-veil、placeholder-ink、code/thinking/mermaid、focus、control-size、field-height 等宿主 token，host-tokens.css 预览快照同步补齐。\n- 新增 scripts/audit-presets.mjs（npm run audit:presets）：用主题模型自己的颜色数学把全部预设的配对审计跑一遍，body 4.5:1 / decorative 3:1 / 次级按钮与页面底 1.1:1，不达标退出码 1。\n\n**English** -- 1.5.0 turns the left and right top bars into editable regions (7 to 9 regions), adds a design audit gate before a theme is saved (contrast, button pairing, raised-bar wash-out) with an explicit force override, and refreshes the built-in presets into existing libraries on upgrade. 1.4.1 fixes built-in preset button readability and grows the host token table from 56 to 75.",
@@ -14822,7 +14855,7 @@
       "versions": [
         {
           "version": "0.1.15",
-          "publishedAt": "2026-12-29T07:41:10Z",
+          "publishedAt": "2026-12-29T08:07:52Z",
           "changelog": "更新了提示词的注入等等内容",
           "minPiDesktop": "\u003e=0.25.1",
           "shasum": "4a88b06319ec8da73d5dcf95650b4cb6bc26f48c57d1e62098c4c56a7123a9a4",
