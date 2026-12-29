@@ -4482,13 +4482,9 @@
       "name": "hans.prompt-policy",
       "description": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容",
       "author": "",
-      "i18n": {
-        "zh-CN": {
-          "name": "hans.prompt-policy",
-          "description": "将Pi-Desktop的系统提示词改成跟Pi一样有XML规则的内容"
-        }
-      },
-      "categories": [],
+      "categories": [
+        "agents-workflow"
+      ],
       "verified": false,
       "trust": "community",
       "publisherId": "hans",
