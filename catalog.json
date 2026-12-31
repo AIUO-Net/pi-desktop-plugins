@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-31T08:27:51Z",
-  "generatedAt": "2026-12-31T08:27:51Z",
+  "updatedAt": "2026-12-31T09:27:28Z",
+  "generatedAt": "2026-12-31T09:27:28Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4886,7 +4886,7 @@
       "versions": [
         {
           "version": "1.2.3",
-          "publishedAt": "2026-12-31T08:27:51Z",
+          "publishedAt": "2026-12-31T08:28:15Z",
           "changelog": "排版、输入区与状态细节修复\n色阶收口与交互角色分工",
           "minPiDesktop": "\u003e=0.20.1",
           "shasum": "406ee556e3b03f98cfac103d54611d330472719fd2e6050ff904c849c13edc6f",
@@ -6812,6 +6812,62 @@
             "risk": "medium",
             "policyVersion": "2026.12.1",
             "reviewedAt": "2026-12-31T08:05:15Z"
+          }
+        }
+      ]
+    },
+    {
+      "id": "io.github.lumihy.session-reorder",
+      "name": "对话拖拽排序",
+      "description": "在侧栏按住会话拖动到任意位置即可调整对话的上下顺序；每个分组（项目、固定、独立）分别记忆自己的顺序，重启后保持。",
+      "author": "lumihy",
+      "i18n": {
+        "en": {
+          "name": "Drag to reorder conversations",
+          "description": "Drag a conversation in the sidebar to any position to change its order. Every group (project, pinned, standalone) remembers its own order across restarts.",
+          "safetyNotes": "The renderer module only reorders sidebar rows with CSS order and stores the resulting id list in the plugin data folder. It never reads message contents, never talks to the network and never moves or deletes sessions."
+        },
+        "zh-CN": {
+          "name": "对话拖拽排序",
+          "description": "在侧栏按住会话拖动到任意位置即可调整对话的上下顺序；每个分组（项目、固定、独立）分别记忆自己的顺序，重启后保持。",
+          "safetyNotes": "渲染端脚本只用 CSS order 调整侧栏行的显示顺序，并把 id 列表写到插件数据目录。不读取对话内容、不联网、不移动也不删除会话。"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/LumiHy/pi-session-reorder",
+      "safetyNotes": "渲染端脚本只用 CSS order 调整侧栏行的显示顺序，并把 id 列表写到插件数据目录（%USERPROFILE%\\.pi-desktop\\plugins\\data\\io.github.lumihy.session-reorder\\order.json）。不读取对话内容、不联网、不移动也不删除会话。",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "publishedAt": "2026-12-31T09:27:28Z",
+          "changelog": "首版发布。\n\n### 功能\n- 在侧栏按住某个对话拖动到任意位置（最上面 / 中间 / 末尾），松手即落到该位置，并出现上/下插入指示线。\n- 顺序按分组分别记忆：项目分组、固定分组、独立（最近）分组各记各的，重启后保持。\n- 拖到另一个项目分组仍然是 PI 原生的「移动会话到该项目」，插件不干预。\n- 新建或新移入的会话显示在其前一个已排序邻居后面，拖动一次后进入固定顺序。\n- 侧栏原有排序菜单（最近 / 最早 / 名称 / 创建时间）继续生效，决定未记录会话的初始相对位置。\n\n### 权限与安全\n- 只申请 `renderer.extension` 一个权限。\n- 不联网、不读取对话内容、不移动也不删除会话；仅在插件数据目录读写一个 `order.json`（会话 id 的排列列表）。\n- 卸载或停用插件时，注入的样式、监听器与行上的 CSS `order` 全部还原。\n\n### 已知限制\n- 正在运行的会话（行本身 `draggable=false`）无法拖动，这是 PI 的既有行为。\n- 侧栏折叠为图标态时不参与排序，展开后自动套用。",
+          "minPiDesktop": "\u003e=0.9.0",
+          "shasum": "09438a4a85edf2cf3deec1452fd3425a9be7f96de4bc3cc4ec8a944e05b59e26",
+          "url": "packages/io.github.lumihy.session-reorder-1.0.0.piplug",
+          "sizeBytes": 20439,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/LumiHy/pi-session-reorder",
+            "sourceRef": "v1.0.0",
+            "sourceCommit": "f9e0b4da62d08e56e9cb1790efe8b4ddd785ac51",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-31T09:27:28Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "low",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-31T09:27:58Z"
           }
         }
       ]
