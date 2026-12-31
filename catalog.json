@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-29T08:38:56Z",
-  "generatedAt": "2026-12-29T08:38:56Z",
+  "updatedAt": "2026-12-31T07:29:55Z",
+  "generatedAt": "2026-12-31T07:29:55Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -6728,6 +6728,68 @@
       ]
     },
     {
+      "id": "io.github.lumihy.session-delete",
+      "name": "删除会话并清理脚本",
+      "description": "右键侧栏会话即可删除对话，并清理这次对话在工作区里产生的脚本与临时文件；交付文件默认保留，会话可锁定防止误删。",
+      "author": "LumiHy",
+      "i18n": {
+        "en": {
+          "name": "Delete session and clean its files",
+          "description": "Right-click a sidebar session to delete the conversation and clean the scripts, logs and temp files that conversation produced in its workspace. Delivered files are kept by default; sessions can be locked so deletion is refused.",
+          "safetyNotes": "Deletes only the session you pick, and moves to the Windows Recycle Bin only the files that this session itself created inside its workspace. Delivered files are unticked by default. Locked sessions are refused inside the host, not just hidden in the UI. Nothing is sent over the network: the plugin only reads local session logs and the local workspace."
+        },
+        "zh-CN": {
+          "name": "删除会话并清理脚本",
+          "description": "右键侧栏会话即可删除对话，并清理这次对话在工作区里产生的脚本、日志与临时文件；交付文件默认保留，会话可锁定以防误删。",
+          "safetyNotes": "只删除你选中的会话，并且只把这次会话自己在工作区里新建的文件移入回收站（可还原）；交付文件默认不勾选；已锁定的会话由宿主直接拒绝删除，不只是界面上禁用。插件不访问网络，只读取本机会话日志与本地工作区。"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/LumiHy/pi-session-delete",
+      "readmeMarkdown": "# Delete session and clean its files · 删除会话并清理脚本\n\nPlugin id: `io.github.lumihy.session-delete` · PI-Desktop plugin (`\u003e= 0.2.0`) · MIT\n\nRight-click a session in the sidebar to delete that conversation **and** the files that *this* conversation created in its workspace — while keeping everything it delivered.\n\n在侧栏会话上点右键，就能删除这个会话，并顺手清掉**这次会话**在工作区里新建的脚本与临时文件，同时把它交付给你的成果保护好。\n\n![Panel](docs/dialog.png)\n\n## Features / 功能\n\n- **Sidebar context menu / 侧栏右键菜单** — two extra items appear in PI's native session menu: *Delete session and clean its files…* and *Lock session (block deletion)* / *Unlock session (locked)*. Labels follow the app language.\n- **Conversation-scoped plan / 只清这次会话的文件** — candidates come from this session's own tool records (`Write`, `apply_patch Add File`, and path-like tokens inside its tool arguments) that resolve to existing workspace files created at or after the session started. No workspace-wide scan.\n- **Delivered files protected / 交付文件保护** — files the reply presented or embedded in a delivered office document, plus git-tracked files, are listed in a separate block at the top and are **unticked by default**. Ticking the header box selects (or clears) all of them in one click, so a ticked delivered file is deleted with the rest.\n- **Everything else ticked by default / 其余候选默认勾选** — remaining candidates (scripts, temp files, images …) are grouped by extension with a per-group master checkbox, plus *Select all* / *Select none*.\n- **Locate and preview / 定位与预览** — every row carries a **Locate** button (opens the file in the OS file manager) and an image **Preview** button (the host returns a data URL; plan candidates only, ≤ 8 MB).\n- **Skip reasons counted / 跳过原因计数** — the footer lists what was left out and why: files kept as delivered, `outsideWorkspace`, `hidden`, `missing`, `notNew`, `duplicate`, `protectedName`, `gitTracked`, plus the 300-candidate cap.\n- **Recycle Bin, not unlink / 回收站** — the selected files are moved to the Windows Recycle Bin, so they can be restored. The session itself is removed through PI's own `session.delete`.\n- **Locks enforced by the host / 锁定由宿主强制执行** — a locked session is refused inside the plugin entry point, not merely greyed out in the UI: nothing is recycled and the session stays. Locked sessions are marked with a 🔒 prefix in the picker.\n\n## Install / 安装\n\n1. Open **插件市场 / Plugin Market** in PI-Desktop and install **删除会话并清理脚本**.\n2. Or download `io.github.lumihy.session-delete-1.0.0.piplug` from this repository's Releases and install it manually.\n\nThe plugin needs no configuration. It declares only local permissions: `ui.panel`, `session.read.all`, `session.delete.all`, `fs.read`, `fs.delete`, `renderer.extension`. Nothing is sent over the network.\n\n## Usage / 用法\n\n1. Right-click a session in the sidebar → **删除会话并清理脚本…** (or run the command from the command palette).\n2. Pick the session (the active one is preselected), review the plan, tick or untick files.\n3. **仅删除会话** deletes the conversation only; **删除会话并清理选中文件（N）** deletes the conversation and recycles the ticked files.\n\n## Hard protections / 硬性保护\n\nNever offered as candidates, whatever the tick state:\n\n- git-tracked files (when git cannot answer, nothing is listed)\n- hidden dot paths, `protectNames` (`package.json`, lock files, `tsconfig.json`, `pyproject.toml`, `AGENTS.md`, `CLAUDE.md` …)\n- symlinks, anything outside the workspace, files older than the session start\n- delivered files (unticked by default)\n\n## Config / 配置\n\nOptional `config.json` in the plugin directory:\n\n| Key | Default | Meaning |\n|---|---|---|\n| `protectNames` | package/lock/tsconfig/AGENTS/CLAUDE … | File names never offered |\n| `officeArchives` | `.pptx .docx .xlsx .epub .odt .ods .odp` | Office containers scanned for embedded delivered assets |\n| `maxCandidates` | `300` | Upper bound on candidates collected per plan |\n\n## Data \u0026 logs / 数据与日志\n\n- Locks: `\u003cPI data dir\u003e/plugin-data/io.github.lumihy.session-delete/locks.json`\n- Log: `\u003cPI data dir\u003e/logs/session-delete-clean.log`\n\n## License\n\nMIT © LumiHy\n",
+      "safetyNotes": "Deletes only the session you pick, and moves to the Windows Recycle Bin only the files that this session itself created inside its workspace. Delivered files are unticked by default. Locked sessions are refused inside the host, not just hidden in the UI. Nothing is sent over the network: the plugin only reads local session logs and the local workspace.",
+      "versions": [
+        {
+          "version": "1.0.3",
+          "publishedAt": "2026-12-31T07:29:55Z",
+          "changelog": "## 1.0.3\n\n- README 里的截图换成 PI 客户端自己的界面截图：侧栏会话右键菜单（蓝色「解锁会话（已锁定）」）与清理面板。\n\n## 1.0.2\n\n- 安全修复（AG004）：工作区内的符号链接 / NTFS 目录联接不再能绕过工作区边界。候选文件必须解析到工作区内的真实文件，路径上任何一层是链接都直接跳过并计入 outsideWorkspace；交付文件同样只认校验后的真实路径。\n- 删除前再校验一次：真正送去回收站的路径会重新做同样的解析校验，解析结果与计划中的路径不一致就跳过并写入日志。\n\n## 1.0.1\n\n- 修复侧栏右键菜单：鼠标悬停不再停留在上一项，子菜单面板不再卡住不消失。\n- 修复锁定/解锁后侧栏会话行残留「会话操作」提示与悬停卡片的问题。\n- **解锁会话（已锁定）** 菜单项的文字改为蓝色显示。\n- 已锁定的会话在侧栏会话名旁显示一个**红色锁图标**，解锁后立即消失。\n\n## 1.0.0\n\n**Delete session and clean its files / 删除会话并清理脚本**\n\n- 侧栏会话右键菜单新增两个条目：*Delete session and clean its files…*（删除会话并清理脚本…）和 *Lock session (block deletion)* / *Unlock session (locked)*（锁定 / 解锁会话），文案跟随界面语言。\n- 只把「这次会话」在工作区里新建的文件列为候选：来源是该会话自己的 Write / apply_patch 记录与工具参数里的路径；不扫描整个工作区。\n- 面板顶部单独列出交付文件，默认不勾选，勾表头即可全选，勾上就会一起删除；其余候选默认勾选，按扩展名分组并支持组内全选。\n- 每行都有「定位」（在文件管理器中打开）和图片「预览」按钮（由宿主返回 data URL，仅候选文件，≤ 8 MB）。\n- 底部给出跳过原因计数：交付文件保留、outsideWorkspace、hidden、missing、notNew、duplicate、protectedName、gitTracked，以及 300 个候选上限。\n- 勾选的文件移入 Windows 回收站（可还原），会话本身走 PI 的 session.delete。\n- 会话锁定由宿主强制执行：已锁定的会话在插件入口处被拒绝，文件不会被移走，会话仍然存在，不只是界面上置灰。\n- 界面为 en / zh-CN 双语，配置 config.json 可选（protectNames、officeArchives、maxCandidates）。",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "15b79657bef78be5c9a631ed4322badf05c15f151f1843dfdc552bc89d10678b",
+          "url": "packages/io.github.lumihy.session-delete-1.0.3.piplug",
+          "sizeBytes": 221329,
+          "permissions": [
+            "fs.delete",
+            "fs.read",
+            "renderer.extension",
+            "session.delete.all",
+            "session.read.all",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/LumiHy/pi-session-delete",
+            "sourceRef": "v1.0.3",
+            "sourceCommit": "86f454b2d398725b9708f5b2c5fcf1cbc53d5e64",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-31T07:29:55Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-31T08:05:15Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "io.github.mafeis.layout-control",
       "name": "Layout Control",
       "description": "Control the conversation layout: content width (presets, custom, full-width) and side gutters, adjustable from a composer toolbar button; the choice is saved with the plugin.",
@@ -12744,7 +12806,7 @@
       "versions": [
         {
           "version": "0.2.4",
-          "publishedAt": "2026-12-29T08:38:56Z",
+          "publishedAt": "2026-12-29T11:30:53Z",
           "changelog": "## 设计工坊 0.2.4\n\n**需要 PI-Desktop 0.26.0 或更高版本。** 编辑器与三个离线示例主要使用中文。\n\n- 在无限画板上并排编辑 HTML、设计组件和交互原型。可将选区引用到会话，或通过设计工坊专家协作修改。引用只加入草稿，不会自动发送。\n- 防止旧引用覆盖外部编辑器刚保存的修改。工程目录不可用时，未保存草稿留在当前工作台；关闭或重载前请在版本历史中另存本地副本。\n- 在版本历史中检查并确认从命名版本恢复单张缺页；恢复不会重写健康页面。\n- 独立画布副本保留内部动作。原型初始数据与编辑器资源分离，离线演示不再夹带未使用的组件库。支持移出为独立窗口并停靠回工作面板。\n\n## Design Studio 0.2.4\n\nRequires PI-Desktop 0.26.0 or later. Edit HTML artboards and interactive prototypes, then reference selected objects in chat. Stale edit references cannot silently overwrite conflicting external changes. Save a disconnected draft as a local copy before closing the editor, or restore one missing page from a named version. Independent copies retain their internal actions. The editor and sample projects are primarily in Chinese.",
           "minPiDesktop": "\u003e=0.26.0",
           "shasum": "0b9f3d3c6b4f8440fe9bc8abaa60ee0d35baf38a1ae478e5bccdaff767fbb1ef",
