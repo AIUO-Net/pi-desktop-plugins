@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-31T10:41:04Z",
-  "generatedAt": "2026-12-31T10:41:04Z",
+  "updatedAt": "2026-12-31T15:59:25Z",
+  "generatedAt": "2026-12-31T15:59:25Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -6854,8 +6854,40 @@
       "safetyNotes": "Deletes only the session you pick, and moves to the Windows Recycle Bin only the files that this session itself created inside its workspace. Delivered files are unticked by default. Locked sessions are refused inside the host, not just hidden in the UI. Nothing is sent over the network: the plugin only reads local session logs and the local workspace.",
       "versions": [
         {
+          "version": "1.0.5",
+          "publishedAt": "2026-12-31T15:59:25Z",
+          "changelog": "## 1.0.5\n\n- 删完就关闭：从侧栏右键发起删除，删除成功后清理面板自动关闭，不再停在已删会话上。\n- 修掉删除后残留：已删会话立即从列表移除，宿主还没刷新时也会过滤掉，不会再出现「读取清理计划失败：NOT_FOUND: session not found」。\n- 打开与刷新更快：清理计划在面板打开前就预热，读取结果短暂复用，git 与压缩包解包结果也做了缓存。\n- 界面重做：全选/全不选等宽不换行，卡片、分组标题、文件行、按钮和提示条统一了间距与配色。\n\n## 1.0.4\n\n- README 安装说明重写：三种方式各自的入口都写清楚了——插件市场；从本仓库 Releases 的 Assets 下载 .piplug 后在「扩展 → 已安装 → 安装插件包」安装；「扩展 → 已安装 → 加载本地插件」加载本地目录。\n- 本仓库开始发布 GitHub Release，并在 Assets 里附带 `io.github.lumihy.session-delete-\u003c版本\u003e.piplug`，手动安装需要的文件可以直接下载。\n\n## 1.0.3\n\n- README 里的截图换成 PI 客户端自己的界面截图：侧栏会话右键菜单（蓝色「解锁会话（已锁定）」）与清理面板。\n\n## 1.0.2\n\n- 安全修复（AG004）：工作区内的符号链接 / NTFS 目录联接不再能绕过工作区边界。候选文件必须解析到工作区内的真实文件，路径上任何一层是链接都直接跳过并计入 outsideWorkspace；交付文件同样只认校验后的真实路径。\n- 删除前再校验一次：真正送去回收站的路径会重新做同样的解析校验，解析结果与计划中的路径不一致就跳过并写入日志。\n\n## 1.0.1\n\n- 修复侧栏右键菜单：鼠标悬停不再停留在上一项，子菜单面板不再卡住不消失。\n- 修复锁定/解锁后侧栏会话行残留「会话操作」提示与悬停卡片的问题。\n- **解锁会话（已锁定）** 菜单项的文字改为蓝色显示。\n- 已锁定的会话在侧栏会话名旁显示一个**红色锁图标**，解锁后立即消失。\n\n## 1.0.0\n\n**Delete session and clean its files / 删除会话并清理脚本**\n\n- 侧栏会话右键菜单新增两个条目：*Delete session and clean its files…*（删除会话并清理脚本…）和 *Lock session (block deletion)* / *Unlock session (locked)*（锁定 / 解锁会话），文案跟随界面语言。\n- 只把「这次会话」在工作区里新建的文件列为候选：来源是该会话自己的 Write / apply_patch 记录与工具参数里的路径；不扫描整个工作区。\n- 面板顶部单独列出交付文件，默认不勾选，勾表头即可全选，勾上就会一起删除；其余候选默认勾选，按扩展名分组并支持组内全选。\n- 每行都有「定位」（在文件管理器中打开）和图片「预览」按钮（由宿主返回 data URL，仅候选文件，≤ 8 MB）。\n- 底部给出跳过原因计数：交付文件保留、outsideWorkspace、hidden、missing、notNew、duplicate、protectedName、gitTracked，以及 300 个候选上限。\n- 勾选的文件移入 Windows 回收站（可还原），会话本身走 PI 的 session.delete。\n- 会话锁定由宿主强制执行：已锁定的会话在插件入口处被拒绝，文件不会被移走，会话仍然存在，不只是界面上置灰。\n- 界面为 en / zh-CN 双语，配置 config.json 可选（protectNames、officeArchives、maxCandidates）。",
+          "minPiDesktop": "\u003e=0.2.0",
+          "shasum": "c97f526dac76294754320291ca500234e8d9d0133dbd3b5f4cdc1ec75ade72d1",
+          "url": "packages/io.github.lumihy.session-delete-1.0.5.piplug",
+          "sizeBytes": 235453,
+          "permissions": [
+            "fs.delete",
+            "fs.read",
+            "renderer.extension",
+            "session.delete.all",
+            "session.read.all",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/LumiHy/pi-session-delete",
+            "sourceRef": "v1.0.5",
+            "sourceCommit": "c66b75c4edaf7ab1ef8790f1809b0cae0be85ef2",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-31T15:59:25Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-31T16:08:59Z"
+          }
+        },
+        {
           "version": "1.0.4",
-          "publishedAt": "2026-12-31T10:12:57Z",
+          "publishedAt": "2026-12-31T11:00:09Z",
           "changelog": "## 1.0.4\n\n- README 安装说明重写：三种方式各自的入口都写清楚了——插件市场；从本仓库 Releases 的 Assets 下载 .piplug 后在「扩展 → 已安装 → 安装插件包」安装；「扩展 → 已安装 → 加载本地插件」加载本地目录。\n- 本仓库开始发布 GitHub Release，并在 Assets 里附带 `io.github.lumihy.session-delete-\u003c版本\u003e.piplug`，手动安装需要的文件可以直接下载。\n\n## 1.0.3\n\n- README 里的截图换成 PI 客户端自己的界面截图：侧栏会话右键菜单（蓝色「解锁会话（已锁定）」）与清理面板。\n\n## 1.0.2\n\n- 安全修复（AG004）：工作区内的符号链接 / NTFS 目录联接不再能绕过工作区边界。候选文件必须解析到工作区内的真实文件，路径上任何一层是链接都直接跳过并计入 outsideWorkspace；交付文件同样只认校验后的真实路径。\n- 删除前再校验一次：真正送去回收站的路径会重新做同样的解析校验，解析结果与计划中的路径不一致就跳过并写入日志。\n\n## 1.0.1\n\n- 修复侧栏右键菜单：鼠标悬停不再停留在上一项，子菜单面板不再卡住不消失。\n- 修复锁定/解锁后侧栏会话行残留「会话操作」提示与悬停卡片的问题。\n- **解锁会话（已锁定）** 菜单项的文字改为蓝色显示。\n- 已锁定的会话在侧栏会话名旁显示一个**红色锁图标**，解锁后立即消失。\n\n## 1.0.0\n\n**Delete session and clean its files / 删除会话并清理脚本**\n\n- 侧栏会话右键菜单新增两个条目：*Delete session and clean its files…*（删除会话并清理脚本…）和 *Lock session (block deletion)* / *Unlock session (locked)*（锁定 / 解锁会话），文案跟随界面语言。\n- 只把「这次会话」在工作区里新建的文件列为候选：来源是该会话自己的 Write / apply_patch 记录与工具参数里的路径；不扫描整个工作区。\n- 面板顶部单独列出交付文件，默认不勾选，勾表头即可全选，勾上就会一起删除；其余候选默认勾选，按扩展名分组并支持组内全选。\n- 每行都有「定位」（在文件管理器中打开）和图片「预览」按钮（由宿主返回 data URL，仅候选文件，≤ 8 MB）。\n- 底部给出跳过原因计数：交付文件保留、outsideWorkspace、hidden、missing、notNew、duplicate、protectedName、gitTracked，以及 300 个候选上限。\n- 勾选的文件移入 Windows 回收站（可还原），会话本身走 PI 的 session.delete。\n- 会话锁定由宿主强制执行：已锁定的会话在插件入口处被拒绝，文件不会被移走，会话仍然存在，不只是界面上置灰。\n- 界面为 en / zh-CN 双语，配置 config.json 可选（protectNames、officeArchives、maxCandidates）。",
           "minPiDesktop": "\u003e=0.2.0",
           "shasum": "74e5375e891c4780bfaa9fcd17ff819d85a978beabbe85d5008bddf0b184201e",
