@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-31T10:21:50Z",
-  "generatedAt": "2026-12-31T10:21:50Z",
+  "updatedAt": "2026-12-31T10:40:28Z",
+  "generatedAt": "2026-12-31T10:40:28Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -6782,8 +6782,35 @@
       "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中，并把一个引用标记写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
       "versions": [
         {
+          "version": "0.1.3",
+          "publishedAt": "2026-12-31T10:40:28Z",
+          "changelog": "修正安装文档：统一使用 PI-Desktop 这个产品名，菜单路径改为真实标签（Extensions → Marketplace / Installed），安装包改放 GitHub Releases 并可点击下载，新增「装好后的自检」。\n\n### 功能\n- 在对话里选中一段文字，选区旁浮出一个「引用」按钮；点一次，输入框里出现引用 chip，光标紧跟在 chip 后面，直接写正文。\n- chip 上直接显示被引用原文的单行预览（❝ 原文…，最多 48 字），一眼看出引用了哪段；输入框里显示为蓝条引用标签。\n- 选中内容不做截断替换：发送时展开为完整 Markdown 引用块（最多 2000 字），末尾带一行出处（—— 引用自上文助手的回复 / 上文用户的消息），认出角色时才写。\n\n### 权限与安全\n- 只申请 renderer.extension 一个权限：在聊天窗口里画按钮、读你的文字选中、把一个引用 mark 写进输入框草稿。\n- 不联网、不写文件、不调用智能体、不会自动发送；禁用或卸载时按钮、样式与监听全部移除。\n\n### 安装\n- 插件中心：PI-Desktop → Extensions → Marketplace → 搜索「快捷引用」。\n- 或到 GitHub Releases 下载 `io.github.lumihy.quick-quote-0.1.3.piplug`，在 PI-Desktop → Extensions → Installed → Install package 里选中它。\n- 装完授权 `renderer.extension`。\n\n### 已知限制\n- 一次最多引用 2000 字，草稿最多 8 个 chip（宿主上限）；超出会提示。\n- 选区跨消息时不出现按钮。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "7ed28edab14881719757d75943ed4fa117fd5d75a641fd961e7d1e980019f4a5",
+          "url": "packages/io.github.lumihy.quick-quote-0.1.3.piplug",
+          "sizeBytes": 28668,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/LumiHy/pi-quick-quote",
+            "sourceRef": "v0.1.3",
+            "sourceCommit": "4d9b7bbc73a5caf1ebe2d9ca20d9e17ac9639723",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-31T10:40:28Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "low",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-31T10:40:54Z"
+          }
+        },
+        {
           "version": "0.1.2",
-          "publishedAt": "2026-12-31T10:21:50Z",
+          "publishedAt": "2026-12-31T10:25:37Z",
           "changelog": "首个公开版本。\n\n### 功能\n- 在对话里选中一段文字，选区旁浮出一个「引用」按钮；点一次，输入框里出现引用 chip，光标紧跟在 chip 后面，直接写正文。\n- chip 上直接显示被引用原文的单行预览（❝ 原文…，最多 48 字），一眼看出引用了哪段；输入框里显示为蓝条引用标签。\n- 选中内容不做截断替换：发送时展开为完整 Markdown 引用块（最多 2000 字），末尾带一行出处（—— 引用自上文助手的回复 / 上文用户的消息），认出角色时才写。\n\n### 权限与安全\n- 只申请 renderer.extension 一个权限：在聊天窗口里画按钮、读你的文字选中、把一个引用 mark 写进输入框草稿。\n- 不联网、不写文件、不调用智能体、不会自动发送；禁用或卸载时按钮、样式与监听全部移除。\n\n### 已知限制\n- 一次最多引用 2000 字，草稿最多 8 个 chip（宿主上限）；超出会提示。\n- 选区跨消息时不出现按钮。",
           "minPiDesktop": "\u003e=0.1.0",
           "shasum": "3214b6dd18172a8d5b010acc61e34aa023c7fef3988770fdd1a6a42a5781888c",
