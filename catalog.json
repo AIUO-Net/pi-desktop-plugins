@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2026-12-31T09:28:08Z",
-  "generatedAt": "2026-12-31T09:28:08Z",
+  "updatedAt": "2026-12-31T10:21:50Z",
+  "generatedAt": "2026-12-31T10:21:50Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -6751,6 +6751,62 @@
             }
           },
           "yanked": false
+        }
+      ]
+    },
+    {
+      "id": "io.github.lumihy.quick-quote",
+      "name": "快捷引用",
+      "description": "选中对话里的任意一段，点一下浮出的「引用」按钮，立刻变成输入框里的引用 chip。",
+      "author": "LumiHy",
+      "i18n": {
+        "en": {
+          "name": "Quick Quote",
+          "description": "Select a passage in a conversation and click the floating Quote button once: it lands in the composer as a quote chip, ready for your reply.",
+          "safetyNotes": "Runs only in the chat window with the renderer.extension permission: it watches your text selection and writes a quote mark into the composer draft. No file, network or agent access, and nothing is sent until you press Send."
+        },
+        "zh-CN": {
+          "name": "快捷引用",
+          "description": "选中对话里的任意一段，点一下浮出的「引用」按钮，立刻变成输入框里的引用 chip，接着写回复即可。",
+          "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中，并把一个引用标记写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。"
+        }
+      },
+      "categories": [
+        "productivity"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "readmeMarkdown": "# 快捷引用 · Quick Quote\n\nPI-client 插件（id：`io.github.lumihy.quick-quote`）。\n\n给 PI-client 加的一步引用：**在对话里选中一段文字，点一下浮出的「引用」按钮，输入框里就多出一个引用 chip**，光标紧跟在 chip 后面，直接写你的回复就行。\n\n对比「引用回复」那类老插件：不用在弹窗里填内容，也不用再点一次「插入到输入框」——从选中到进输入框只要一次点击。\n\n---\n\n## 安装\n\n三种方式，任选一种。装完都要**授权 `renderer.extension`**，否则选区旁的按钮不会出现。\n\n### 方式一：从插件市场安装（推荐）\n\n1. 打开 \u003chttps://plugins.aiuo.net/plugins/io.github.lumihy.quick-quote\u003e（或 PI-client 里的插件市场，搜「快捷引用 / Quick Quote」）。\n2. 点「安装」。\n3. 回到 PI-client → 插件页，确认「快捷引用」已启用，并在权限提示里允许 **`renderer.extension`**。\n4. 重启 PI-client（或刷新插件页）后生效。\n\n### 方式二：安装 `.piplug` 插件包\n\n1. 下载本仓库 `dist/io.github.lumihy.quick-quote-0.1.2.piplug`（或自己打包，见「开发与验证」）。\n2. PI-client → 插件页 → 「安装插件包」→ 选中这个 `.piplug` 文件。\n3. 启用插件，授权 `renderer.extension`。\n4. 重启 PI-client（或刷新插件页）。\n\n### 方式三：加载本地目录（开发用）\n\n1. 把本仓库克隆/下载到本地，例如 `D:\\pi-1\\pi-quick-quote`。\n2. PI-client → 插件页 → 「加载本地插件」→ 选择**含 `manifest.json` 的那一层目录**（不是 `dist/`）。\n3. 启用插件，授权 `renderer.extension`。\n4. 改代码后停用再启用该插件即可重载。\n\n### 卸载\n\n插件页里停用或删除「快捷引用」即可：按钮、注入的样式和事件监听会一起移除，不留下任何东西。\n\n### 装好后的自检\n\n1. 插件页里「快捷引用」状态是**已启用**，权限列表里能看到 `renderer.extension`（没有「未授权」提示）。\n2. 随便是哪个对话，用鼠标选中助手回复里的一句话 → 选区上方出现蓝色 `引用` 小按钮。\n3. 点它 → 输入框出现一个 `❝ 原文…` 的引用条，光标就在它后面，可以直接打字；不发消息也可以删掉 chip。\n\n三条都过就是装好了。任意一条不过，看下面「排错」；还不行就带上 PI-client 版本号（本插件在 0.25.2 上验证）来问。\n\n\u003e 早期版本（0.1.0 / 0.1.1）的 id 是 `pi.quick-quote`，市场保留前缀，现已改名为 `io.github.lumihy.quick-quote`。若你装过旧版，先在插件页把它删掉再装 0.1.2，避免两份同时启用。\n\n---\n\n## 用法\n\n1. 在任意一条消息里选中文字（同一条消息内，别跨消息）。\n2. 选区上方浮出一个 `引用` 小按钮（顶边放不下时翻到选区下方）。\n3. 点它：输入框里追加一个引用 chip，chip 上直接显示被引用的原文（单行预览，`❝ 原文…`，最多 48 字）。\n4. 光标就落在 chip 后面（不插换行），接着写回复，按发送。\n\n发送时 chip 展开成 Markdown 引用块，你的回复在它下面，中间隔一个空行：\n\n```text\n\u003e 选中的第一行\n\u003e 选中的第二行\n\u003e\n\u003e —— 引用自上文助手的回复\n\n你的回复\n```\n\n引用块末尾的出处行只在能认出消息角色时才写（助手 / 用户）；认不出就只留原文引用，绝不瞎猜。模型因此知道这段话引自谁，而不是只看到一段悬空的引用。\n\n\u003e 注意：chip 上那 48 字只是**显示**上限；发出去的 `send` 是完整选中原文（最多 2000 字）。\n\n## 边界与行为\n\n- chip 追加在草稿**末尾**，不改你已经写的字；已有 chip（含其他插件的 mark）按 id 原样保留。\n- chip 标签就是原文预览（折成一行、超长截断），所以输入框里能直接看出引用了哪段；删除 chip 即可取消引用。\n- 一次引用最多 2000 字（超出以 `…` 结尾），草稿最多 8 个 chip（宿主上限），超了会提示。\n- 选区落在输入框、弹层等界面部件里时不显示按钮。\n- 不发送、不改会话、不联网、不读写文件；禁用/卸载插件时按钮、样式与监听全部移除。\n\n## 权限\n\n| 权限 | 用途 |\n| --- | --- |\n| `renderer.extension` | 在聊天窗口里画按钮、读你的文字选中、把引用 chip 写进输入框草稿 |\n\n插件只做上面这一件事：不调用智能体、不发请求、不落盘、不会自动发送。\n\n## 文件\n\n| 路径 | 作用 |\n| --- | --- |\n| `manifest.json` | 插件身份、渲染端入口、`composer.readDraft` / `composer.replaceDraft` 两个白名单动作 |\n| `main.js` | 宿主端空入口（全部逻辑在渲染端） |\n| `renderer/index.mjs` | 选区观察、浮动按钮、写入 chip、光标复位 |\n| `renderer/quote.mjs` | 纯逻辑：引用块与出处行生成、草稿规划、chip 标签（可在 node 里测） |\n| `test/` | 纯逻辑单元测试 |\n| `dist/` | 打好的 `.piplug` 安装包（不进 git 也可以，发布时以源码为准） |\n\n## 用到的宿主契约\n\n- `.message-row[data-message-id]`：一条消息\n- `.composer-input[contenteditable=\"true\"]`：输入框编辑器\n- `composer.readDraft` → `{ generation, text, marks }`，`text` 里每个 chip 是一个 U+FFFC\n- `composer.replaceDraft` → `{ expectedGeneration, text, marks }`；已有 mark 写 `{ id }`，新 mark 写 `{ label, send }`\n- 宿主在输入框有焦点时会拒绝写草稿：插件会先让输入框失焦，重读草稿后重试一次\n\n## 排错\n\n| 现象 | 处理 |\n| --- | --- |\n| 选中文字后没有出现「引用」按钮 | 插件页确认已启用并已授权 `renderer.extension`；重启 PI-client |\n| 点了没反应 / 提示读不到草稿 | 先让输入框失焦（点一下空白处）再点一次「引用」 |\n| 输入框里 chip 长得不像预览条 | 宿主对 chip 的样式优先级更高；内容不受影响，仍会按引用块发送 |\n| 发出了引用块但没有出处行 | 当前 PI-client 版本的消息行上没有角色属性；把该消息行的 outerHTML 发我即可接上 |\n\n## 开发与验证\n\n```bash\nnode --check main.js\nnode --check renderer/quote.mjs\nnode --check renderer/index.mjs\nnode --test test/quote.test.mjs test/anchor.test.mjs\n```\n\n打包（PI-client 的插件校验与打 `.piplug`）：\n\n```text\nPluginCheck  D:\\pi-1\\pi-quick-quote\nPluginPack   D:\\pi-1\\pi-quick-quote\n```\n\n## License\n\nMIT\n",
+      "safetyNotes": "仅在聊天窗口内运行（renderer.extension）：只观察你的文字选中，并把一个引用标记写进输入框草稿；不读文件、不联网、不调用智能体，也不会自动发送。",
+      "versions": [
+        {
+          "version": "0.1.2",
+          "publishedAt": "2026-12-31T10:21:50Z",
+          "changelog": "首个公开版本。\n\n### 功能\n- 在对话里选中一段文字，选区旁浮出一个「引用」按钮；点一次，输入框里出现引用 chip，光标紧跟在 chip 后面，直接写正文。\n- chip 上直接显示被引用原文的单行预览（❝ 原文…，最多 48 字），一眼看出引用了哪段；输入框里显示为蓝条引用标签。\n- 选中内容不做截断替换：发送时展开为完整 Markdown 引用块（最多 2000 字），末尾带一行出处（—— 引用自上文助手的回复 / 上文用户的消息），认出角色时才写。\n\n### 权限与安全\n- 只申请 renderer.extension 一个权限：在聊天窗口里画按钮、读你的文字选中、把一个引用 mark 写进输入框草稿。\n- 不联网、不写文件、不调用智能体、不会自动发送；禁用或卸载时按钮、样式与监听全部移除。\n\n### 已知限制\n- 一次最多引用 2000 字，草稿最多 8 个 chip（宿主上限）；超出会提示。\n- 选区跨消息时不出现按钮。",
+          "minPiDesktop": "\u003e=0.1.0",
+          "shasum": "3214b6dd18172a8d5b010acc61e34aa023c7fef3988770fdd1a6a42a5781888c",
+          "url": "packages/io.github.lumihy.quick-quote-0.1.2.piplug",
+          "sizeBytes": 28433,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/LumiHy/pi-quick-quote",
+            "sourceRef": "v0.1.2",
+            "sourceCommit": "595dd4910c7c22065848f1f3c6d217b195280bb4",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2026-12-31T10:21:50Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2026-12-31T10:25:28Z"
+          }
         }
       ]
     },
