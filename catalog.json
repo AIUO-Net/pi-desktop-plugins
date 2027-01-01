@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2027-01-01T08:12:07Z",
-  "generatedAt": "2027-01-01T08:12:07Z",
+  "updatedAt": "2027-01-01T12:35:35Z",
+  "generatedAt": "2027-01-01T12:35:35Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9894,6 +9894,35 @@
       "safetyNotes": "renderer.extension 用于在输入框工具栏显示模板库。点击「使用模板」后，插件通过 composer.insertText 在光标处插入指令，若已选中文字则替换选区，由你确认后发送。agent.tool.register 用于注册只读模板查询工具。插件本身不读取对话或草稿，不扫描项目文件，不联网。内容生成、保存和预览由当前 PI 智能体按会话权限执行。",
       "versions": [
         {
+          "version": "0.8.0",
+          "publishedAt": "2027-01-01T12:35:35Z",
+          "changelog": "## PI HTML Studio 0.8.0\n\n- 合并五组相近模板，保留 89 个示例，整理为 78 张卡片和 84 套独立生成规则。五个仅预览 ID 改用对应的共用规则，详见 README。\n- 移除旧版静态截图，保留离线 HTML 预览。改进窗口缩放、Esc 返回和工程图标题搜索。\n- 修正会话识别、过期提交与回填确认超时问题。未新增权限。",
+          "minPiDesktop": "\u003e=0.24.0",
+          "shasum": "8d08981633763f9ca77919902dd26861925d6b706f92d0f4aeabef44ef8fa0ba",
+          "url": "packages/local.html-studio-0.8.0.piplug",
+          "sizeBytes": 1728591,
+          "permissions": [
+            "agent.tool.register",
+            "renderer.extension",
+            "shell.openExternal"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/hewinloose/pi-html-studio",
+            "sourceRef": "v0.8.0",
+            "sourceCommit": "13d568e3184f441defbc71bda24183b6a262ec15",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2027-01-01T12:35:35Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2027-01-01T12:41:41Z"
+          }
+        },
+        {
           "version": "0.7.0",
           "publishedAt": "2026-12-24T15:56:29Z",
           "changelog": "## PI HTML Studio v0.7.0\n\n本次更新全面升级模板图库与预览体验，新增 CLI 支持及交互式工程图模板。\n\n### 新增功能\n- 支持 PI Desktop 和 Pi CLI 双端使用，CLI 输入 /html 即可打开模板图库。\n- 新增系统架构图、时序图、审批流程图、状态生命周期图、工程时间线。\n- 新增代码状态机、代码时序图、代码流程图，支持源码与图形双向定位、执行路径追踪及分支切换。\n\n### 体验优化\n- 全新本地浏览器图库，使用真实 HTML 预览替代静态截图。\n- 支持自由缩放、原始尺寸、适应窗口、全屏预览及幻灯片翻页。\n- 优化分类筛选和中英文关键词搜索。\n- 合并重复度较高的模板卡片，支持在详情页切换不同示例场景，保留全部原始模板 ID 和生成规则。\n\n### 模板库\n- 14 个分类、83 张展示卡片、89 套独立生成规则。\n- 图库及示例支持本地离线预览，无需额外安装依赖。\n- 选择模板后自动回填当前会话草稿，不自动发送。\n\n### 项目致谢\n模板库基于 HTML Anything（OpenMotion）适配，工程图交互设计参考 Archify，感谢相关开源项目及其贡献者。",
@@ -11462,7 +11491,7 @@
       "versions": [
         {
           "version": "0.1.17",
-          "publishedAt": "2027-01-01T08:12:07Z",
+          "publishedAt": "2027-01-01T08:17:43Z",
           "changelog": "优化了部分动画的动效",
           "minPiDesktop": "0.25.0-beta.2",
           "shasum": "58279c6f72e15c3106721cbef5fffdac9f8a9343ab9c422504f634c37338206a",
