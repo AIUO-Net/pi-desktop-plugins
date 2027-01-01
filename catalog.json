@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2027-01-01T13:48:09Z",
-  "generatedAt": "2027-01-01T13:48:09Z",
+  "updatedAt": "2027-01-01T13:50:54Z",
+  "generatedAt": "2027-01-01T13:50:54Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9590,7 +9590,7 @@
       "versions": [
         {
           "version": "0.3.1",
-          "publishedAt": "2027-01-01T13:48:09Z",
+          "publishedAt": "2027-01-01T13:50:54Z",
           "changelog": "## v0.3.1\n\n- 新增输入区任务栏人设选择器：可直接切换总开关、跟随绑定/默认、或为当前会话手动指定人设。\n- 新对话（尚未创建会话）也能在任务栏选择人设，首条消息即注入并固化到该会话。\n- GitHub 导入改为归档模式（`github.com` Atom 提交信息 + `codeload.github.com` tar.gz 内存解包），不再消耗 GitHub API 配额。\n- 人设内容上限提升至 50000 字符，自动清理零宽/双向等不可见格式字符并拒绝控制字符。\n- 统一作者署名为 GitHub 账号 yuban11451。",
           "minPiDesktop": "\u003e=0.25.0",
           "shasum": "4a4e89c173d95ea6668a7dfd7c95134d71b4a2a4c4a0b7cd008a44a3a7354516",
