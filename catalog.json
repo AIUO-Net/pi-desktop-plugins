@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2027-01-01T03:54:54Z",
-  "generatedAt": "2027-01-01T03:54:54Z",
+  "updatedAt": "2027-01-01T08:12:07Z",
+  "generatedAt": "2027-01-01T08:12:07Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -6784,7 +6784,7 @@
       "versions": [
         {
           "version": "0.3.1",
-          "publishedAt": "2027-01-01T03:54:54Z",
+          "publishedAt": "2027-01-01T03:58:04Z",
           "changelog": "修复审核驳回项 AG006：渲染端直接调用宿主市场安装通道却没有在 `rendererActions` 里声明，且写了硬编码通道兜底。功能与 0.3.0 完全一致（显示名 **插件详情显示**，插件 ID 仍为 `io.github.lumihy.plugin-links`）。\n\n### 这次改了什么\n- **不再硬编码宿主通道名**：渲染端只从宿主自己暴露的白名单 `window.piDesktop.channels.invoke.marketInstall` 读通道名；宿主白名单里没有这一项时直接降级成「请到『扩展 → 已安装』手动更新」，不会回退到任何硬编码字符串。\n- **声明面与行为一致**：`manifest.json` 的 `rendererActions` 现在显式声明所用的宿主市场安装通道 `pi-client/market/install`（与原生「扩展 → 已安装」里的更新按钮同一条通道）；`safetyNotes`（中英）写明通道名与触发条件：只在你点击「更新」按钮时调用一次，且只传你此前已授予的权限，不替你批准任何新权限。\n- **补回归测试**：断言渲染端只会向 manifest 里声明的通道发起 `piDesktop.invoke`，渲染端源码里不出现硬编码通道名、也不给通道名做 `||` / `??` 兜底；宿主白名单缺失 / 为空 / 非字符串时一次都不会调用 `piDesktop.invoke`，只显示手动更新提示。\n\n### 功能\n- 「扩展 → 已安装」里每个插件下面多一块信息卡：简介、作者 / 许可证、GitHub 仓库与主页地址，点一下用系统默认浏览器打开，也可以一键复制链接。\n- 已安装列表顶部的「更新提醒」栏：**只以插件市场目录为准**——市场里真的有更高版本才算可更新，对应行标出「可更新 x.y.z」，并给一个能直接点的「更新」按钮（走 PI-client 自己的插件市场安装通道，只传你已经授予的权限，不替你批准新权限）。\n- GitHub 仓库里更高、但市场还没发布的版本：只在该插件行里显示「上游 X · 市场未发布」提示，不算可更新、不提供按钮。\n- 更新提醒可一键关掉；关掉后完全不联网，角标 / 更新按钮 / 上游提示一起隐藏。检查结果缓存 12 小时，也可以随时点「立即检查」。\n- 顶部「N 个可更新」是胶囊按钮：点一下滚到并高亮有更新的插件，再点跳到下一个，悬停列出插件名。\n\n### 权限\n`renderer.extension`、`shell.openExternal`、`clipboard.write`、`net.fetch`。联网只访问 `plugins.aiuo.net` 与 `raw.githubusercontent.com`，都是公开匿名读取；不读取工作区文件，不上传任何内容。\n\n### 安装\n- **方式 1（推荐）**：PI-client → 插件市场 → 搜索「插件详情显示」或 `io.github.lumihy.plugin-links` → 安装。\n- **方式 2（离线包）**：下载本 Release 的 `io.github.lumihy.plugin-links-0.3.1.piplug` → PI-client → 扩展 → 安装插件包。\n\n完整说明见 README。",
           "minPiDesktop": "\u003e=0.9.0",
           "shasum": "0c342bfe07a07b9d2866b51fc5e736e6d5e088c1766e6e1a7d8cb4111a2cf70e",
@@ -11460,6 +11460,26 @@
       "publisherId": "local",
       "downloads": 0,
       "versions": [
+        {
+          "version": "0.1.17",
+          "publishedAt": "2027-01-01T08:12:07Z",
+          "changelog": "优化了部分动画的动效",
+          "minPiDesktop": "0.25.0-beta.2",
+          "shasum": "58279c6f72e15c3106721cbef5fffdac9f8a9343ab9c422504f634c37338206a",
+          "url": "packages/local.pi-sodium-engine-0.1.17.piplug",
+          "sizeBytes": 70116,
+          "permissions": [
+            "renderer.extension"
+          ],
+          "fs": {},
+          "yanked": false,
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2027-01-01T08:17:32Z"
+          }
+        },
         {
           "version": "0.1.16",
           "publishedAt": "2026-12-26T23:02:43Z",
