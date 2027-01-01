@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2027-01-01T12:35:35Z",
-  "generatedAt": "2027-01-01T12:35:35Z",
+  "updatedAt": "2027-01-01T13:48:09Z",
+  "generatedAt": "2027-01-01T13:48:09Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -9563,6 +9563,65 @@
       ]
     },
     {
+      "id": "local.character-profile",
+      "name": "人设设置切换",
+      "description": "在 PI-Desktop 插件设置中管理人设：总开关、新建/编辑/删除/启用、GitHub 导入（预览、来源与许可证记录、失败回滚）、模型绑定，以及四种可验证的消息注入策略。",
+      "author": "yuban11451",
+      "i18n": {
+        "en": {
+          "name": "Character Profile",
+          "description": "Manage character profiles: master switch, editing, GitHub import, model bindings, and four message injection strategies.",
+          "safetyNotes": "When enabled with injection strategies, profile text is prepended/appended to user messages sent to the model. GitHub import reads commit metadata from github.com and downloads the public repository archive from codeload.github.com (no GitHub API quota is used); imported text is stored as profile content and never executed. The agent extension runs inside the agent process to inject profiles per strategy. The renderer extension draws the profile picker in the composer toolbar inside the app window and reads or writes this plugin's settings through plugin.call."
+        },
+        "zh-CN": {
+          "name": "人设设置切换",
+          "description": "管理人设总开关、编辑、GitHub 导入、模型绑定与四种消息注入策略。",
+          "safetyNotes": "启用总开关并配置注入策略后，人设文本会写入发往模型的用户消息。GitHub 导入会访问 github.com 读取提交信息，并从 codeload.github.com 下载公开仓库归档（不使用 GitHub API 配额）；导入内容仅作为人设文本保存，不会执行。Agent 扩展运行在 Agent 进程内，用于按策略注入人设。渲染器扩展在应用窗口内绘制输入区任务栏上的人设选择控件，并通过 plugin.call 读写本插件配置。"
+        }
+      },
+      "categories": [],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "local",
+      "downloads": 0,
+      "homepage": "https://github.com/yuban11451/pi-Character-profile",
+      "readmeMarkdown": "# pi-Character-profile\n作者：[@yuban11451](https://github.com/yuban11451) · 仓库：[pi-Character-profile](https://github.com/yuban11451/pi-Character-profile)\n\n\nPI-Desktop 插件：在插件设置中管理人设（Character profile），支持总开关、新建/编辑/删除/启用、GitHub 导入、模型绑定、四种消息注入策略，以及输入区任务栏的人设选择器。\n\n需求规格见 [agents.md](agents.md)。\n\n## 功能\n\n- **总开关**（默认关闭）：关闭后不注入任何人设，但保留全部配置。\n- **人设管理**：新建、编辑、删除、启用/禁用；设为默认人设。\n  字段：`id`、`name`、`content`、`source`、`license`、`version`，GitHub 导入的额外记录 `sourceRepo`、`commit`。\n- **GitHub 导入（归档模式，不消耗 GitHub API 配额）**：支持仓库 URL、`/tree/\u003c分支\u003e/\u003c子目录\u003e`、`/blob/\u003c分支\u003e/\u003c文件\u003e` 与 `raw.githubusercontent.com` 地址，可另外指定分支/标签与子目录。\n  预览流程只发起 2 次网络请求：从 `github.com/\u003cowner\u003e/\u003crepo\u003e/commits.atom`（或 `commits/\u003cref\u003e.atom`）取提交 SHA，再从 `codeload.github.com/\u003cowner\u003e/\u003crepo\u003e/tar.gz/\u003csha\u003e` 下载仓库归档并在内存中解包校验；不再受未登录 GitHub API（60 次/小时/IP）限制。确认导入后记录来源仓库、提交与许可证（许可证优先取人设文件 front matter，否则识别仓库根目录 LICENSE/COPYING 文本）；任一步失败整体回滚且不覆盖已有配置。\n- **模型绑定**：绑定键为 `provider/modelId`。切换模型时若当前会话未手动覆盖，则自动应用绑定人设；手动覆盖后切换模型保留手动选择。绑定目标缺失或被禁用时回退默认人设；默认人设也缺失/禁用时不注入。\n- **任务栏人设选择**：输入区工具栏右侧显示当前生效人设胶囊；菜单内可切换总开关、选「自动（跟随绑定 / 默认）」、为当前会话手动指定人设、打开设置面板。新对话尚未创建会话时也能选择：保存为待应用人设，发送首条消息即生效并固定为该会话的手动覆盖。\n- **注入策略**：四种策略可任意组合，只作用于发往模型的用户消息（不写入对话记录）：\n  1. `firstOpen` 会话首条消息开头\n  2. `firstClose` 会话首条消息结尾\n  3. `turnOpen` 每轮消息开头\n  4. `turnClose` 每轮消息结尾\n\n  同时启用时的顺序（外层 → 内层）：\n\n  ```text\n  firstOpen → turnOpen → 用户原文 → turnClose → firstClose\n  ```\n\n  `firstOpen` / `firstClose` 只在当前请求仅包含一条用户消息（即会话首条用户消息）时生效一次；`turnOpen` / `turnClose` 对每条用户消息（每轮发送时）生效。\n\n## 安装\n\n\u003e PI-Desktop 目前没有命令行安装插件的入口：下面的命令负责下载安装包 / 克隆源码，最后一步需在 PI-Desktop「设置 → 扩展」里点一下并确认权限。\n\n### 安装命令（Windows PowerShell）\n\n```powershell\n# 方式一：下载安装包 —— 随后在「设置 → 扩展 → 从文件安装插件」选择下载的文件\nInvoke-WebRequest -Uri \"https://raw.githubusercontent.com/yuban11451/pi-Character-profile/main/release/local.character-profile-0.3.1.piplug\" -OutFile \"$env:USERPROFILE\\Downloads\\local.character-profile-0.3.1.piplug\"\n\n# 方式二：克隆源码 —— 随后在「设置 → 扩展 → 加载开发插件」选择克隆下来的目录\ngit clone https://github.com/yuban11451/pi-Character-profile.git\n```\n\n- **安装包**：仓库 `release/local.character-profile-0.3.1.piplug` 与 PluginPack 生成的 `dist/local.character-profile-0.3.1.piplug` 相同（304,355 字节，SHA-256 `da81ebaaab732160851321c0a88347c79667edc6a2e8362696532e847190bf35`）；也可自行用 PluginPack 打包。从旧版本升级需重新安装/重载并确认权限（0.2.0 起新增 `renderer.extension`；0.3.0 起网络域名改为 `github.com` 与 `codeload.github.com`）。\n- **开发加载**：PI-Desktop → 设置 → 扩展 → 加载开发插件，选择本仓库根目录。\n- **权限确认**：安装/加载时需在权限页勾选 `ui.panel`、`models.list`、`net.fetch`（`github.com`、`codeload.github.com`）、`agent.extension`、`renderer.extension`。\n\n插件声明权限：`ui.panel`、`models.list`、`net.fetch`（域名白名单 `github.com`、`codeload.github.com`）、`agent.extension`、`renderer.extension`（在应用窗口内绘制任务栏人设选择控件；只允许 `plugin.call`，方法限定为 `composerState` / `composerSelect` / `composerClearManual` / `composerSetEnabled` / `composerOpenSettings`）。安装/加载时需要用户确认高风险权限。\n\n## 使用\n\n- 命令面板：`人设设置: 打开设置面板`、`人设设置: 切换总开关`（命令 ID 为 `character-profile.open` / `character-profile.toggle`）。\n- 设置面板分页：人设管理、模型绑定、注入策略、GitHub 导入、当前会话（查看当前生效人设、手动覆盖/恢复自动）。\n- 任务栏人设选择：点击输入区右侧的 `人设：…` 胶囊即可快速切换。新对话（尚未创建会话）时同样可以直接选择：选择会保存为「待应用人设」，发送首条消息即注入该人设，并在会话激活/报告模型时自动固化为该会话的手动人设；点「自动」则清除待应用状态。切回新建任务时不会沿用上一会话的 ID 或选择。\n\n### 人设文件格式\n\nMarkdown（front matter 可选，正文即人设内容）：\n\n```markdown\n---\nid: code-reviewer\nname: 代码审查官\nversion: 1.0.0\nlicense: MIT\n---\n你是一位严谨的代码审查官。\n```\n\nJSON：\n\n```json\n{ \"id\": \"architect\", \"name\": \"架构顾问\", \"version\": \"1.0.0\", \"license\": \"MIT\", \"content\": \"你是一位务实的软件架构顾问。\" }\n```\n\n仓库导入会从归档里筛选 `.md` / `.json` 文件：跳过隐藏目录（`.` 开头）、`node_modules` / `dist` / `build`、非人设的根目录文件（`README.md`、`LICENSE.md`、`CHANGELOG.md`、`package.json` 等，仅在整仓导入时跳过）；显式指定子目录时该目录内 `.md`/`.json` 均按人设处理。示例见 [examples/personas](examples/personas)。\n\n### 校验与安全规则\n\n| 字段 | 规则 |\n|---|---|\n| `id` | `^[a-z0-9][a-z0-9._-]{0,63}$`；新建冲突直接报错，导入冲突自动加 `-2`、`-3` 后缀，绝不覆盖已有不同人设 |\n| `name` | 必填，≤ 80 字符 |\n| `content` | 必填，1 - 50000 字符；剥离本插件注入标记与零宽/双向等不可见格式字符；拒绝控制字符（如 NUL） |\n| `version` | 默认 `1.0.0`，`^[A-Za-z0-9][A-Za-z0-9._+-]{0,31}$` |\n| `license` | 可选，≤ 64 字符；导入时回退到仓库许可证 |\n| `sourceRepo` / `commit` | 可选；commit 为 7-64 位十六进制哈希 |\n| 数量上限 | 人设 100、绑定 200、会话选择 100（保留最新） |\n| 导入限制 | 归档 ≤ 16 MiB（宿主二进制响应上限）、解压后 ≤ 64 MiB；单文件 ≤ 128 KiB、人设内容合计 ≤ 1 MiB、≤ 40 个文件、目录深度 ≤ 4 |\n\n- 只支持 `https://github.com` 与 `https://raw.githubusercontent.com` 的公开地址；拒绝内嵌凭据、`.`/`..` 路径段与非 https 协议。\n- 所有网络请求经由宿主 `pi.net.fetch`，仅访问 `github.com`（Atom 提交信息）与 `codeload.github.com`（仓库归档，`responseType: \"base64\"` + `maxResponseBytes`）；不访问 `api.github.com`。\n- 归档解包纯内存完成（`node:zlib` + 自实现 tar 解析，支持 ustar prefix、GNU 长文件名、PAX path），不写临时文件；限制条目数与解压体积，防止 zip bomb。\n- 导入内容只作为人设文本保存，不执行；UI 全程 HTML 转义。\n\n## 结构\n\n```text\nmanifest.json                插件清单（id: local.character-profile）\nmain.js                      插件入口：设置持久化、面板桥接、模型事件、任务栏渲染器调用、GitHub 导入事务\nlib/core.cjs                 纯函数核心：校验、CRUD、绑定解析、注入文本组合\nlib/github.cjs               GitHub URL 解析、人设文件解析、导入合并（去重/改名/全量校验）\nlib/importer.cjs             归档导入编排：Atom 提交解析、归档下载、候选筛选与预览生成\nlib/archive.cjs              tar.gz 内存解包、Atom SHA 解析、许可证 SPDX 识别\nagent/persona-inject.mjs     Agent 扩展：监听 context 事件，读取 state.json 注入人设\nrenderer/index.html          设置面板（单文件，无外部依赖，中英文文案）\nrenderer/extension.mjs       渲染器扩展（composerControl 插槽）：任务栏人设选择胶囊 + 浮层菜单\nrenderer/view-model.mjs      任务栏选择器的纯视图模型（文案、状态、菜单项），可单测\nexamples/personas/           可直接用于 GitHub 导入的示例人设\nrelease/                     已打包的 .piplug 安装包（README 安装命令直接下载）\ntest/                        Node 内置测试（node --test）与模拟宿主\n```\n\n### 运行时数据\n\n- 插件设置（`pi.plugin.getSettings()/setSettings()`）保存完整配置：`{ schemaVersion, enabled, personas, defaultPersonaId, bindings, strategies, selections }`。\n- 主进程每次变更后原子写入快照 `\u003cpluginDataPath\u003e/state.json`（`PI_DESKTOP_DATA_DIR/plugins/data/local.character-profile/state.json`），包含规范化配置与 `activeSessionId`。\n- Agent 扩展在每次 `context` 事件（每次模型请求前）读取快照，按当前会话/模型解析人设并返回替换后的消息列表（仅本次请求生效，不修改会话记录）。快照缺失、损坏或扩展内异常时一律不注入。\n- 所有写操作经同一个串行队列（互斥锁），并发面板调用不会互相覆盖；导入写入后会回读校验，不一致则恢复导入前配置。\n\n### 模型绑定与手动覆盖\n\n- 宿主 `session:modelChanged`（`{ sessionId, modelKey, thinkingLevel }`）到达时：会话若为手动覆盖则保持不变；否则自动写入新模型对应的绑定人设（未绑定/目标不可用则取默认人设）。\n- 扩展侧解析优先级：手动覆盖（仅当前会话）→ 当前模型绑定 → 默认人设；候选不存在或被禁用时逐级回退，全部不可用则不注入。\n- `session:activated` 用于更新当前活动会话与快照。\n\n## 开发与测试\n\n需要 Node.js 20+（内置 `node --test`）：\n\n```powershell\nnode --test\n```\n\n当前共 54 个测试，覆盖数据校验、CRUD、模型绑定解析、手动覆盖、新对话待应用人设（设置/解析/清理/迁移/不误写旧会话）、四种注入策略与组合顺序、core 与 Agent 扩展的双实现一致性矩阵、GitHub URL/文件解析、tar.gz 解包与许可证识别、归档导入预览/错误/限制、导入去重/改名/回滚、持久化“重启后生效”、开关关闭无注入、主进程 → 快照 → 扩展的端到端链路，以及任务栏选择器的视图模型、渲染器注册契约与 `onRendererCall` 全流程。注意：渲染器组件本身在宿主窗口内由宿主 React 渲染，纯 Node 测试只验证其模块加载/注册与主进程逻辑，不替代实机界面检查。\n\n测试产物写入 `$env:PI_SCRATCH_DIR/tests`（未设置时写到仓库内 `Temp/tests`，已被 `.gitignore` 忽略）。\n\n修改后校验：\n\n- `PluginCheck`（manifest、权限、打包文件统计）\n- `PluginPack` 生成 `dist/local.character-profile-0.3.1.piplug`\n\n## 已知说明\n\n- 导入不再使用 GitHub API：实现依赖宿主 `pi.net.fetch` 的二进制响应（`getCapabilities().binaryResponseBody === true`，PI-Desktop 0.25.x 支持）；宿主不支持时预览会明确返回 `host.unsupported` 且不发请求。\n- `github.com` 的 Atom 提交源与 `codeload` 归档下载没有 API 配额，但 GitHub 仍可能对异常流量返回 429/403；此时提示「GitHub 暂时限制了访问，请稍后再试」。\n- 许可证识别基于常见许可证正文特征（MIT / Apache-2.0 / GPL / LGPL / AGPL / MPL-2.0 / BSD / ISC / BSL-1.0 / CC0 / Unlicense），无法识别的自定义许可证会显示“未声明”，可在编辑人设时手动填写。\n- 任务栏控件拿不到会话/模型 props（`composerControl` 只提供 `position`），因此主进程在收到 `session:activated` / `session:modelChanged` 后更新活动会话与模型；渲染器每 4 秒轮询一次 `composerState`，并在窗口聚焦、打开菜单、每次选择后立即刷新。尚未收到 `session:modelChanged` 时，“自动”预览按默认人设显示；实际注入由 Agent 扩展用当前请求的模型直接解析，不受影响。\n- 任务栏菜单用 `pi.ui.openLayer()` 浮层绘制（固定在按钮上方）以避免被输入区裁剪；点击外部、按 Esc、窗口缩放或切换会话时自动关闭。\n- 注入发生在 `context` 事件（请求级替换）。宿主对多个插件的结果按“后返回者覆盖”折叠，若与其他同样改写 `context` 的扩展同时启用，可能只有一个生效，这是宿主边界。\n- 扩展优先用 `ctx.sessionManager.getSessionId()` 与 `ctx.model` 确定会话/模型；旧宿主缺少这些信息时回退到快照里的 `activeSessionId` 与会话已记录的 `modelKey`。\n- 本插件未声明 LICENSE 文件；如需开源发布请自行选定许可证并补充。\n\n- 新对话的「待应用人设」在会话激活（`session:activated`）或收到 `session:modelChanged` 时迁入该会话并清空；若在新对话中选了人设但没有发送消息就点开一个已有会话，该待应用人设会被应用到那个会话的手动覆盖（可在任务栏点「自动」恢复）。\n",
+      "safetyNotes": "启用总开关并配置注入策略后，人设文本会写入发往模型的用户消息。GitHub 导入会访问 github.com 读取提交信息，并从 codeload.github.com 下载公开仓库归档（不使用 GitHub API 配额）；导入内容仅作为人设文本保存，不会执行。Agent 扩展运行在 Agent 进程内，用于按策略注入人设。渲染器扩展在应用窗口内绘制输入区任务栏上的人设选择控件，并通过 plugin.call 读写本插件配置。",
+      "versions": [
+        {
+          "version": "0.3.1",
+          "publishedAt": "2027-01-01T13:48:09Z",
+          "changelog": "## v0.3.1\n\n- 新增输入区任务栏人设选择器：可直接切换总开关、跟随绑定/默认、或为当前会话手动指定人设。\n- 新对话（尚未创建会话）也能在任务栏选择人设，首条消息即注入并固化到该会话。\n- GitHub 导入改为归档模式（`github.com` Atom 提交信息 + `codeload.github.com` tar.gz 内存解包），不再消耗 GitHub API 配额。\n- 人设内容上限提升至 50000 字符，自动清理零宽/双向等不可见格式字符并拒绝控制字符。\n- 统一作者署名为 GitHub 账号 yuban11451。",
+          "minPiDesktop": "\u003e=0.25.0",
+          "shasum": "4a4e89c173d95ea6668a7dfd7c95134d71b4a2a4c4a0b7cd008a44a3a7354516",
+          "url": "packages/local.character-profile-0.3.1.piplug",
+          "sizeBytes": 192606,
+          "permissions": [
+            "agent.extension",
+            "models.list",
+            "net.fetch",
+            "renderer.extension",
+            "ui.panel"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/yuban11451/pi-Character-profile",
+            "sourceRef": "v0.3.1",
+            "sourceCommit": "7158a9e6bb2851a0d2d12bfa32a86c1535baef9f",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2027-01-01T13:48:09Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2027-01-01T13:50:44Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "local.chrome-cdp",
       "name": "Chrome CDP",
       "description": "Real Google Chrome for the agent: launches a visible Chrome window and drives it over the DevTools Protocol (navigate, accessibility snapshot, click, fill, screenshots, JavaScript, console, tabs, raw CDP).",
@@ -9895,7 +9954,7 @@
       "versions": [
         {
           "version": "0.8.0",
-          "publishedAt": "2027-01-01T12:35:35Z",
+          "publishedAt": "2027-01-01T12:41:52Z",
           "changelog": "## PI HTML Studio 0.8.0\n\n- 合并五组相近模板，保留 89 个示例，整理为 78 张卡片和 84 套独立生成规则。五个仅预览 ID 改用对应的共用规则，详见 README。\n- 移除旧版静态截图，保留离线 HTML 预览。改进窗口缩放、Esc 返回和工程图标题搜索。\n- 修正会话识别、过期提交与回填确认超时问题。未新增权限。",
           "minPiDesktop": "\u003e=0.24.0",
           "shasum": "8d08981633763f9ca77919902dd26861925d6b706f92d0f4aeabef44ef8fa0ba",
