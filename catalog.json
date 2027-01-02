@@ -4,8 +4,8 @@
   "catalogId": "pi-plugin-center",
   "name": "PI-Desktop Official Plugins",
   "homepage": "https://github.com/vastsa/pi-desktop-plugins",
-  "updatedAt": "2027-01-01T15:56:28Z",
-  "generatedAt": "2027-01-01T15:56:28Z",
+  "updatedAt": "2027-01-02T03:15:01Z",
+  "generatedAt": "2027-01-02T03:15:01Z",
   "policyVersion": "2026.12.1",
   "artifactBaseUrl": null,
   "categoryLabels": {
@@ -4811,6 +4811,57 @@
       ]
     },
     {
+      "id": "io.github.agent-shells.powershell-command-runner",
+      "name": "PowerShell Command Runner",
+      "description": "PowerShell skills and guardrails for reliable Windows command execution by AI agents.",
+      "author": "agent-shells",
+      "i18n": {
+        "zh-CN": {
+          "name": "PowerShell 命令运行器",
+          "description": "面向 AI agent 的 PowerShell 技能与护栏，让 Windows 上的命令执行更可靠。"
+        }
+      },
+      "categories": [
+        "developer-tools"
+      ],
+      "verified": false,
+      "trust": "community",
+      "publisherId": "github",
+      "downloads": 0,
+      "homepage": "https://github.com/agent-shells/powershell-skills",
+      "readmeMarkdown": "# PowerShell Command Runner (PI-Desktop plugin)\r\n\r\nPowerShell skills and guardrails for reliable Windows command execution by AI agents.\r\n\r\nThis plugin contributes one skill document (`powershell-command-runner`) plus the shared `core/` helper scripts, pattern catalog, execution contract, and sanitized failure corpus. When the agent loads the skill, the `Skill` tool result states the document's location and that references are relative to it, so the bundled `core/...` paths resolve inside the installed plugin.\r\n\r\n## What it does\r\n\r\n- Guides the agent through Windows/PowerShell command shapes: quoting, paths with spaces or non-ASCII characters, PowerShell 5.1 vs 7 differences, encoding, timeouts, and process cleanup.\r\n- Routes to helper scripts in `core/scripts/`: tool discovery, path resolution, failure classification, bounded external command running, allowlisted read-only PowerShell running, and static preflight for generated scripts.\r\n- Maintains a local, agent-maintained experience pack under `~/.powershell-skills/experience/` (local-only; nothing is uploaded).\r\n\r\n## Boundaries\r\n\r\n- Permission: `agent.prompt.inject` only. No network access, no file writes by the plugin process, no background services.\r\n- Helper scripts run only through the host's normal command tools; the plugin itself executes nothing at load time.\r\n- Destructive commands still require validation outside the runner.\r\n\r\n## Source and releases\r\n\r\n- Source: \u003chttps://github.com/agent-shells/powershell-skills\u003e\r\n- The `.piplug` is built from `pi-desktop/` plus the generated `adapters/pi-desktop/` skill and `core/` by `scripts/build-pi-desktop-plugin.cjs` (`npm run build:pi-desktop`).\r\n- PI-Desktop also scans the shared `~/.agents/skills` root, so `powershell-skills install agents` (npm package) provides the same skill without this plugin.\r\n",
+      "safetyNotes": "仅向 agent 注入一份技能说明（agent.prompt.inject）；不联网、不写文件、无后台服务；辅助脚本只通过宿主的常规命令工具执行。",
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishedAt": "2027-01-02T03:15:01Z",
+          "changelog": "AG007 fix: en/zh safetyNotes in manifest.json now document the local experience-store writes (~/.powershell-skills/experience/events.jsonl, lessons.jsonl; POWERSHELL_SKILLS_EXPERIENCE=off disables); README Boundaries aligned; SKILL.md emphasizes append vs Optimize -Apply in-place rewrite. pi-desktop package 0.1.1.",
+          "minPiDesktop": "\u003e=0.14.0",
+          "shasum": "f54e295396ee5230298a37307f8a5a2ad335cbafc3121d14434b28487fc8b8c5",
+          "url": "packages/io.github.agent-shells.powershell-command-runner-0.1.1.piplug",
+          "sizeBytes": 159823,
+          "permissions": [
+            "agent.prompt.inject"
+          ],
+          "fs": {},
+          "yanked": false,
+          "provenance": {
+            "sourceRepository": "https://github.com/agent-shells/powershell-skills",
+            "sourceRef": "4544ba249115557cb5640d8d07ed4b939ebfebe9",
+            "sourceCommit": "4544ba249115557cb5640d8d07ed4b939ebfebe9",
+            "builder": "console-upload@1.0.0",
+            "builtAt": "2027-01-02T03:15:01Z"
+          },
+          "review": {
+            "decision": "approved",
+            "risk": "medium",
+            "policyVersion": "2026.12.1",
+            "reviewedAt": "2027-01-02T03:29:20Z"
+          }
+        }
+      ]
+    },
+    {
       "id": "io.github.akshayxkill.nexus-scenic-themes",
       "name": "Nexus Glass Scenic Themes",
       "description": "Nexus Scenic Themes is an appearance theme pack for Pi Desktop, bringing four scenic themes from PI Desktop Nexus into the native theme system. Includes Twilight Mountains, Alpine Light, Obsidian Horizon, and Emerald Afterglow, with per-theme backdrop blur and bundled local assets. Requires Pi Desktop 0.15.8 or later. Checkout nexus at \nhttps://github.com/alphalaughs2024-netizen/PI-Desktop-Nexus",
@@ -9590,7 +9641,7 @@
       "versions": [
         {
           "version": "0.4.2",
-          "publishedAt": "2027-01-01T15:56:28Z",
+          "publishedAt": "2027-01-01T16:06:34Z",
           "changelog": "## v0.4.2\n\n- 插件 ID、命令与数据目录改回 `local.character-profile`（命令 `character-profile.open` / `character-profile.toggle`，注入标记 `pi-character-profile`），与插件中心既有条目一致。\n- 保留 0.4.1 修复：自定义模型服务（`ctx.model.provider` 为 vendorKey）时通过 `sessionModels` / `selection.modelKey` 回退命中模型绑定。\n- 保留 0.4.1 优化：更换模型后任务栏人设绑定立即生效，渲染器交互后连续补刷并合并相同快照。\n- 首次加载时若本插件配置仍为默认值，会自动从上一版 `local.character-profile-manage` 的 `state.json` 迁移人设、绑定、策略与会话选择（已有非默认配置不会被覆盖）；同时兼容剥离 `pi-character-profile-manage` 旧注入标记。",
           "minPiDesktop": "\u003e=0.25.0",
           "shasum": "9db9861aadbbdd4ae5bf436b386403e0b866c74fb9e9b7db85bbe7e07b2623fb",
